@@ -1,0 +1,24 @@
+{
+  "originHash" : "ba3fb5fb28f1932e64277b92dfd5fe135136bf617ee3e3d78395d42b855a1fe6",
+  "pins" : [
+    {
+      "identity" : "leap-sdk",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Liquid4All/leap-sdk.git",
+      "state" : {
+        "branch" : "main",
+        "revision" : "efffd01a82950f0caa20beae29b73df920814c07"
+      }
+    },
+    {
+      "identity" : "swift-syntax",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/swiftlang/swift-syntax.git",
+      "state" : {
+        "revision" : "64889f0c732f210a935a0ad7cda38f77f876262d",
+        "version" : "509.1.1"
+      }
+    }
+  ],
+  "version" : 3
+}

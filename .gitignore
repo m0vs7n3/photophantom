@@ -1,0 +1,21 @@
+# Xcode & Swift build artifacts
+.build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.moved-aside
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Heavy CoreML binary weights (>45MB GitHub limit) & local caches
+# Re-download weights via ./scripts/download_models.sh
+Models/.cache/
+Models/DepthAnythingV2SmallF16.mlpackage/
+Models/*/Data/com.apple.CoreML/weights/weight.bin
+
+# Local studio jobs & OS clutter
+studio_jobs/
+.DS_Store
+deliverables/*_preview.png
+deliverables/*.html

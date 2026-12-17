@@ -1,0 +1,521 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0DC28A0BD1EAE9428203F141 /* LeapModelDownloader in Frameworks */ = {isa = PBXBuildFile; productRef = 2EA8307524FCB06A6FCCC9BF /* LeapModelDownloader */; };
+		10864524018250D94E7BA55F /* LeapSDK in Frameworks */ = {isa = PBXBuildFile; productRef = 0D50294C8230FF6EAE09E721 /* LeapSDK */; };
+		2469C556398BF3B985687FE7 /* ScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ADCC2DCF7D2D85B928EFF7A /* ScannerView.swift */; };
+		2C60C086B15DDDFBDADFB047 /* DepthEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B39E640902F1D750A94BFC60 /* DepthEngine.swift */; };
+		2F3A494549687C8E063A846F /* CompareView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBE7CAF885DDFF940CDB1E9A /* CompareView.swift */; };
+		342A8AFA30D4D712DBCCA9DD /* DepthAnythingV2MetricIndoorSmallF16.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = C17FC0C9121B4B8EA4B86FEE /* DepthAnythingV2MetricIndoorSmallF16.mlpackage */; };
+		3564BC2C2B2E13ADF05707C4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F4F8B83629744B65448DF217 /* Assets.xcassets */; };
+		46F9A08CAAB8661AD183CBEF /* MetricScaleCalibrator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7982BD1C1F2F21379A897E53 /* MetricScaleCalibrator.swift */; };
+		5C9F5D61AE27A9CAFC2085FA /* ScannerController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4CB23B05E642ECA59328A7B /* ScannerController.swift */; };
+		5FC422886A530F6A6EB1FB79 /* WeScanApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80B74F5F46D81C938928F79C /* WeScanApp.swift */; };
+		6F92D0F543364B4CDD1A8E4B /* MVSMetalEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 292A39C64918BA41CBCA00FD /* MVSMetalEngine.swift */; };
+		7313F9F37E56446462C55B15 /* CADFloorPlanGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 646869DBE31AD09205C6EE8F /* CADFloorPlanGenerator.swift */; };
+		743251C163C57C35D7B60975 /* ScanDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7678085149D0290E0DDC60D0 /* ScanDetailView.swift */; };
+		765D8B0D3F5EB007559ABFDE /* MoGe2ViTSNormal.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = 9697FD691C47666D612BAC48 /* MoGe2ViTSNormal.mlpackage */; };
+		7931D1AB281C833A0FE8DD0D /* StudioClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C6C2F76945EA05D4577885E /* StudioClient.swift */; };
+		8E40EEF543A47C8C3CA546C3 /* ScanModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD8F93A6ECF6A33A5740246E /* ScanModels.swift */; };
+		A51FB3162DCE775F448594E5 /* TSDFVolume.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCCE00D0169BE5A7E26BAAA1 /* TSDFVolume.swift */; };
+		A79604E77007B861973957AA /* LiquidAITunerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A39C88FB0B302EC3B8D92BBA /* LiquidAITunerEngine.swift */; };
+		AA38B4B672FD652A358B96F5 /* StereoDepthRefiner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CF432AE7EFB000E95BC381E /* StereoDepthRefiner.swift */; };
+		AB5ED926AC27ED087C6717E6 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BE3419081B51DD32E8180D6 /* HomeView.swift */; };
+		B72642E8C7949C0E2A1175E1 /* Model3DViewport.swift in Sources */ = {isa = PBXBuildFile; fileRef = D66E82B5907FAE4208E5E69B /* Model3DViewport.swift */; };
+		B9DFCD27C11DA9A9CD45D317 /* MeshPostProcessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = E71A9B1ED16BB370BCC34932 /* MeshPostProcessor.swift */; };
+		D57892B6F222C62FE80A44F3 /* MVSMetalKernels.txt in Resources */ = {isa = PBXBuildFile; fileRef = 6BE6FCFF4C5AC5F7E4909373 /* MVSMetalKernels.txt */; };
+		D69ED00B18DA956DAD2C7749 /* WeScanTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = E42BB0065F54D0C306C84A1E /* WeScanTheme.swift */; };
+		DBE2F82F603EA4FD8C70B366 /* CADFloorPlanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61C1212665DDF7D2E1F62B0B /* CADFloorPlanView.swift */; };
+		DF9DD298A0188CE0D8D9C787 /* ProcessingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 649741AE95FBE51092AA036C /* ProcessingView.swift */; };
+		E9EBB335793C03F13C9683A5 /* MarchingCubes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C0EB863426E7B2194CF1E6C /* MarchingCubes.swift */; };
+		F2C93D9DE0C933448DFB45E6 /* ScanStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6A21BCCD761B4B22DB6DBE /* ScanStore.swift */; };
+		FE594384F13FA929A2950AAE /* DualComparisonRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = E86475FFC4CFC8069B01C1E5 /* DualComparisonRunner.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0BE3419081B51DD32E8180D6 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		1C0EB863426E7B2194CF1E6C /* MarchingCubes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarchingCubes.swift; sourceTree = "<group>"; };
+		292A39C64918BA41CBCA00FD /* MVSMetalEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MVSMetalEngine.swift; sourceTree = "<group>"; };
+		61C1212665DDF7D2E1F62B0B /* CADFloorPlanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CADFloorPlanView.swift; sourceTree = "<group>"; };
+		646869DBE31AD09205C6EE8F /* CADFloorPlanGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CADFloorPlanGenerator.swift; sourceTree = "<group>"; };
+		649741AE95FBE51092AA036C /* ProcessingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProcessingView.swift; sourceTree = "<group>"; };
+		6BE6FCFF4C5AC5F7E4909373 /* MVSMetalKernels.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = MVSMetalKernels.txt; sourceTree = "<group>"; };
+		6CF432AE7EFB000E95BC381E /* StereoDepthRefiner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StereoDepthRefiner.swift; sourceTree = "<group>"; };
+		7678085149D0290E0DDC60D0 /* ScanDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanDetailView.swift; sourceTree = "<group>"; };
+		7982BD1C1F2F21379A897E53 /* MetricScaleCalibrator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricScaleCalibrator.swift; sourceTree = "<group>"; };
+		80B74F5F46D81C938928F79C /* WeScanApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeScanApp.swift; sourceTree = "<group>"; };
+		8A6A21BCCD761B4B22DB6DBE /* ScanStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanStore.swift; sourceTree = "<group>"; };
+		8ADCC2DCF7D2D85B928EFF7A /* ScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScannerView.swift; sourceTree = "<group>"; };
+		9697FD691C47666D612BAC48 /* MoGe2ViTSNormal.mlpackage */ = {isa = PBXFileReference; path = MoGe2ViTSNormal.mlpackage; sourceTree = "<group>"; };
+		9C6C2F76945EA05D4577885E /* StudioClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioClient.swift; sourceTree = "<group>"; };
+		A39C88FB0B302EC3B8D92BBA /* LiquidAITunerEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiquidAITunerEngine.swift; sourceTree = "<group>"; };
+		A4CB23B05E642ECA59328A7B /* ScannerController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScannerController.swift; sourceTree = "<group>"; };
+		AD8F93A6ECF6A33A5740246E /* ScanModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanModels.swift; sourceTree = "<group>"; };
+		B39E640902F1D750A94BFC60 /* DepthEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DepthEngine.swift; sourceTree = "<group>"; };
+		BC5F9822A4530575C469CDFF /* weScan.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = weScan.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C17FC0C9121B4B8EA4B86FEE /* DepthAnythingV2MetricIndoorSmallF16.mlpackage */ = {isa = PBXFileReference; path = DepthAnythingV2MetricIndoorSmallF16.mlpackage; sourceTree = "<group>"; };
+		CBE7CAF885DDFF940CDB1E9A /* CompareView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompareView.swift; sourceTree = "<group>"; };
+		CCCE00D0169BE5A7E26BAAA1 /* TSDFVolume.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TSDFVolume.swift; sourceTree = "<group>"; };
+		D66E82B5907FAE4208E5E69B /* Model3DViewport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model3DViewport.swift; sourceTree = "<group>"; };
+		E42BB0065F54D0C306C84A1E /* WeScanTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeScanTheme.swift; sourceTree = "<group>"; };
+		E71A9B1ED16BB370BCC34932 /* MeshPostProcessor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeshPostProcessor.swift; sourceTree = "<group>"; };
+		E86475FFC4CFC8069B01C1E5 /* DualComparisonRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DualComparisonRunner.swift; sourceTree = "<group>"; };
+		F4F8B83629744B65448DF217 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		6135A54CB48DE3229F94F381 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				10864524018250D94E7BA55F /* LeapSDK in Frameworks */,
+				0DC28A0BD1EAE9428203F141 /* LeapModelDownloader in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0317F8043E04DAEC6B7DCA62 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				FEE7D271AC28F9E5A799CFA1 /* App */,
+				B20CBD58C8A15DACAE469EBA /* Engine */,
+				DE4049D18CA00C78E0AA0007 /* Models */,
+				81E41BD173155ABD329A14E7 /* UI */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		1725A30CA1B5C61FB19BA76B = {
+			isa = PBXGroup;
+			children = (
+				55AA7B46B85DD366E1B2761A /* Models */,
+				9F20CEA154FCD3EF3BC683B1 /* Resources */,
+				0317F8043E04DAEC6B7DCA62 /* Sources */,
+				73FD3CDB3290BB894E59494E /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		55AA7B46B85DD366E1B2761A /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				C17FC0C9121B4B8EA4B86FEE /* DepthAnythingV2MetricIndoorSmallF16.mlpackage */,
+				9697FD691C47666D612BAC48 /* MoGe2ViTSNormal.mlpackage */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		73FD3CDB3290BB894E59494E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BC5F9822A4530575C469CDFF /* weScan.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		81E41BD173155ABD329A14E7 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				61C1212665DDF7D2E1F62B0B /* CADFloorPlanView.swift */,
+				CBE7CAF885DDFF940CDB1E9A /* CompareView.swift */,
+				0BE3419081B51DD32E8180D6 /* HomeView.swift */,
+				D66E82B5907FAE4208E5E69B /* Model3DViewport.swift */,
+				649741AE95FBE51092AA036C /* ProcessingView.swift */,
+				7678085149D0290E0DDC60D0 /* ScanDetailView.swift */,
+				A4CB23B05E642ECA59328A7B /* ScannerController.swift */,
+				8ADCC2DCF7D2D85B928EFF7A /* ScannerView.swift */,
+				E42BB0065F54D0C306C84A1E /* WeScanTheme.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		9F20CEA154FCD3EF3BC683B1 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F4F8B83629744B65448DF217 /* Assets.xcassets */,
+				6BE6FCFF4C5AC5F7E4909373 /* MVSMetalKernels.txt */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		B20CBD58C8A15DACAE469EBA /* Engine */ = {
+			isa = PBXGroup;
+			children = (
+				646869DBE31AD09205C6EE8F /* CADFloorPlanGenerator.swift */,
+				B39E640902F1D750A94BFC60 /* DepthEngine.swift */,
+				E86475FFC4CFC8069B01C1E5 /* DualComparisonRunner.swift */,
+				A39C88FB0B302EC3B8D92BBA /* LiquidAITunerEngine.swift */,
+				1C0EB863426E7B2194CF1E6C /* MarchingCubes.swift */,
+				E71A9B1ED16BB370BCC34932 /* MeshPostProcessor.swift */,
+				7982BD1C1F2F21379A897E53 /* MetricScaleCalibrator.swift */,
+				292A39C64918BA41CBCA00FD /* MVSMetalEngine.swift */,
+				6CF432AE7EFB000E95BC381E /* StereoDepthRefiner.swift */,
+				9C6C2F76945EA05D4577885E /* StudioClient.swift */,
+				CCCE00D0169BE5A7E26BAAA1 /* TSDFVolume.swift */,
+			);
+			path = Engine;
+			sourceTree = "<group>";
+		};
+		DE4049D18CA00C78E0AA0007 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				AD8F93A6ECF6A33A5740246E /* ScanModels.swift */,
+				8A6A21BCCD761B4B22DB6DBE /* ScanStore.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		FEE7D271AC28F9E5A799CFA1 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				80B74F5F46D81C938928F79C /* WeScanApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5CED322DD1DFF2C39E0E255E /* weScan */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B5644F7B8B6EF261D54EAEA4 /* Build configuration list for PBXNativeTarget "weScan" */;
+			buildPhases = (
+				5606E3D4D74EB45D0C66D5A3 /* Sources */,
+				96806661D07E2CF77F65F688 /* Resources */,
+				6135A54CB48DE3229F94F381 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = weScan;
+			packageProductDependencies = (
+				0D50294C8230FF6EAE09E721 /* LeapSDK */,
+				2EA8307524FCB06A6FCCC9BF /* LeapModelDownloader */,
+			);
+			productName = weScan;
+			productReference = BC5F9822A4530575C469CDFF /* weScan.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		16CF55AC75272AF51EEF1F16 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					5CED322DD1DFF2C39E0E255E = {
+						DevelopmentTeam = QZF79SD4UY;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 529819494B059451C8DCA3A9 /* Build configuration list for PBXProject "weScan" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 1725A30CA1B5C61FB19BA76B;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				57DED3814410CE977741FEDD /* XCRemoteSwiftPackageReference "leap-sdk" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 73FD3CDB3290BB894E59494E /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5CED322DD1DFF2C39E0E255E /* weScan */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		96806661D07E2CF77F65F688 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3564BC2C2B2E13ADF05707C4 /* Assets.xcassets in Resources */,
+				D57892B6F222C62FE80A44F3 /* MVSMetalKernels.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5606E3D4D74EB45D0C66D5A3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7313F9F37E56446462C55B15 /* CADFloorPlanGenerator.swift in Sources */,
+				DBE2F82F603EA4FD8C70B366 /* CADFloorPlanView.swift in Sources */,
+				2F3A494549687C8E063A846F /* CompareView.swift in Sources */,
+				342A8AFA30D4D712DBCCA9DD /* DepthAnythingV2MetricIndoorSmallF16.mlpackage in Sources */,
+				2C60C086B15DDDFBDADFB047 /* DepthEngine.swift in Sources */,
+				FE594384F13FA929A2950AAE /* DualComparisonRunner.swift in Sources */,
+				AB5ED926AC27ED087C6717E6 /* HomeView.swift in Sources */,
+				A79604E77007B861973957AA /* LiquidAITunerEngine.swift in Sources */,
+				6F92D0F543364B4CDD1A8E4B /* MVSMetalEngine.swift in Sources */,
+				E9EBB335793C03F13C9683A5 /* MarchingCubes.swift in Sources */,
+				B9DFCD27C11DA9A9CD45D317 /* MeshPostProcessor.swift in Sources */,
+				46F9A08CAAB8661AD183CBEF /* MetricScaleCalibrator.swift in Sources */,
+				765D8B0D3F5EB007559ABFDE /* MoGe2ViTSNormal.mlpackage in Sources */,
+				B72642E8C7949C0E2A1175E1 /* Model3DViewport.swift in Sources */,
+				DF9DD298A0188CE0D8D9C787 /* ProcessingView.swift in Sources */,
+				743251C163C57C35D7B60975 /* ScanDetailView.swift in Sources */,
+				8E40EEF543A47C8C3CA546C3 /* ScanModels.swift in Sources */,
+				F2C93D9DE0C933448DFB45E6 /* ScanStore.swift in Sources */,
+				5C9F5D61AE27A9CAFC2085FA /* ScannerController.swift in Sources */,
+				2469C556398BF3B985687FE7 /* ScannerView.swift in Sources */,
+				AA38B4B672FD652A358B96F5 /* StereoDepthRefiner.swift in Sources */,
+				7931D1AB281C833A0FE8DD0D /* StudioClient.swift in Sources */,
+				A51FB3162DCE775F448594E5 /* TSDFVolume.swift in Sources */,
+				5FC422886A530F6A6EB1FB79 /* WeScanApp.swift in Sources */,
+				D69ED00B18DA956DAD2C7749 /* WeScanTheme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		03D80BD32093469603974361 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = QZF79SD4UY;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		5117AD10C2F468B730C85DDC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = QZF79SD4UY;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		7EF10CB1F0F82129652CA712 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = weScan;
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Captures real-time RGB video and ARKit tracking to reconstruct true-scale 3D models and CAD floor plans without LiDAR.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Connects to weScan Studio on your Mac for sub-millimeter Photogrammetry and VGGT-1B 3D reconstruction.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UIFileSharingEnabled = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wescan.scanner;
+				PRODUCT_NAME = weScan;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		EDAA3FB55E1D0E544198C150 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = weScan;
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Captures real-time RGB video and ARKit tracking to reconstruct true-scale 3D models and CAD floor plans without LiDAR.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Connects to weScan Studio on your Mac for sub-millimeter Photogrammetry and VGGT-1B 3D reconstruction.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UIFileSharingEnabled = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wescan.scanner;
+				PRODUCT_NAME = weScan;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		529819494B059451C8DCA3A9 /* Build configuration list for PBXProject "weScan" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5117AD10C2F468B730C85DDC /* Debug */,
+				03D80BD32093469603974361 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B5644F7B8B6EF261D54EAEA4 /* Build configuration list for PBXNativeTarget "weScan" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EDAA3FB55E1D0E544198C150 /* Debug */,
+				7EF10CB1F0F82129652CA712 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		57DED3814410CE977741FEDD /* XCRemoteSwiftPackageReference "leap-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Liquid4All/leap-sdk.git";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		0D50294C8230FF6EAE09E721 /* LeapSDK */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 57DED3814410CE977741FEDD /* XCRemoteSwiftPackageReference "leap-sdk" */;
+			productName = LeapSDK;
+		};
+		2EA8307524FCB06A6FCCC9BF /* LeapModelDownloader */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 57DED3814410CE977741FEDD /* XCRemoteSwiftPackageReference "leap-sdk" */;
+			productName = LeapModelDownloader;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 16CF55AC75272AF51EEF1F16 /* Project object */;
+}
