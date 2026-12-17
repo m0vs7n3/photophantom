@@ -35,6 +35,7 @@
 - **Oral Defense & Q&A Guide:** [`deliverables/PhotoPhantom_Defense_CheatSheet.md`](deliverables/PhotoPhantom_Defense_CheatSheet.md)
 - **3-Minute Quick Cheatsheet:** [`deliverables/QUICK_CHEATSHEET.md`](deliverables/QUICK_CHEATSHEET.md)
 - **CAU-blue EXERTION-style A0 poster:** [`deliverables/PhotoPhantom_Poster_CAU_Blue.pdf`](deliverables/PhotoPhantom_Poster_CAU_Blue.pdf) — royal-blue CAU layout (hero phone + ZNCC chart + error ladder, 5 icon pipeline, Question / Result / Why-it-fails cards, Live demo + Takeaway), built by [`scripts/build_poster_blue.py`](scripts/build_poster_blue.py) from [`scripts/poster_blue.html`](scripts/poster_blue.html)
+- **Research paper (claim-ready draft v1.0):** [`deliverables/PhotoPhantom_Research_Paper.pdf`](deliverables/PhotoPhantom_Research_Paper.pdf) / [`.docx`](deliverables/PhotoPhantom_Research_Paper.docx) — 8-page A4 technical report: classical pipeline lineage, single-frame ViT metric prior (MoGe-2), four-backend CoreML shootout (raw vs GT-aligned), TUM RGB-D results, ablations, failure analysis, limitations, 24 references. Built by [`scripts/build_paper.py`](scripts/build_paper.py).
 - **CAU-blue 16-slide deck (EXERTION style):** [`deliverables/PhotoPhantom_Deck_CAU_Blue.pptx`](deliverables/PhotoPhantom_Deck_CAU_Blue.pptx) / [`PDF`](deliverables/PhotoPhantom_Deck_CAU_Blue.pdf) — same content as the dark deck in CAU-blue, built by [`scripts/build_presentation_blue.py`](scripts/build_presentation_blue.py)
 
 ---
