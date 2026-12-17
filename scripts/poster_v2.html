@@ -1,0 +1,92 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>PhotoPhantom</title>
+<style>
+@page{size:841mm 1189mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{width:841mm;height:1189mm;overflow:hidden;background:#0A1530}
+.page{width:1000px;height:1414px;zoom:3.1786;position:relative;overflow:hidden;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:#fff;
+ background:radial-gradient(ellipse at 50% 0%,#1B3A78 0%,#0E2150 45%,#091433 100%);padding:34px 40px 24px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:flex-start}
+.logo{font-size:30px;font-weight:900;letter-spacing:1px}.logo span{display:inline-block;white-space:nowrap;line-height:1.2;font-weight:300;font-size:15px;letter-spacing:2px;margin-left:8px;border-left:2px solid #F59E0B;padding-left:10px}
+.course{text-align:right;font-size:15px;line-height:1.35}.course b{font-size:19px}
+.hero{margin-top:18px;overflow:hidden;display:grid;grid-template-columns:1.25fr 1fr;gap:16px;height:330px}
+.hero .big{border-radius:14px;overflow:hidden;background:#05091A;border:1px solid #2B4A8C;display:flex}
+.hero .big,.hero .side div{position:relative;min-height:0}.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.hero .side{display:grid;grid-template-rows:1fr 1fr;gap:16px}
+.hero .side div{border-radius:14px;overflow:hidden;background:#05091A;border:1px solid #2B4A8C}
+.hero .side div.fp{background:#F5F2EA}
+.hero .side img{object-fit:cover}
+.hero .side div.fp img{object-fit:contain}
+.kick{text-align:center;margin-top:30px;font-size:13px;letter-spacing:5px;color:#9FB3DD;font-weight:700}
+h1{text-align:center;font-size:104px;font-weight:900;letter-spacing:-2px;line-height:1.05;margin-top:6px}
+h2{text-align:center;font-size:33px;font-weight:800;color:#D5E0FA;margin-top:4px}
+.q{text-align:center;font-size:20px;color:#C3D2F2;margin-top:10px}
+.lab{text-align:center;font-size:12px;letter-spacing:5px;color:#8AA2D6;margin-top:30px;font-weight:700}
+.pipe{display:flex;align-items:center;gap:8px;margin-top:12px}
+.pipe .arr{font-size:22px;color:#6F8CC9}
+.box{flex:1;background:rgba(255,255,255,.07);border:1px solid #31508F;border-radius:14px;padding:12px 6px 10px;text-align:center;height:132px;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.box svg{width:62px;height:62px}
+.box b{font-size:14px;line-height:1.2}.box small{display:block;font-weight:400;color:#9FB3DD;font-size:11px}
+.cards{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:14px;margin-top:22px}
+.card{background:rgba(255,255,255,.07);border:1px solid #31508F;border-radius:14px;padding:16px 18px;min-height:230px}
+.card h3{font-size:18px;margin-bottom:10px}
+.card p{font-size:21px;line-height:1.3;color:#E4ECFF}
+.tag{display:inline-block;margin-top:14px;font-size:11px;font-weight:800;letter-spacing:1px;color:#FF7A8A;border:1.5px solid #FF7A8A;border-radius:20px;padding:3px 10px}
+.bl{font-size:12px;color:#9FB3DD;margin-top:12px;margin-bottom:3px}
+.bar{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800}
+.bar div{height:20px;border-radius:5px}
+.bar.r div{background:#9FB3DD}.bar.o div{background:#F59E0B}.bar.c div{background:#22D3EE}
+.cap{font-size:11px;color:#9FB3DD;margin-top:10px}
+.row2{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin-top:14px}
+.demo{display:flex;gap:16px;align-items:center}
+.demo .ph{width:150px;height:96px;border-radius:8px;background:#05091A;border:1px solid #31508F;overflow:hidden;flex:none}
+.demo .ph img{width:100%;height:100%;object-fit:cover}
+.demo h3{margin:0 0 4px}.demo p{font-size:20px}
+.take{background:linear-gradient(135deg,#1C4E8F,#17467F);border:1.5px solid #5AA7F0;border-radius:14px;padding:16px 18px}
+.take h3{font-size:18px;margin-bottom:8px}.take p{font-size:21px;line-height:1.3;font-weight:600}
+.foot{margin-top:auto;text-align:center;font-size:19px;font-weight:800;border-top:1px solid #31508F;padding-top:14px}
+.foot small{display:block;font-size:12px;font-weight:400;color:#9FB3DD;margin-top:5px}
+.foot span{color:#7DE2D1;font-family:Menlo,monospace;font-size:14px;font-weight:600}
+</style></head><body><div class="page">
+ <div class="top"><div class="logo">CAU<span>CENTRAL ASIAN<br>UNIVERSITY</span></div>
+  <div class="course">Computer Vision<br><b>Final project</b></div></div>
+
+ <div class="hero">
+  <div class="big"><img src="__ROOM__"></div>
+  <div class="side"><div><img src="__DESK__"></div><div class="fp"><img src="__FLOOR__"></div></div>
+ </div>
+
+ <div class="kick">COMPUTER VISION ON A PHONE</div>
+ <h1>PhotoPhantom</h1>
+ <h2>3D SCANS WITHOUT LiDAR</h2>
+ <div class="q">Can a normal iPhone build a 3D room in seconds?</div>
+
+ <div class="lab">FROM PHOTOS TO 3D</div>
+ <div class="pipe">
+  <div class="box"><svg viewBox="0 0 60 60" fill="none" stroke="#7DE2D1" stroke-width="3"><rect x="8" y="16" width="44" height="30" rx="5"/><circle cx="30" cy="31" r="9"/><path d="M20 16l4-6h12l4 6"/></svg><b>1 Camera path<small>ARKit</small></b></div><div class="arr">→</div>
+  <div class="box"><svg viewBox="0 0 60 60" fill="none" stroke="#FBBF24" stroke-width="3"><rect x="6" y="10" width="48" height="40" rx="4"/><path d="M6 40l14-14 10 10 8-8 16 16" /><circle cx="42" cy="22" r="4"/></svg><b>2 Depth AI<small>MoGe-2</small></b></div><div class="arr">→</div>
+  <div class="box"><svg viewBox="0 0 60 60" fill="none" stroke="#22D3EE" stroke-width="3"><path d="M30 8v44M8 20l22 6 22-6M8 40l22-6 22 6"/><circle cx="30" cy="30" r="4" fill="#22D3EE"/></svg><b>3 Multi-view check<small>Metal GPU</small></b></div><div class="arr">→</div>
+  <div class="box"><svg viewBox="0 0 60 60" fill="none" stroke="#A78BFA" stroke-width="3"><path d="M30 6l22 12v24L30 54 8 42V18z"/><path d="M8 18l22 12 22-12M30 30v24"/></svg><b>4 3D mesh<small>TSDF</small></b></div><div class="arr">→</div>
+  <div class="box"><svg viewBox="0 0 60 60" fill="none" stroke="#F472B6" stroke-width="3"><path d="M8 8h44v44H8zM8 30h24M32 8v22M32 44h20"/></svg><b>5 Floor plan<small>CAD</small></b></div>
+ </div>
+
+ <div class="cards">
+  <div class="card"><h3>Question</h3><p>Is a phone AI depth guess good enough? Can multiple views fix it?</p><span class="tag">YES, 4.7× BETTER</span></div>
+  <div class="card"><h3>Result</h3>
+   <div class="bl">Depth error, TUM room (cm, lower is better)</div>
+   <div class="bar r"><div style="width:130px"></div>63.2</div>
+   <div class="bl" style="margin-top:6px">AI depth (MoGe-2)</div>
+   <div class="bar o"><div style="width:27px"></div>13.3</div>
+   <div class="bl" style="margin-top:6px">+ multi-view check</div>
+   <div class="bar c"><div style="width:12px"></div>5.6</div>
+   <div class="cap">Mac test on TUM RGB-D · scan takes 4–12 s</div></div>
+  <div class="card"><h3>Why it fails</h3><p>Mirrors, glass and blank walls have nothing to match.</p>
+   <p style="margin-top:12px"><b>Fix:</b> a live AI tuner trusts depth AI more there.</p></div>
+ </div>
+
+ <div class="row2">
+  <div class="card" style="min-height:0"><div class="demo"><div class="ph"><img src="__OBJ__"></div><div><h3>Live demo</h3><p>Any iPhone. Three tabs: Normal, AI, Compare.</p></div></div></div>
+  <div class="take"><h3>Takeaway</h3><p>Depth AI guesses. Multiple views check. Together: 3–6 cm.</p></div>
+ </div>
+
+ <div class="foot">m0vs7n3 · Supervisor: Ibragim Atadjanov<small>Built with: ARKit · CoreML · Metal · MoGe-2 · Liquid AI LFM2.5-VL · Data: TUM RGB-D · AI assistant used for drafting; the author is responsible for the work</small><span>github.com/m0vs7n3/photophantom</span></div>
+</div></body></html>
