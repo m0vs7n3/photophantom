@@ -52,7 +52,7 @@ final class MVSMetalEngine {
     init(metalSourcePath: String? = nil) throws {
         guard let dev = MTLCreateSystemDefaultDevice(),
               let queue = dev.makeCommandQueue() else {
-            throw NSError(domain: "weScan.MVSMetal", code: -1, userInfo: [
+            throw NSError(domain: "PhotoPhantom.MVSMetal", code: -1, userInfo: [
                 NSLocalizedDescriptionKey: "Metal GPU device unavailable."
             ])
         }
@@ -71,7 +71,7 @@ final class MVSMetalEngine {
                   defLib.functionNames.contains("mvs_plane_sweep") {
             lib = defLib
         } else {
-            throw NSError(domain: "weScan.MVSMetal", code: -2, userInfo: [
+            throw NSError(domain: "PhotoPhantom.MVSMetal", code: -2, userInfo: [
                 NSLocalizedDescriptionKey: "Could not load MVS.metal kernels."
             ])
         }
@@ -79,7 +79,7 @@ final class MVSMetalEngine {
         guard let f1 = lib.makeFunction(name: "mvs_plane_sweep"),
               let f2 = lib.makeFunction(name: "mvs_geometric_consistency"),
               let f3 = lib.makeFunction(name: "joint_bilateral_depth_filter") else {
-            throw NSError(domain: "weScan.MVSMetal", code: -3, userInfo: [
+            throw NSError(domain: "PhotoPhantom.MVSMetal", code: -3, userInfo: [
                 NSLocalizedDescriptionKey: "Missing required Metal compute kernel."
             ])
         }

@@ -42,17 +42,17 @@ targets:
         INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
-        INFOPLIST_KEY_CFBundleDisplayName: weScan
+        INFOPLIST_KEY_CFBundleDisplayName: PhotoPhantom
         INFOPLIST_KEY_NSCameraUsageDescription: "Captures real-time RGB video and ARKit tracking to reconstruct true-scale 3D models and CAD floor plans without LiDAR."
         INFOPLIST_KEY_UIFileSharingEnabled: YES
         INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace: YES
-        INFOPLIST_KEY_NSLocalNetworkUsageDescription: "Connects to weScan Studio on your Mac for sub-millimeter Photogrammetry and VGGT-1B 3D reconstruction."
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: "Connects to PhotoPhantom Studio on your Mac for sub-millimeter Photogrammetry and VGGT-1B 3D reconstruction."
     info:
       path: Info.plist
       properties:
-        CFBundleDisplayName: weScan
+        CFBundleDisplayName: PhotoPhantom
         NSCameraUsageDescription: "Captures real-time RGB video and ARKit tracking to reconstruct true-scale 3D models and CAD floor plans without LiDAR."
-        NSLocalNetworkUsageDescription: "Connects to weScan Studio on your Mac for sub-millimeter Photogrammetry and VGGT-1B 3D reconstruction."
+        NSLocalNetworkUsageDescription: "Connects to PhotoPhantom Studio on your Mac for sub-millimeter Photogrammetry and VGGT-1B 3D reconstruction."
         UIFileSharingEnabled: true
         LSSupportsOpeningDocumentsInPlace: true
         UIRequiredDeviceCapabilities:

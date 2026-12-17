@@ -43,5 +43,5 @@
 chmod +x scripts/download_models.sh
 ./scripts/download_models.sh
 xcodegen generate
-xcodebuild -project PhotoPhantom.xcodeproj -scheme PhotoPhantom -configuration Release -destination 'generic/platform=iOS' build
+xcodebuild -project weScan.xcodeproj -scheme weScan -configuration Release -destination 'generic/platform=iOS' build
 ```

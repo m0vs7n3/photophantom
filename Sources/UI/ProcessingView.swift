@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Hybrid on-device + automatic Tier-2 weScan Studio M5 processing screen.
+/// Hybrid on-device + automatic Tier-2 PhotoPhantom Studio M5 processing screen.
 struct ProcessingView: View {
     let payload: PendingScanPayload
     let store: ScanStore

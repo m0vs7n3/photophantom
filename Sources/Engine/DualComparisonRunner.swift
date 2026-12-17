@@ -19,7 +19,7 @@ enum DualComparisonRunner {
         let kfData = try Data(contentsOf: kfURL)
         let entries = try JSONDecoder().decode([KeyframePoseEntry].self, from: kfData)
         guard entries.count >= 2 else {
-            throw NSError(domain: "weScan.Compare", code: -1, userInfo: [
+            throw NSError(domain: "PhotoPhantom.Compare", code: -1, userInfo: [
                 NSLocalizedDescriptionKey: "Need at least 2 saved keyframes to run A/B comparison."
             ])
         }
@@ -111,7 +111,7 @@ enum DualComparisonRunner {
         }
 
         guard mvsInputs.count >= 2 else {
-            throw NSError(domain: "weScan.Compare", code: -2, userInfo: [
+            throw NSError(domain: "PhotoPhantom.Compare", code: -2, userInfo: [
                 NSLocalizedDescriptionKey: "Failed loading raw keyframes from scan."
             ])
         }

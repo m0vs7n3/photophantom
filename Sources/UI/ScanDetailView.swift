@@ -251,7 +251,7 @@ struct ScanDetailView: View {
             guard let baseURL = await StudioClient.shared.discoverStudioURL() else {
                 await MainActor.run {
                     isUpgradingStudio = false
-                    upgradeError = "Could not reach weScan Studio on your Mac (192.168.100.122:8787 / 4669.local:8787 / 172.20.10.4:8787). Make sure your iPhone and Mac are on the same Wi-Fi or Hotspot."
+                    upgradeError = "Could not reach PhotoPhantom Studio on your Mac (192.168.100.122:8787 / 4669.local:8787 / 172.20.10.4:8787). Make sure your iPhone and Mac are on the same Wi-Fi or Hotspot."
                 }
                 return
             }

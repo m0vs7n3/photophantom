@@ -1,7 +1,7 @@
 import Foundation
 import Combine
 
-/// Local filesystem persistence under Documents/Scans/ for completed weScan projects.
+/// Local filesystem persistence under Documents/Scans/ for completed PhotoPhantom projects.
 final class ScanStore: ObservableObject {
     @Published private(set) var scans: [ScanRecord] = []
 

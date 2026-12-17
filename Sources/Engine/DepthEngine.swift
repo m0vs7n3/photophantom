@@ -73,7 +73,7 @@ final class DepthEngine {
             self.portraitActiveW = 294 // 392 * (3/4) -> centered inside 518 with black letterbox bars
             self.portraitPadX = 112
         } else {
-            throw NSError(domain: "weScan.DepthEngine", code: -1, userInfo: [
+            throw NSError(domain: "PhotoPhantom.DepthEngine", code: -1, userInfo: [
                 NSLocalizedDescriptionKey: "No metric depth CoreML model found in app bundle."
             ])
         }
@@ -208,7 +208,7 @@ final class DepthEngine {
             let provider = try MLDictionaryFeatureProvider(dictionary: ["image": MLFeatureValue(pixelBuffer: inPB)])
             let prediction = try coreMLModel.prediction(from: provider)
             guard let multi = prediction.featureValue(for: "depthMeters")?.multiArrayValue else {
-                throw NSError(domain: "weScan.DepthEngine", code: -2, userInfo: [
+                throw NSError(domain: "PhotoPhantom.DepthEngine", code: -2, userInfo: [
                     NSLocalizedDescriptionKey: "Unexpected DA2 CoreML depthMeters output."
                 ])
             }
@@ -265,7 +265,7 @@ final class DepthEngine {
             guard let pts = prediction.featureValue(for: "points")?.multiArrayValue,
                   let msk = prediction.featureValue(for: "mask")?.multiArrayValue,
                   let ms = prediction.featureValue(for: "metric_scale")?.multiArrayValue else {
-                throw NSError(domain: "weScan.DepthEngine", code: -3, userInfo: [
+                throw NSError(domain: "PhotoPhantom.DepthEngine", code: -3, userInfo: [
                     NSLocalizedDescriptionKey: "Unexpected MoGe-2 CoreML output features."
                 ])
             }
@@ -325,7 +325,7 @@ final class DepthEngine {
             modelInputPB = pb
         }
         guard let pb = modelInputPB else {
-            throw NSError(domain: "weScan.DepthEngine", code: -5, userInfo: [
+            throw NSError(domain: "PhotoPhantom.DepthEngine", code: -5, userInfo: [
                 NSLocalizedDescriptionKey: "Failed to allocate CoreML input buffer."
             ])
         }

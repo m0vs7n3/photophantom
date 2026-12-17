@@ -1135,7 +1135,7 @@ enum MeshPostProcessor {
     }
 
     static func writeVertexColorOBJ(mesh: MeshData, to url: URL) {
-        var out = "# weScan Reconstructed Mesh (metric meters)\n"
+        var out = "# PhotoPhantom Reconstructed Mesh (metric meters)\n"
         out.reserveCapacity(mesh.positions.count * 40 + mesh.indices.count * 12)
         for i in 0..<mesh.positions.count {
             let p = mesh.positions[i]

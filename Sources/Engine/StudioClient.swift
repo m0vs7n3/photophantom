@@ -1,6 +1,6 @@
 import Foundation
 
-/// Result downloaded from weScan Studio M5 server after PhotogrammetrySession or VGGT-1B reconstruction.
+/// Result downloaded from PhotoPhantom Studio M5 server after PhotogrammetrySession or VGGT-1B reconstruction.
 struct StudioReconstructionResult {
     let engine: String
     let widthMeters: Float
@@ -10,10 +10,10 @@ struct StudioReconstructionResult {
     let triangleCount: Int
 }
 
-/// Auto-discovers weScan Studio on Mac M5 over Wi-Fi/Hotspot/Bonjour and runs Tier-2 Studio HD reconstruction.
+/// Auto-discovers PhotoPhantom Studio on Mac M5 over Wi-Fi/Hotspot/Bonjour and runs Tier-2 Studio HD reconstruction.
 final class StudioClient {
     static let shared = StudioClient()
-    static let customURLKey = "weScanStudioCustomURL"
+    static let customURLKey = "PhotoPhantomStudioCustomURL"
 
     private init() {}
 
@@ -80,14 +80,14 @@ final class StudioClient {
             .sorted { $0.lastPathComponent < $1.lastPathComponent }
 
         guard photoURLs.count >= 2 else {
-            throw NSError(domain: "weScan.Studio", code: -1, userInfo: [
+            throw NSError(domain: "PhotoPhantom.Studio", code: -1, userInfo: [
                 NSLocalizedDescriptionKey: "Need at least 2 captured HD photos for Studio HD reconstruction."
             ])
         }
 
-        progressHandler(0.05, "Uploading \(photoURLs.count) HD photos to weScan Studio M5...")
+        progressHandler(0.05, "Uploading \(photoURLs.count) HD photos to PhotoPhantom Studio M5...")
 
-        let boundary = "----weScanStudio-\(UUID().uuidString)"
+        let boundary = "----PhotoPhantomStudio-\(UUID().uuidString)"
         var body = Data()
 
         func appendField(_ name: String, _ value: String) {
@@ -118,7 +118,7 @@ final class StudioClient {
         body.append("--\(boundary)--\r\n".data(using: .utf8)!)
 
         guard let postURL = URL(string: "\(baseURL)/api/studio/reconstruct") else {
-            throw NSError(domain: "weScan.Studio", code: -2, userInfo: [NSLocalizedDescriptionKey: "Invalid Studio URL"])
+            throw NSError(domain: "PhotoPhantom.Studio", code: -2, userInfo: [NSLocalizedDescriptionKey: "Invalid Studio URL"])
         }
         var postReq = URLRequest(url: postURL, timeoutInterval: 60)
         postReq.httpMethod = "POST"
@@ -129,14 +129,14 @@ final class StudioClient {
         guard let http = respHTTP as? HTTPURLResponse, http.statusCode == 200,
               let json = try? JSONSerialization.jsonObject(with: respData) as? [String: Any],
               let jobID = json["job_id"] as? String else {
-            throw NSError(domain: "weScan.Studio", code: -3, userInfo: [
+            throw NSError(domain: "PhotoPhantom.Studio", code: -3, userInfo: [
                 NSLocalizedDescriptionKey: "Failed to queue Studio reconstruction job."
             ])
         }
 
         // Poll status until done or failed
         guard let statusURL = URL(string: "\(baseURL)/api/studio/status/\(jobID)") else {
-            throw NSError(domain: "weScan.Studio", code: -4, userInfo: [NSLocalizedDescriptionKey: "Invalid status URL"])
+            throw NSError(domain: "PhotoPhantom.Studio", code: -4, userInfo: [NSLocalizedDescriptionKey: "Invalid status URL"])
         }
 
         while true {
@@ -152,7 +152,7 @@ final class StudioClient {
                 break
             } else if statusStr == "failed" {
                 let err = (st["error"] as? String) ?? "Unknown Studio reconstruction failure"
-                throw NSError(domain: "weScan.Studio", code: -5, userInfo: [NSLocalizedDescriptionKey: err])
+                throw NSError(domain: "PhotoPhantom.Studio", code: -5, userInfo: [NSLocalizedDescriptionKey: err])
             }
         }
 
@@ -169,7 +169,7 @@ final class StudioClient {
             }
         }
 
-        var engine = "weScan Studio M5"
+        var engine = "PhotoPhantom Studio M5"
         var widthM = arkitBounds["widthMeters"] ?? 0.3
         var depthM = arkitBounds["depthMeters"] ?? 0.3
         var heightM = arkitBounds["heightMeters"] ?? 0.3

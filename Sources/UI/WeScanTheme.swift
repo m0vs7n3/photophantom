@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Visual tokens matching weScan's dark-slate scanner, crimson telemetry, and Studio CAD cream aesthetics.
+/// Visual tokens matching PhotoPhantom's dark-slate scanner, crimson telemetry, and Studio CAD cream aesthetics.
 enum WeScanTheme {
     static let bgDark = Color(red: 13 / 255, green: 17 / 255, blue: 23 / 255)
     static let cardDark = Color(red: 22 / 255, green: 27 / 255, blue: 34 / 255)
@@ -13,7 +13,7 @@ enum WeScanTheme {
     static let textSecondary = Color(red: 148 / 255, green: 163 / 255, blue: 184 / 255)
 }
 
-/// Branded weScan logo pill matching the top-left badge in the reference screens.
+/// Branded PhotoPhantom logo pill matching the top-left badge in the reference screens.
 struct WeScanLogoPill: View {
     var lightSurface: Bool = false
 
@@ -27,7 +27,7 @@ struct WeScanLogoPill: View {
                     .font(.system(size: 15, weight: .black, design: .rounded))
                     .foregroundColor(.white)
             }
-            Text("weScan")
+            Text("PhotoPhantom")
                 .font(.system(size: 16, weight: .bold, design: .rounded))
                 .foregroundColor(lightSurface ? WeScanTheme.cadWallDark : .white)
         }

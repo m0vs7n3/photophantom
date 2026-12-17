@@ -281,7 +281,7 @@ struct ScanRecord: Codable, Identifiable, Hashable {
         triangleCount: Int,
         photoCount: Int,
         isStudioHD: Bool = false,
-        engineLabel: String = "weScan Pro v3 · Metal MVS",
+        engineLabel: String = "PhotoPhantom Pro v3 · Metal MVS",
         plyFilename: String,
         objFilename: String,
         usdzFilename: String,
