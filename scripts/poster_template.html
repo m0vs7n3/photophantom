@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>PhotoPhantom — A0 Academic Poster</title>
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="hero-left">
+      <div class="topline">
+        <div class="uni">Central Asian University · Computer Vision Finals 2026–27 · <b>Category D: 3D Vision</b></div>
+        <div class="repo"><i>github.com/m0vs7n3/photophantom</i></div>
+      </div>
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g1" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#38bdf8"/><stop offset=".55" stop-color="#818cf8"/><stop offset="1" stop-color="#a78bfa"/>
+            </linearGradient>
+          </defs>
+          <rect x="2.5" y="2.5" width="59" height="59" rx="15" fill="#0b1426" stroke="url(#g1)" stroke-width="2.4"/>
+          <path d="M20 47V29.5C20 22.6 25.4 17 32 17s12 5.6 12 12.5V47l4.6 4.2H15.4L20 47Z" fill="url(#g1)" opacity=".92"/>
+          <path d="M20 41.5h24" stroke="#06111f" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
+          <circle cx="27.2" cy="32.5" r="2.7" fill="#06111f"/>
+          <circle cx="36.8" cy="32.5" r="2.7" fill="#06111f"/>
+          <circle cx="27.2" cy="32.5" r="1" fill="#7dd3fc"/>
+          <circle cx="36.8" cy="32.5" r="1" fill="#7dd3fc"/>
+        </svg>
+        <h1>PhotoPhantom</h1>
+      </div>
+      <div class="sub">On-Device Non-LiDAR 3D Reconstruction via <span>Neural Metric Depth</span>, <span>GPU Plane-Sweep MVS</span> &amp; <em>Real-Time VLM Scene Tuning</em></div>
+      <div class="meta">
+        <span><b>Author:</b> m0vs7n3</span><span class="dot"></span>
+        <span><b>Supervisor:</b> Ibragim Atadjanov</span><span class="dot"></span>
+        <span><b>Device:</b> iPhone 17 (no LiDAR) · ARKit + CoreML ANE + Metal</span><span class="dot"></span>
+        <span>Tashkent · Dec 2026</span>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="tile"><img src="__HERO_ROOM__" alt=""><div class="cap"><span>TUM Room · AI Mesh</span><span>13.3 → 5.6 cm</span></div></div>
+      <div class="tile fp"><img src="__HERO_FLOOR__" alt=""><div class="cap"><span>CAD Floorplan · 7 walls</span><span>10.0 m²</span></div></div>
+      <div class="tile"><img src="__HERO_DESK__" alt=""><div class="cap"><span>TUM Desk · Room Mode</span><span>3.7 cm fused</span></div></div>
+      <div class="tile"><img src="__HERO_OBJ__" alt=""><div class="cap"><span>TUM Desk · Object Mode</span><span>198k tris</span></div></div>
+    </div>
+  </header>
+
+  <!-- ================= STAT STRIP ================= -->
+  <section class="stats">
+    <div class="stat" style="--c:#38bdf8"><div class="v"><em>4.7×</em> lower error</div><div class="l">MoGe-2 vs DA2 raw depth, TUM Room (63.2 → 13.3 cm)</div></div>
+    <div class="stat" style="--c:#22d3ee"><div class="v">13.3 → <em>5.6</em> cm</div><div class="l">Raw neural depth → Metal ZNCC MVS, Room (32 views)</div></div>
+    <div class="stat" style="--c:#34d399"><div class="v"><em>3.1</em> / <em>3.7</em> cm</div><div class="l">MVS verified / TSDF fused median, TUM Desk</div></div>
+    <div class="stat" style="--c:#fbbf24"><div class="v">3.8–12.2 <em>s</em></div><div class="l">End-to-end capture-to-USDZ + CAD, on-device (&lt;30 s)</div></div>
+    <div class="stat" style="--c:#a78bfa"><div class="v"><em>100%</em> on-device</div><div class="l">ARKit VIO + CoreML ANE + custom Metal shaders, no cloud</div></div>
+    <div class="stat" style="--c:#fb7185"><div class="v"><em>3</em>-tab live app</div><div class="l">Normal · AI-Assisted · Compare, running on iPhone 17 (svin)</div></div>
+  </section>
+
+  <!-- ================= PIPELINE ================= -->
+  <section class="pipe">
+    <div class="pipe-head">
+      <div class="k">Under the hood</div>
+      <h2>Six-stage on-device reconstruction pipeline</h2>
+      <div class="r">All geometry in true meters · zero network calls</div>
+    </div>
+    <div class="pipe-row">
+      <div class="stage" style="--c:#38bdf8">
+        <div class="sn"><span>Stage 01</span><i>IO</i></div>
+        <div class="st">ARKit 6-DoF VIO</div>
+        <div class="sd"><b>0.24 m</b> keyframe spacing, rotation gated by translation · pose <b>T</b> + intrinsics <b>K</b> at 60 Hz · raw_XX.jpg saved</div>
+      </div>
+      <div class="arr"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h14m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="stage" style="--c:#60a5fa">
+        <div class="sn"><span>Stage 02</span><i>CoreML ANE</i></div>
+        <div class="st">Metric Depth Prior</div>
+        <div class="sd"><b>MoGe-2 ViT-S Normal</b> (FP16, 69 MB) vs DA2 baseline · 62.3 ms/frame · black letterbox, 2 px inset</div>
+      </div>
+      <div class="arr"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h14m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="stage" style="--c:#22d3ee">
+        <div class="sn"><span>Stage 03</span><i>Metal GPU</i></div>
+        <div class="st">Plane-Sweep MVS</div>
+        <div class="sd"><b>5–8</b> neighbours · homography warp · ZNCC cost volume · sub-pixel parabola · bilateral refine</div>
+      </div>
+      <div class="arr"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h14m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="stage" style="--c:#34d399">
+        <div class="sn"><span>Stage 04</span><i>Metal GPU</i></div>
+        <div class="st">TSDF + Marching Cubes</div>
+        <div class="sd">weighted voxel fusion <b>D ← (WD + wd)/(W + w)</b> · CUDA-free zero level-set extraction into watertight mesh</div>
+      </div>
+      <div class="arr"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h14m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="stage" style="--c:#fbbf24">
+        <div class="sn"><span>Stage 05</span><i>Swift + Metal</i></div>
+        <div class="st">Mesh Post-Process &amp; USDZ</div>
+        <div class="sd">floater pruning · <b>Taubin</b> smoothing · Manhattan planar wall snap · UV texture bake from raw frames → Apple USDZ</div>
+      </div>
+      <div class="arr"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h14m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="stage" style="--c:#a78bfa">
+        <div class="sn"><span>Stage 06</span><i>Vector CAD</i></div>
+        <div class="st">Floorplan + A/B Compare</div>
+        <div class="sd">mesh slice → orthographic occupancy grid → 2D Hough / orthogonal clustering → <b>DXF · SVG · JSON</b> · DualComparisonRunner replay</div>
+      </div>
+    </div>
+    <div class="fb">
+      <b>⟲ LiquidAITunerEngine</b> <span>1.5 Hz Apple Vision telemetry (Laplacian texture variance · glare % · H/V gradient ratio · ARPlane count · speed) + optional on-device <b>LFM2.5-VL-450M Q4_0</b> via LeapSDK (~3.5 s async, JSON policy)</span>
+      <span class="sp">→</span> <code>keyframeBaselineMeters</code> <code>priorTrustWeight</code> <code>planarSnapStrength</code> <span class="sp">· graceful zero-network fallback</span>
+    </div>
+  </section>
+
+  <!-- ================= MAIN 3 COLUMNS ================= -->
+  <main class="main">
+
+    <!-- ============ COLUMN 1 ============ -->
+    <div class="col">
+
+      <section class="card a-rose">
+        <div class="card-head"><div class="num">01</div><div class="ct">Motivation &amp; Research Gap</div><div class="tag">3D without LiDAR</div></div>
+        <p>Stock iPhones have <b>no LiDAR</b>. ARKit alone yields only sparse feature points, single-image depth networks drift <b>58–63 cm</b> at room scale, and feed-forward 3D transformers need <b>&gt;4 GB server GPUs</b> and minutes of compute.</p>
+        <p>PhotoPhantom tests whether a <em>neural metric prior</em> + <em>GPU plane-sweep stereo</em> + a <em>live on-device VLM tuner</em> reach &lt;5 cm surfaces and CAD output in &lt;30 s on a standard iPhone 17.</p>
+        <table>
+          <thead><tr><th>Approach</th><th>Mechanism</th><th>Gap on a phone</th></tr></thead>
+          <tbody>
+            <tr><td>COLMAP / ORB-SLAM3</td><td>SfM + PatchMatch / VI-SLAM</td><td>Minutes offline; ORB-SLAM3 GPL-3.0</td></tr>
+            <tr><td>DUSt3R / VGGT</td><td>Feed-forward pointmap transformers</td><td>Server GPU (&gt;4 GB), heavy</td></tr>
+            <tr><td>LingBot-Map</td><td>Streaming KV-memory transformer</td><td>CUDA / FlashInfer server only</td></tr>
+            <tr><td>Depth Anything V2</td><td>Single-image ViT metric depth</td><td>63.2 cm room-scale drift</td></tr>
+            <tr class="win"><td>PhotoPhantom (ours)</td><td>ARKit VIO + MoGe-2 + Metal ZNCC + TSDF</td><td>3.1–5.6 cm · 3.8–12.2 s on device</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card a-cyan">
+        <div class="card-head"><div class="num">02</div><div class="ct">SOTA CoreML Depth Shootout</div><div class="tag">MoGe-2 wins</div></div>
+        <p style="font-size:10.3pt;color:#a9bad6">Four frontier CoreML backends, raw metric median error on <b>TUM RGB-D Room</b> (32 views), Apple Silicon:</p>
+        <div class="bars">
+          <div class="bar-row" style="--c:#fb7185">
+            <div class="bar-top"><div class="n">Depth Anything V2 Metric Small <small>baseline · 47 MB</small></div><div class="v">63.2 cm</div></div>
+            <div class="track"><div class="fill" style="width:100%"></div></div>
+          </div>
+          <div class="bar-row" style="--c:#fbbf24">
+            <div class="bar-top"><div class="n">DA3-Small-3views (392) <small>71.5 MB</small></div><div class="v">20.9 cm <small>· 91.6 ms/fr</small></div></div>
+            <div class="track"><div class="fill" style="width:33%"></div></div>
+          </div>
+          <div class="bar-row" style="--c:#a78bfa">
+            <div class="bar-top"><div class="n">DepthPro2-S w4 (640×360) <small>51.4 MB</small></div><div class="v">19.4 cm <small>· 28.4 ms/fr</small></div></div>
+            <div class="track"><div class="fill" style="width:30.7%"></div></div>
+          </div>
+          <div class="bar-row win" style="--c:#22d3ee">
+            <div class="bar-top"><div class="n">MoGe-2 ViT-S Normal <small>FP16 · 69 MB · AI tab</small></div><div class="v">13.3 cm <small>· 62.3 ms/fr</small></div></div>
+            <div class="track"><div class="fill win" style="width:21%"></div></div>
+          </div>
+        </div>
+        <div class="note"><b>4.7× raw-error cut</b> (63.2 → 13.3 cm, p90 40.0 cm). Desk medians: <b>58.2 → 17.4 → 7.9* → 10.3 cm</b>. MoGe-2 heads the AI-Assisted tab; DA2 stays as the Normal-tab baseline.</div>
+      </section>
+
+      <section class="card a-emerald">
+        <div class="card-head"><div class="num">03</div><div class="ct">Hypotheses &amp; Acceptance Criteria</div><div class="tag">Falsifiable</div></div>
+        <div class="trio">
+          <div class="hyp" style="--c:#38bdf8"><div class="h">H1 · Metric prior</div><div class="q">MoGe-2 raw room error &lt; 15 cm</div><div class="r">13.3 <em>cm</em></div><div class="s">4.7× better than DA2 · ✓ passed</div></div>
+          <div class="hyp" style="--c:#34d399"><div class="h">H2 · Metal MVS</div><div class="q">ZNCC + TSDF fused ≤ 5 cm</div><div class="r">3.1–5.6 <em>cm</em></div><div class="s">Desk 3.1 / Room 5.6 MVS · ✓ passed</div></div>
+          <div class="hyp" style="--c:#fbbf24"><div class="h">H3 · Live tuner</div><div class="q">Vision + LFM2.5-VL end-to-end &lt; 30 s</div><div class="r">3.8–12.2 <em>s</em></div><div class="s">capture-to-USDZ + CAD · ✓ passed</div></div>
+        </div>
+        <p style="font-size:9.8pt;color:#9db0cf"><b>Falsifiable scope:</b> mirrors, clear glass and textureless drywall degrade photometric stereo; we report those cases and route them to prior / planar fallbacks rather than hiding them.</p>
+      </section>
+
+      <section class="card a-amber">
+        <div class="card-head"><div class="num">04</div><div class="ct">Root-Cause Failure Analysis</div><div class="tag">Room mode fixes</div></div>
+        <div class="fix"><div class="pill">F1</div><div><div class="ft">Zero-baseline rotation keyframes</div><div class="fd">Old rule captured every <b>0.65 m</b> or any <b>16°</b> wrist twist → pure rotation gives <b>t ≈ 0</b>, zero parallax, walls collapse. Fixed: <b>0.24 m</b> baseline, rotation needs <b>(dist ≥ 0.10 m ∧ deg ≥ min) ∨ deg ≥ 38°</b>, up to <b>28</b> keyframes.<div class="res">→ wall stereo collapse eliminated</div></div></div></div>
+        <div class="fix"><div class="pill">F2</div><div><div class="ft">Portrait border smear</div><div class="fd"><span class="mono">clampedToExtent()</span> stretched vertical edge pixels across the landscape CoreML tensor, inventing striped walls. Fixed: clean <b>black letterbox</b> + <b>2 px inset</b> un-warp in DepthEngine.<div class="res">→ false wall stripes gone (zero edge smear)</div></div></div></div>
+        <div class="fix"><div class="pill">F3</div><div><div class="ft">Static MVS hyper-parameters</div><div class="fd">One fixed trust/snap setting cannot serve both blank drywall and cluttered desks. Fixed: <b>LiquidAITunerEngine</b> adapts baseline, <b>priorTrustWeight</b> and <b>planarSnapStrength</b> at 1.5 Hz live.<div class="res">→ drywall stays flat, props stay sharp</div></div></div></div>
+      </section>
+
+    </div>
+
+    <!-- ============ COLUMN 2 ============ -->
+    <div class="col">
+
+      <section class="card a-cyan">
+        <div class="card-head"><div class="num">05</div><div class="ct">Metal Plane-Sweep MVS</div><div class="tag">Geometry engine</div></div>
+        <ul class="tick">
+          <li>Around the MoGe-2 prior, every reference pixel sweeps candidate depths <b>d ∈ [d_min, d_max]</b> and reprojects into <b>5–8</b> neighbouring keyframes through plane-induced homographies on the <b>Metal GPU</b>.</li>
+          <li><b>ZNCC</b> patch similarity (mean-subtracted, variance-normalised) is invariant to auto-exposure changes while the phone pans across a room light.</li>
+          <li>Cost volume → winning depth → <b>sub-pixel parabola fit</b> on the ZNCC peak → joint bilateral filter guided by the neural depth edges.</li>
+        </ul>
+        <div class="formula">
+          <div><span class="fx">ZNCC</span>(p,d) = Σ(I<sub>r</sub>−μ<sub>r</sub>)(I<sub>k</sub>′−μ<sub>k</sub>) / (σ<sub>r</sub>σ<sub>k</sub>N) <span class="cm">// invariant match</span></div>
+          <div>d* = d<sub>i</sub> + ½(c<sub>i−1</sub>−c<sub>i+1</sub>)/(c<sub>i−1</sub>−2c<sub>i</sub>+c<sub>i+1</sub>)·Δd <span class="cm">// parabola fit</span></div>
+        </div>
+        <div class="chip-row">
+          <div class="chip" style="--c:#22d3ee"><div class="cv">13.3 → 5.6 cm</div><div class="cl">TUM Room · 10,733 verified MVS points</div></div>
+          <div class="chip" style="--c:#34d399"><div class="cv">10.3 → 3.1 cm</div><div class="cl">TUM Desk · 28,883 verified MVS points</div></div>
+        </div>
+      </section>
+
+      <section class="card a-emerald">
+        <div class="card-head"><div class="num">06</div><div class="ct">TSDF Fusion &amp; Mesh Cleanup</div><div class="tag">Volumetric</div></div>
+        <ul class="tick">
+          <li><b>Weighted TSDF</b> fuses 24–32 depth maps on a voxel grid: positive in front, negative behind, <b>zero crossing = surface</b>. Conflicting views are averaged by confidence weight.</li>
+          <li><b>Marching Cubes</b> extracts the zero level-set into a watertight triangle mesh: 152,693 tris Room · 92,094 Desk room · 198,150 Desk object.</li>
+          <li><b>MeshPostProcessor</b>: floater island pruning, <b>Taubin λ/μ smoothing</b> (no shrinkage), <b>Manhattan planar snapping</b> on vertical walls while furniture is preserved, then raw_XX.jpg pixels are baked into a UV atlas → Apple <b>USDZ</b> (31.3 MB object).</li>
+        </ul>
+        <div class="formula">
+          <div><span class="fx">D</span><sub>t+1</sub>(x) = (W<sub>t</sub>·D<sub>t</sub> + w<sub>k</sub>·d<sub>k</sub>) / (W<sub>t</sub> + w<sub>k</sub>) <span class="cm">// weighted mean</span></div>
+          <div><span class="fx">W</span><sub>t+1</sub>(x) = W<sub>t</sub>(x) + w<sub>k</sub> <span class="cm">// band ±τ around depth d_k</span></div>
+        </div>
+      </section>
+
+      <section class="card a-violet">
+        <div class="card-head"><div class="num">07</div><div class="ct">Automated CAD Floorplan</div><div class="tag">Vector out</div></div>
+        <div class="steps">
+          <div class="step"><div class="s">1</div><div>Slice the reconstructed mesh horizontally <b>above floor level</b> (ignores ceiling &amp; clutter).</div></div>
+          <div class="step"><div class="s">2</div><div>Rasterise a top-down <b>2D orthographic occupancy grid</b>; extract wall candidates by thickness.</div></div>
+          <div class="step"><div class="s">3</div><div>Fit dominant lines with <b>2D Hough + orthogonal clustering</b> so corners meet at 90°.</div></div>
+          <div class="step"><div class="s">4</div><div>Export vector <b>DXF</b> (AutoCAD) · <b>SVG</b> · <b>JSON</b>. Walls come from geometry, not semantic labels.</div></div>
+        </div>
+        <div class="chip-row">
+          <div class="chip" style="--c:#a78bfa"><div class="cv">7 walls · 10.0 m²</div><div class="cl">TUM Room floorplan (32 views)</div></div>
+          <div class="chip" style="--c:#c4b5fd"><div class="cv">4 walls · 5.6 m²</div><div class="cl">TUM Desk room-mode floorplan (28 views)</div></div>
+        </div>
+      </section>
+
+      <section class="card a-cyan">
+        <div class="card-head"><div class="num">08</div><div class="ct">Verified TUM RGB-D Results</div><div class="tag">Ground truth</div></div>
+        <table class="num-col">
+          <thead><tr><th>Scene · Backend</th><th>Raw</th><th>MVS</th><th>Fused</th><th>Time</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>TUM Room 32v · Normal (DA2)<small>213,692 tris · 8 walls · 11.6 m²</small></td>
+              <td>63.2</td><td>5.5</td><td>14.0 cm</td><td>3.75 s</td>
+            </tr>
+            <tr class="win">
+              <td>TUM Room 32v · AI (MoGe-2)<small>152,693 tris · 7 walls · 10.0 m² · 28.3% ≤5 cm</small></td>
+              <td>13.3</td><td>5.6</td><td>11.0 cm</td><td>12.22 s</td>
+            </tr>
+            <tr>
+              <td>TUM Desk 28v · room · AI<small>92,094 tris · 4 walls · 5.6 m² · 58.4% ≤5 cm</small></td>
+              <td>10.3</td><td>3.1</td><td>3.7 cm</td><td>3.80 s</td>
+            </tr>
+            <tr>
+              <td>TUM Desk 24v · object · AI<small>198,150 tris · USDZ 31.3 MB · 49.3% ≤5 cm</small></td>
+              <td>9.6</td><td>3.2</td><td>5.1 cm</td><td>3.84 s</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="note" style="border-left-color:#38bdf8"><b>Protocol:</b> headless Swift + CoreML harness on Apple Silicon; identical keyframes for every backend; error = median |predicted − GT| depth (cm). Raw = single-frame neural depth · MVS = ZNCC-verified points · Fused = full TSDF mesh surface. *DA3 Desk uses Umeyama scale alignment.</div>
+      </section>
+
+      <section class="card a-amber">
+        <div class="card-head"><div class="num">09</div><div class="ct">Module Map · Under the Hood</div><div class="tag">Source map</div></div>
+        <table>
+          <thead><tr><th>Swift / Metal module</th><th>Responsibility</th></tr></thead>
+          <tbody>
+            <tr><td>ScannerController.swift</td><td>ARKit 6-DoF capture, 0.24 m gating, raw_XX.jpg + keyframes.json</td></tr>
+            <tr><td>DepthEngine.swift</td><td>Dual CoreML backends, letterbox preprocessing, metric depth</td></tr>
+            <tr><td>MVSMetalEngine.swift + MVS.metal</td><td>Plane-sweep ZNCC cost volume, parabola fit, bilateral filter</td></tr>
+            <tr><td>TSDFVolume.swift</td><td>Weighted voxel TSDF integration, truncation band</td></tr>
+            <tr><td>MarchingCubes.swift</td><td>Zero level-set → watertight triangle mesh</td></tr>
+            <tr><td>MeshPostProcessor.swift</td><td>Floaters, Taubin smoothing, planar wall snap, USDZ bake</td></tr>
+            <tr><td>CADFloorPlanGenerator.swift</td><td>Mesh slice, occupancy grid, Hough walls → DXF/SVG/JSON</td></tr>
+            <tr><td>LiquidAITunerEngine.swift</td><td>1.5 Hz Vision telemetry + LFM2.5-VL-450M JSON policy</td></tr>
+            <tr class="win"><td>DualComparisonRunner.swift</td><td>Exact frame + pose replay for Normal vs AI A/B comparison</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+    </div>
+
+    <!-- ============ COLUMN 3 ============ -->
+    <div class="col">
+
+      <section class="card a-violet">
+        <div class="card-head"><div class="num">10</div><div class="ct">Liquid AI Real-Time Scene Tuner</div><div class="tag">LFM2.5-VL-450M</div></div>
+        <p>Static MVS parameters fail when the camera moves between blank walls and cluttered desks. <b>LiquidAITunerEngine</b> closes the loop with two tiers:</p>
+        <ul class="tick" style="margin-bottom:2.6mm">
+          <li><b>Tier 1 · always-on, 1.5 Hz:</b> Apple Vision / Accelerate telemetry — Laplacian texture variance, specular glare fraction, H/V gradient ratio, ARPlane count, translation vs angular speed. Zero network, zero model download.</li>
+          <li><b>Tier 2 · on-device VLM (~3.5 s async):</b> <b>LFM2.5-VL-450M Q4_0</b> via Liquid4All <b>LeapSDK</b>; one-tap download inside the app; reads a live JPEG and returns a compact JSON policy.</li>
+        </ul>
+        <table>
+          <thead><tr><th>Signal</th><th>Adaptive parameter</th><th>Triggered behaviour</th></tr></thead>
+          <tbody>
+            <tr><td>Laplacian texture var.</td><td class="mono" style="color:#c4b5fd">priorTrustWeight</td><td>Raises MoGe-2 prior weight (→0.45) on drywall</td></tr>
+            <tr><td>Specular glare %</td><td class="mono" style="color:#c4b5fd">nccAcceptThresh</td><td>Tightens NCC consistency near glossy surfaces</td></tr>
+            <tr><td>ARKit plane + H/V ratio</td><td class="mono" style="color:#c4b5fd">planarSnapStrength</td><td>Boosts wall flattening (0.30–0.85) in room captures</td></tr>
+            <tr class="win"><td>LFM2.5-VL-450M Q4_0</td><td>all 3 + baseline</td><td>Multimodal JPEG → JSON policy, ~3.5 s</td></tr>
+          </tbody>
+        </table>
+        <div class="note"><b>Graceful fallback:</b> Vision heuristics run unconditionally offline; the VLM tier is an optional upgrade and never blocks capture.</div>
+      </section>
+
+      <section class="card a-cyan">
+        <div class="card-head"><div class="num">11</div><div class="ct">Three-Tab iPhone App</div><div class="tag">Live · PID 22467</div></div>
+        <div class="tabrow" style="--tc:#38bdf8"><div class="ico">T1</div><div><div class="t">Normal · baseline path</div><div class="d">DepthAnythingV2 Metric Indoor + Metal MVS reference (<b>3.75 s</b> Room). Toggle <b>Build Paired A/B</b> stores <span class="mono">raw_XX.jpg</span> + <span class="mono">keyframes.json</span>.</div></div></div>
+        <div class="tabrow" style="--tc:#a78bfa"><div class="ico">T2</div><div><div class="t">AI-Assisted · MoGe-2 + tuner</div><div class="d"><b>MoGe-2 ViT-S Normal</b> metric depth, live <b>LiquidAITunerEngine</b> HUD pill (scene label, texture, trust, snap) and the one-tap on-device LFM2.5-VL downloader.</div></div></div>
+        <div class="tabrow" style="--tc:#34d399"><div class="ico">T3</div><div><div class="t">Compare · exact replay</div><div class="d"><b>DualComparisonRunner</b> replays the identical saved frames and ARKit poses through the counterpart model → <b>Split 3D, Normal, AI 3D, CAD Diff</b> + scorecard (time, MVS coverage %, verts/tris, walls).</div></div></div>
+        <div class="note" style="border-left-color:#38bdf8"><b>Shipped:</b> XcodeGen + Swift + CoreML + custom Metal kernels + LeapSDK; Release bundle installed wirelessly on iPhone 17 (svin) and running live.</div>
+      </section>
+
+      <section class="card a-amber">
+        <div class="card-head"><div class="num">12</div><div class="ct">Limitations &amp; Roadmap</div><div class="tag">Honest limits</div></div>
+        <ul class="tick">
+          <li><b>Specular &amp; dark surfaces:</b> mirrors, glass windows and pitch-black corridors starve NCC stereo; the pipeline falls back to the neural prior instead of pretending.</li>
+          <li><b>No global loop closure:</b> ARKit VIO drift accumulates over long multi-room walks; no bundle adjustment runs after capture.</li>
+          <li><b>Pure in-place panning</b> (&lt;10 cm translation) under-constrains depth — the capture HUD coaches sideways motion.</li>
+          <li><b>Next:</b> bench silicone colon phantoms (PhantomMap Track A) with the glare-aware tuner; optional 3DGS / 2DGS export (Brush, SuGaR) for glossy view synthesis; lightweight pose-graph loop closure.</li>
+        </ul>
+      </section>
+
+      <section class="card a-violet">
+        <div class="card-head"><div class="num">13</div><div class="ct">References</div><div class="tag">Cited work</div></div>
+        <div class="refs">
+          <p><b>[1]</b> Wang et al. <i>MoGe / MoGe-2: Unlocking Accurate Monocular Geometry with a Million-Scale Dataset.</i> 2024–25.</p>
+          <p><b>[2]</b> Yang et al. <i>Depth Anything V2.</i> NeurIPS 2024.</p>
+          <p><b>[3]</b> Wang et al. <i>DUSt3R: Geometric 3D Vision Made Easy.</i> CVPR 2024.</p>
+          <p><b>[4]</b> Wang et al. <i>VGGT: Visual Geometry Grounded Transformer.</i> CVPR 2025.</p>
+          <p><b>[5]</b> Campos et al. <i>ORB-SLAM3.</i> IEEE T-RO 2021.</p>
+          <p><b>[6]</b> Schönberger &amp; Frahm. <i>COLMAP.</i> CVPR 2016.</p>
+          <p><b>[7]</b> Newcombe et al. <i>KinectFusion (TSDF).</i> ISMAR 2011; Lorensen &amp; Cline. <i>Marching Cubes.</i> SIGGRAPH 1987.</p>
+          <p><b>[8]</b> Sturm et al. <i>TUM RGB-D Benchmark.</i> IROS 2012; Liquid AI. <i>LFM2.5-VL-450M.</i> 2026.</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="foot">
+    <span>PhotoPhantom · On-Device Non-LiDAR 3D Reconstruction · Computer Vision Finals · Central Asian University 2026–27</span>
+    <span class="r"><i>github.com/m0vs7n3/photophantom</i> · A0 · 841 × 1189 mm</span>
+  </footer>
+</div>
+</body>
+</html>

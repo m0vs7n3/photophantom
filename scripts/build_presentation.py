@@ -10,7 +10,7 @@ from pptx.enum.shapes import MSO_SHAPE
 
 ROOT = Path("/Users/johan/.gemini/antigravity/scratch/weScan")
 ASSETS = ROOT / "docs" / "assets"
-OUT_PPTX = ROOT / "deliverables" / "weScan_Finals_Presentation.pptx"
+OUT_PPTX = ROOT / "deliverables" / "PhotoPhantom_Finals_Presentation.pptx"
 
 NAVY = RGBColor(15, 23, 42)
 SLATE = RGBColor(30, 41, 59)
@@ -121,7 +121,7 @@ def add_table_box(slide, left, top, width, height, rows, col_widths=None):
             cell.fill.solid()
             if r_idx == 0:
                 cell.fill.fore_color.rgb = NAVY
-            elif r_idx == len(rows) - 1 and "weScan" in str(row[0]) or "MoGe-2" in str(row[0]):
+            elif r_idx == len(rows) - 1 and "PhotoPhantom" in str(row[0]) or "MoGe-2" in str(row[0]):
                 cell.fill.fore_color.rgb = RGBColor(219, 234, 254)
             else:
                 cell.fill.fore_color.rgb = WHITE if r_idx % 2 == 1 else LIGHT_BG
@@ -130,7 +130,7 @@ def add_table_box(slide, left, top, width, height, rows, col_widths=None):
             run.text = str(val)
             run.font.name = FONT
             run.font.size = Pt(12 if r_idx > 0 else 12)
-            run.font.bold = (r_idx == 0 or "MoGe-2" in str(row[0]) or "weScan" in str(row[0]))
+            run.font.bold = (r_idx == 0 or "MoGe-2" in str(row[0]) or "PhotoPhantom" in str(row[0]))
             run.font.color.rgb = WHITE if r_idx == 0 else TEXT_DARK
 
 
@@ -143,7 +143,7 @@ def main():
     # SLIDE 1: TITLE
     s1 = prs.slides.add_slide(blank)
     set_bg(s1, NAVY)
-    add_header(s1, "Central Asian University · Computer Vision Finals (Category D: 3D Vision)", "weScan: On-Device Non-LiDAR 3D Reconstruction", 1, dark=True)
+    add_header(s1, "Central Asian University · Computer Vision Finals (Category D: 3D Vision)", "PhotoPhantom: On-Device Non-LiDAR 3D Reconstruction", 1, dark=True)
     sub = s1.shapes.add_textbox(Inches(0.55), Inches(1.4), Inches(7.4), Inches(2.2))
     tf = sub.text_frame
     tf.word_wrap = True
@@ -185,14 +185,14 @@ def main():
         "v1 Naive ARKit Point Cloud: sparse dots, no surfaces, ~20–40% drift on objects.",
         "v2 DA2 Metric Only: noisy rubbery surfaces, smeared borders in portrait capture.",
         "v3 Metal MVS + DA2: clean objects, but Room Mode still failed (63 cm error + 0.65 m baseline).",
-        "v4 weScan AI (Final): MoGe-2 ViT-S Normal (13.3 cm) + 0.24 m baseline + LiquidAITunerEngine + 3-Tab Compare.",
+        "v4 PhotoPhantom AI (Final): MoGe-2 ViT-S Normal (13.3 cm) + 0.24 m baseline + LiquidAITunerEngine + 3-Tab Compare.",
         "Verified end-to-end on real TUM RGB-D datasets and wirelessly on iPhone 17 (PID 22467)."
     ], accent=GREEN)
 
     # SLIDE 3: LITERATURE & ECOSYSTEM POSITIONING
     s3 = prs.slides.add_slide(blank)
     set_bg(s3, LIGHT_BG)
-    add_header(s3, "02 · Related Work & Ecosystem", "How Modern 3D CV Stacks Relate to weScan", 3)
+    add_header(s3, "02 · Related Work & Ecosystem", "How Modern 3D CV Stacks Relate to PhotoPhantom", 3)
     rows3 = [
         ["Method / Tool", "Core Mechanism", "Strength", "Why Not Alone on Phone?"],
         ["COLMAP / ORB-SLAM3", "SIFT/ORB + Bundle Adj. + PatchMatch", "Gold-standard geometric accuracy", "Too slow (minutes) / GPL-3.0"],
@@ -200,7 +200,7 @@ def main():
         ["LingBot-Map [ECCV'26]", "Streaming paged KV-cache context", "10,000-frame trajectories @ 20 FPS", "CUDA/FlashInfer server only"],
         ["3DGS / 2DGS / Brush / SuGaR", "Gaussian splatting + surface extraction", "Photoreal views & CAD meshes (SuGaR)", "Training stage downstream of poses"],
         ["Depth Anything V2", "Single-image ViT encoder-decoder", "Fast 47 MB CoreML on ANE", "63.2 cm scale drift in rooms"],
-        ["weScan AI (Ours)", "ARKit VIO + MoGe-2 + Metal NCC + TSDF", "3.1–5.6 cm MVS + 3.8–12.2 s on-device", "Zero cloud lock-in (<30 s)"],
+        ["PhotoPhantom AI (Ours)", "ARKit VIO + MoGe-2 + Metal NCC + TSDF", "3.1–5.6 cm MVS + 3.8–12.2 s on-device", "Zero cloud lock-in (<30 s)"],
     ]
     add_table_box(s3, 0.55, 1.45, 12.23, 5.5, rows3, col_widths=[2.6, 3.6, 3.1, 2.93])
 
