@@ -225,8 +225,10 @@ rt = ab.add_run(
     "protocol: MoGe-2 cuts raw room-depth median error from 63.2 cm (Depth Anything V2 metric baseline) to 13.4 cm (4.7×), "
     "ahead of DepthPro2-S (19.4 cm raw; 8.2 cm with ground-truth scale) and DA3-Small-3views (20.9 cm after GT alignment). "
     "Plane-sweep MVS then reduces error to 5.6 cm (room) and 3.1 cm (desk), with fused mesh errors of 11.0 and 3.7 cm and "
-    "7- and 4-wall floorplans; every stage runs in 3.8–12.2 s on an Apple Silicon Mac. We report where the prior carries "
-    "the geometry (blank walls), where classical geometry carries the prior (textured desk), and what remains open: glass "
+    "7- and 4-wall floorplans; every stage runs in 3.8–12.2 s on an Apple Silicon Mac. The shipped app also completed a "
+    "15-frame room scan on the iPhone 17 (35.7 s session, 12.9 m², 153k triangles), a qualitative end-to-end device result "
+    "without ground truth. We report where the prior carries the geometry (blank walls), where classical geometry carries "
+    "the prior (textured desk), and what remains open: glass "
     "and mirrors, global loop closure, iPhone end-to-end latency, and a controlled tuner ablation."
 )
 rt.font.size = Pt(9.4)
@@ -265,7 +267,7 @@ bullet([
     [("A measured prior-plus-geometry pipeline (Secs. 3, 4.3). ", True),
      ("Plane-sweep ZNCC over 5–8 neighbours lowers median error to 5.6 cm (room) and 3.1 cm (desk); the fused TSDF mesh "
       "reaches 11.0 and 3.7 cm, yielding USDZ meshes and 7-/4-wall CAD floorplans in 3.8–12.2 s on the Mac.", False)],
-    [("A component and failure analysis (Secs. 4.4, 4.5, 5.1). ", True),
+    [("A component and failure analysis (Secs. 4.5, 4.6, 5.1). ", True),
      ("We report where the learned prior and the classical geometry each carry accuracy, and the three root causes that "
       "made the first room-mode build fail: zero-baseline rotation keyframes, portrait border smear, and static parameters. "
       "Figures are measured; the tuner ablation and iPhone latency stay open (Tables 3 and 4).", False)],
@@ -460,7 +462,22 @@ figure(ASSETS / "paper_fig3.png", 6.55,
        "**Figure 3.** Outputs of the pipeline on TUM RGB-D: textured USDZ mesh previews for (a) Room, (b) Desk room mode, (c) Desk object "
        "mode, and (d) the vector CAD floorplan extracted from (a). Numbers under each panel are medians in cm: raw → MVS → fused.")
 
-h2("4.4  What the components contribute")
+h2("4.4  Device result on iPhone 17")
+para(
+    "The Release app was also run on the iPhone 17 test device. Seven scans were recorded during development; we report the "
+    "single best completed room scan, named Floor 2, because it is the only device run whose mesh is a complete room (Figure 4). "
+    "It used 15 frames in a 35.7 s app-recorded session and produced 153,279 triangles, a 15.2 MB USDZ, and a top-down "
+    "floorplan covering 12.9 m² (3.92 × 4.72 m) with 52 exported wall segments. No ground-truth depth exists for these scans, "
+    "so no error metric is computed and the scan is qualitative evidence only. The other six device runs were four object "
+    "scans (0.09–0.25 m²) and two partial room attempts (0.36 and 2.35 m²) with incomplete meshes; they are development "
+    "artefacts and support no claim. The Floor 2 scan shows the complete on-device path (ARKit capture, MoGe-2 CoreML, Metal "
+    "MVS, TSDF, USDZ and floorplan export) running on the phone; per-stage iPhone timings remain open (Table 4)."
+)
+figure(ASSETS / "phone_floor2.jpg", 2.75,
+       "**Figure 4.** Device result on iPhone 17: the app's preview of scan 'Floor 2' (15 frames, 35.7 s, 12.9 m², 153,279 "
+       "triangles, USDZ 15.2 MB). No ground-truth depth exists for this scan; it is a qualitative device run, not an accuracy measurement.")
+
+h2("4.5  What the components contribute")
 para(
     "Table 3 summarizes what the evidence separates. Two effects are measured directly. The depth prior dominates raw error: "
     "swapping Depth Anything V2 for MoGe-2 moves room raw from 63.2 to 13.4 cm and fused from 14.0 to 11.0 cm. The MVS stage "
@@ -481,7 +498,7 @@ table([
    cap="**Table 3.** Component summary. Quantified rows are single-variable changes on identical keyframes; the keyframe/letterbox row "
        "and the tuner row are explicitly not isolated ablations.")
 
-h2("4.5  Failure analysis: the first room-mode build")
+h2("4.6  Failure analysis: the first room-mode build")
 para(
     "Three failures were found and fixed when the v3 engine was moved from objects to rooms. F1, zero-baseline rotation "
     "keyframes: the earlier rule captured a frame every 0.65 m or on any 16° wrist rotation; rotating in place gives no "
@@ -561,7 +578,8 @@ para(
     "non-LiDAR smartphone. A MoGe-2 ViT-S prior lowers raw room-depth error from 63.2 cm to 13.4 cm (4.7×) compared with a "
     "Depth Anything V2 baseline and is the strongest native-metric model of the four backends tested (ahead of DepthPro2-S "
     "and DA3-Small-3views); a Metal plane-sweep ZNCC MVS stage then lowers error to 5.6 cm (room) and 3.1 cm (desk), and "
-    "weighted TSDF fusion yields textured meshes and 7-/4-wall vector floorplans in 3.8–12.2 s on the Mac. The prior and the "
+    "weighted TSDF fusion yields textured meshes and 7-/4-wall vector floorplans in 3.8–12.2 s on the Mac; the same pipeline "
+    "ran end-to-end on the iPhone 17 for a 15-frame room scan. The prior and the "
     "geometry play different roles: the network fills the textureless parts, and the decade-old stereo stage supplies the "
     "centimetre accuracy on textured surfaces. The open work is a controlled tuner ablation, end-to-end latency measurement on "
     "the iPhone 17, loop closure for multi-room scans and a principled treatment of mirrors and glass."
