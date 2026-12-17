@@ -20,7 +20,7 @@
       radial-gradient(150mm 140mm at 96% 30%, rgba(40,120,255,.30), transparent 65%),
       linear-gradient(162deg, #081D4E 0%, #0C2D73 30%, #13419E 58%, #0E3485 82%, #0A2A6C 100%);
   }
-  .page { position: relative; width: 841mm; height: 1189mm; padding: 26mm 34mm 16mm; display: flex; flex-direction: column; gap: 7mm; overflow: hidden; }
+  .page { position: relative; width: 841mm; height: 1189mm; padding: 26mm 34mm 16mm; display: flex; flex-direction: column; gap: 8mm; justify-content: space-between; overflow: hidden; }
   .page::before {
     content: ""; position: absolute; inset: 0; pointer-events: none;
     background: radial-gradient(120% 85% at 50% 42%, transparent 55%, rgba(3,12,40,.42) 100%);
@@ -30,11 +30,11 @@
   /* ---------- header ---------- */
   .top { display: flex; justify-content: space-between; align-items: flex-start; }
   .cau { display: flex; align-items: center; gap: 5mm; color: #fff; }
-  .cau .mark { font-size: 50pt; font-weight: 900; letter-spacing: -2.5pt; line-height: .9; }
-  .cau .bar { width: 2.6mm; height: 22mm; border-radius: 1.2mm; background: #F59E0B; }
-  .cau .name { font-size: 19pt; font-weight: 800; letter-spacing: .7pt; line-height: 1.08; }
-  .top .right { text-align: right; font-size: 16.5pt; font-weight: 750; line-height: 1.3; color: #EAF2FF; }
-  .top .right small { display: block; font-size: 12.5pt; font-weight: 600; color: #B9D2FA; margin-top: 1mm; letter-spacing: .3pt; }
+  .cau .mark { font-size: 56pt; font-weight: 900; letter-spacing: -2.5pt; line-height: .9; }
+  .cau .bar { width: 2.8mm; height: 25mm; border-radius: 1.2mm; background: #F59E0B; }
+  .cau .name { font-size: 21pt; font-weight: 800; letter-spacing: .7pt; line-height: 1.08; }
+  .top .right { text-align: right; font-size: 18.5pt; font-weight: 750; line-height: 1.3; color: #EAF2FF; }
+  .top .right small { display: block; font-size: 13.5pt; font-weight: 600; color: #B9D2FA; margin-top: 1mm; letter-spacing: .3pt; }
 
   /* ---------- hero illustration ---------- */
   .hero { width: 100%; }
@@ -42,71 +42,71 @@
 
   /* ---------- title ---------- */
   .title-block { text-align: center; margin-top: 1mm; }
-  .kick { display: flex; align-items: center; justify-content: center; gap: 5mm; font-size: 16.5pt; font-weight: 800; letter-spacing: 5.5pt; color: #D3E5FF; text-transform: uppercase; }
-  .kick svg { width: 9mm; height: 9mm; }
+  .kick { display: flex; align-items: center; justify-content: center; gap: 5mm; font-size: 19pt; font-weight: 800; letter-spacing: 5pt; color: #D3E5FF; text-transform: uppercase; }
+  .kick svg { width: 10mm; height: 10mm; }
   h1 {
-    margin-top: 5mm; font-size: 206pt; font-weight: 900; letter-spacing: -4.5pt; line-height: .9; color: #FFFFFF;
+    margin-top: 6mm; font-size: 240pt; font-weight: 900; letter-spacing: -5pt; line-height: .9; color: #FFFFFF;
     text-shadow: 0 2mm 8mm rgba(4,16,52,.45);
   }
-  h2 { margin-top: 5mm; font-size: 49pt; font-weight: 850; letter-spacing: 1.2pt; line-height: 1.05; color: #F4F8FF; text-transform: uppercase; }
-  .q { margin-top: 4.5mm; font-size: 25.5pt; font-weight: 600; color: #D9E7FF; letter-spacing: -.1pt; }
+  h2 { margin-top: 6mm; font-size: 56pt; font-weight: 850; letter-spacing: 1.4pt; line-height: 1.05; color: #F4F8FF; text-transform: uppercase; }
+  .q { margin-top: 5mm; font-size: 29pt; font-weight: 600; color: #D9E7FF; letter-spacing: -.1pt; }
 
   /* ---------- pipeline ---------- */
   .pipe { margin-top: 1mm; }
-  .pipe-label { text-align: center; font-size: 12pt; font-weight: 800; letter-spacing: 4pt; color: #C7DBFF; text-transform: uppercase; margin-bottom: 4mm; }
+  .pipe-label { text-align: center; font-size: 14pt; font-weight: 800; letter-spacing: 4.5pt; color: #C7DBFF; text-transform: uppercase; margin-bottom: 5mm; }
   .pipe-row { display: flex; align-items: center; justify-content: center; gap: 3mm; }
-  .pstage { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3mm; }
+  .pstage { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4mm; }
   .pbox {
-    width: 100%; height: 58mm; border-radius: 6mm; background: rgba(255,255,255,.075);
+    width: 100%; height: 74mm; border-radius: 7mm; background: rgba(255,255,255,.075);
     border: .45mm solid rgba(165,203,255,.34); display: flex; align-items: center; justify-content: center;
     box-shadow: inset 0 .5mm 0 rgba(255,255,255,.14), 0 2.5mm 8mm rgba(3,12,40,.25);
   }
-  .pbox svg { width: 32mm; height: 32mm; }
-  .pcap { font-size: 16.5pt; font-weight: 750; color: #EDF4FF; white-space: nowrap; }
-  .parr { flex: 0 0 9mm; display: flex; align-items: center; justify-content: center; margin-bottom: 12mm; color: #B9D3FF; }
-  .parr svg { width: 7mm; height: 7mm; }
+  .pbox svg { width: 46mm; height: 46mm; }
+  .pcap { font-size: 19.5pt; font-weight: 750; color: #EDF4FF; white-space: nowrap; }
+  .parr { flex: 0 0 10mm; display: flex; align-items: center; justify-content: center; margin-bottom: 16mm; color: #B9D3FF; }
+  .parr svg { width: 8mm; height: 8mm; }
 
   /* ---------- three cards ---------- */
-  .row3 { display: grid; grid-template-columns: 1.02fr 1.05fr 1.06fr; gap: 8mm; }
+  .row3 { display: grid; grid-template-columns: 1.02fr 1.05fr 1.06fr; gap: 9mm; }
   .card {
-    background: var(--card); border: .45mm solid var(--line); border-radius: 7mm; padding: 9mm 10mm;
+    background: var(--card); border: .48mm solid var(--line); border-radius: 8mm; padding: 11mm 12mm;
     box-shadow: inset 0 .5mm 0 rgba(255,255,255,.14), 0 3mm 10mm rgba(3,12,40,.25);
     display: flex; flex-direction: column; min-height: 0;
   }
-  .ct { font-size: 29pt; font-weight: 850; color: #fff; letter-spacing: -.2pt; margin-bottom: 5.5mm; }
-  .question-text { font-size: 23.5pt; font-weight: 650; line-height: 1.3; color: #F0F6FF; }
+  .ct { font-size: 34pt; font-weight: 850; color: #fff; letter-spacing: -.3pt; margin-bottom: 6.5mm; }
+  .question-text { font-size: 27pt; font-weight: 650; line-height: 1.3; color: #F0F6FF; }
   .pill {
     margin-top: auto; align-self: flex-start; border: .55mm solid #FD9FB2; color: #FFD3DC;
-    font: 800 12pt/1 var(--mono); letter-spacing: 1pt; padding: 2.8mm 5mm; border-radius: 12mm;
+    font: 800 13.5pt/1 var(--mono); letter-spacing: 1pt; padding: 3.2mm 5.5mm; border-radius: 12mm;
     background: rgba(251,113,133,.14); text-transform: uppercase;
   }
-  .bars { display: flex; flex-direction: column; gap: 5.2mm; margin-top: 1mm; }
-  .brow .blabel { font-size: 18.5pt; font-weight: 650; color: #E7F0FF; margin-bottom: 1.8mm; }
-  .btrack { height: 9.5mm; border-radius: 4.8mm; background: rgba(255,255,255,.17); overflow: hidden; }
+  .bars { display: flex; flex-direction: column; gap: 6.5mm; margin-top: 1mm; }
+  .brow .blabel { font-size: 21.5pt; font-weight: 650; color: #E7F0FF; margin-bottom: 1.8mm; }
+  .btrack { height: 11.5mm; border-radius: 5.8mm; background: rgba(255,255,255,.17); overflow: hidden; }
   .bfill { height: 100%; border-radius: 4.8mm; }
-  .bval { text-align: right; font: 850 22pt/1 var(--mono); margin-top: 1.2mm; letter-spacing: -.5pt; }
-  .cap { margin-top: 4mm; font-size: 13.5pt; color: var(--mut); font-weight: 600; }
-  .chart { background: #F7FAFF; border-radius: 4.5mm; padding: 4mm 4mm 3mm; box-shadow: 0 2mm 6mm rgba(3,12,40,.25); }
+  .bval { text-align: right; font: 850 25pt/1 var(--mono); margin-top: 1.2mm; letter-spacing: -.5pt; }
+  .cap { margin-top: 5mm; font-size: 16.5pt; color: var(--mut); font-weight: 600; }
+  .chart { background: #F7FAFF; border-radius: 5mm; padding: 5mm 5mm 4mm; box-shadow: 0 2mm 6mm rgba(3,12,40,.25); }
   .chart svg { width: 100%; height: auto; display: block; }
-  .why-text { margin-top: 4.5mm; font-size: 21pt; font-weight: 700; color: #F2F7FF; line-height: 1.28; }
+  .why-text { margin-top: 5.5mm; font-size: 24pt; font-weight: 700; color: #F2F7FF; line-height: 1.28; }
 
   /* ---------- bottom row ---------- */
-  .row2 { display: grid; grid-template-columns: 1.18fr .92fr; gap: 8mm; }
-  .live { display: flex; gap: 8mm; align-items: center; }
-  .shot { flex: 0 0 104mm; height: 88mm; border-radius: 5mm; overflow: hidden; border: .45mm solid rgba(165,203,255,.4); background: #172032; }
+  .row2 { display: grid; grid-template-columns: 1.2fr .9fr; gap: 9mm; }
+  .live { display: flex; flex-direction: row; gap: 10mm; align-items: center; }
+  .shot { flex: 0 0 126mm; height: 104mm; border-radius: 5mm; overflow: hidden; border: .45mm solid rgba(165,203,255,.4); background: #172032; }
   .shot img { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .live h3, .take h3 { font-size: 29pt; font-weight: 850; color: #fff; margin-bottom: 3.5mm; letter-spacing: -.2pt; }
-  .live p { font-size: 21pt; font-weight: 600; color: #E4EEFF; line-height: 1.32; }
+  .live h3, .take h3 { font-size: 34pt; font-weight: 850; color: #fff; margin-bottom: 4mm; letter-spacing: -.2pt; }
+  .live p { font-size: 24pt; font-weight: 600; color: #E4EEFF; line-height: 1.32; }
   .live p b { color: #fff; font-weight: 800; }
   .take { background: rgba(76,136,255,.36); border: .55mm solid rgba(196,222,255,.72); }
-  .take p { font-size: 26pt; font-weight: 750; color: #F7FAFF; line-height: 1.27; letter-spacing: -.1pt; }
+  .take p { font-size: 30pt; font-weight: 750; color: #F7FAFF; line-height: 1.27; letter-spacing: -.1pt; }
   .take p span { color: #9FDBFF; }
 
   /* ---------- footer ---------- */
-  .foot { margin-top: auto; text-align: center; padding-top: 4mm; }
-  .foot .who { font-size: 17pt; font-weight: 800; color: #F4F8FF; letter-spacing: .2pt; }
+  .foot { text-align: center; padding-top: 2mm; }
+  .foot .who { font-size: 19pt; font-weight: 800; color: #F4F8FF; letter-spacing: .2pt; }
   .foot .who span { color: #8FD0FF; }
-  .foot .fine { margin-top: 2mm; font-size: 11pt; color: #A9C4F2; font-weight: 600; letter-spacing: .15pt; }
+  .foot .fine { margin-top: 2.4mm; font-size: 12pt; color: #A9C4F2; font-weight: 600; letter-spacing: .15pt; }
 </style>
 </head>
 <body>
@@ -126,7 +126,7 @@
 
   <!-- ================= HERO ILLUSTRATION ================= -->
   <section class="hero">
-    <svg viewBox="0 0 1000 384" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Arial, sans-serif">
+    <svg viewBox="0 0 1000 420" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Arial, sans-serif">
       <defs>
         <linearGradient id="ladder" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#FB7185"/><stop offset=".28" stop-color="#FBBF24"/>
@@ -139,88 +139,83 @@
         <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
           <feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
         </filter>
-        <clipPath id="phoneClip"><rect x="108" y="34" width="84" height="222" rx="10"/></clipPath>
+        <clipPath id="phoneClip"><rect x="107" y="49" width="88" height="252" rx="11"/></clipPath>
       </defs>
 
       <!-- LEFT · phone + ARKit keyframe path -->
-      <ellipse cx="150" cy="352" rx="92" ry="10" fill="rgba(3,12,40,.38)"/>
-      <rect x="96" y="18" width="108" height="254" rx="20" fill="rgba(255,255,255,.06)" stroke="#D7E7FF" stroke-width="3.2"/>
-      <rect x="102" y="26" width="96" height="238" rx="15" fill="rgba(6,18,52,.55)"/>
-      <image href="__ROOM__" x="108" y="34" width="84" height="222" preserveAspectRatio="xMidYMid slice" clip-path="url(#phoneClip)" opacity=".96"/>
-      <rect x="139" y="28" width="22" height="3.6" rx="1.8" fill="#D7E7FF" opacity=".7"/>
-      <circle cx="150" cy="266" r="2.6" fill="#D7E7FF" opacity=".8"/>
-      <rect x="150" y="66" width="40" height="40" rx="6" fill="none" stroke="#9FDBFF" stroke-width="2.2"/>
-      <line x1="170" y1="66" x2="170" y2="106" stroke="#9FDBFF" stroke-width="1.2" opacity=".7"/>
-      <line x1="150" y1="86" x2="190" y2="86" stroke="#9FDBFF" stroke-width="1.2" opacity=".7"/>
-      <circle cx="170" cy="86" r="3" fill="#22D3EE"/>
+      <ellipse cx="150" cy="396" rx="96" ry="10" fill="rgba(3,12,40,.38)"/>
+      <rect x="94" y="32" width="114" height="286" rx="22" fill="rgba(255,255,255,.06)" stroke="#D7E7FF" stroke-width="3.4"/>
+      <rect x="101" y="41" width="100" height="268" rx="16" fill="rgba(6,18,52,.55)"/>
+      <image href="__DESK__" x="107" y="49" width="88" height="252" preserveAspectRatio="xMidYMid slice" clip-path="url(#phoneClip)" opacity=".96"/>
+      <rect x="140" y="43" width="22" height="4" rx="2" fill="#D7E7FF" opacity=".7"/>
+      <circle cx="151" cy="312" r="2.8" fill="#D7E7FF" opacity=".8"/>
+      <rect x="156" y="86" width="42" height="42" rx="6" fill="none" stroke="#9FDBFF" stroke-width="2.4"/>
+      <line x1="177" y1="86" x2="177" y2="128" stroke="#9FDBFF" stroke-width="1.3" opacity=".7"/>
+      <line x1="156" y1="107" x2="198" y2="107" stroke="#9FDBFF" stroke-width="1.3" opacity=".7"/>
+      <circle cx="177" cy="107" r="3.2" fill="#22D3EE"/>
       <!-- keyframe path -->
-      <path d="M 30 318 C 40 250, 78 214, 118 212 C 168 210, 205 246, 242 300" fill="none" stroke="#CFE3FF" stroke-width="2.4" stroke-dasharray="2 9" stroke-linecap="round" opacity=".85"/>
-      <circle cx="34" cy="306" r="5.5" fill="#FB7185"/><circle cx="66" cy="244" r="5.5" fill="#FBBF24"/>
-      <circle cx="118" cy="212" r="5.5" fill="#34D399"/><circle cx="182" cy="226" r="5.5" fill="#7DD3FC"/>
-      <circle cx="222" cy="272" r="5.5" fill="#A78BFA"/>
-      <text x="16" y="346" fill="#BFD8FF" font-size="15" font-weight="700" font-family="Menlo, monospace">0.24 m keys</text>
-      <text x="16" y="22" fill="#BFD8FF" font-size="13" font-weight="700" font-family="Menlo, monospace">ARKit VIO · T + K</text>
+      <path d="M 26 368 C 38 286, 76 240, 118 236 C 172 232, 214 276, 250 342" fill="none" stroke="#CFE3FF" stroke-width="2.6" stroke-dasharray="2 10" stroke-linecap="round" opacity=".85"/>
+      <circle cx="28" cy="356" r="6" fill="#FB7185"/><circle cx="60" cy="284" r="6" fill="#FBBF24"/>
+      <circle cx="118" cy="236" r="6" fill="#34D399"/><circle cx="184" cy="252" r="6" fill="#7DD3FC"/>
+      <circle cx="230" cy="306" r="6" fill="#A78BFA"/>
+      <text x="8" y="392" fill="#CFE3FF" font-size="14.5" font-weight="700" font-family="Menlo, monospace">ARKit VIO · 6-DoF poses</text>
+      <text x="8" y="412" fill="#A9C4F2" font-size="13" font-weight="700" font-family="Menlo, monospace">0.24 m keyframes · T + K</text>
 
       <!-- arrow left->center -->
-      <path d="M 262 168 h 36 m -11 -9 l 11 9 l -11 9" fill="none" stroke="#BFD8FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+      <path d="M 264 196 h 34 m -11 -9 l 11 9 l -11 9" fill="none" stroke="#BFD8FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
 
       <!-- CENTER · error funnel chart -->
-      <rect x="320" y="26" width="418" height="318" rx="18" fill="rgba(255,255,255,.055)" stroke="rgba(165,203,255,.34)" stroke-width="2"/>
-      <text x="346" y="64" fill="#EAF3FF" font-size="17" font-weight="800" letter-spacing="1.4" font-family="Menlo, monospace">RAW DEPTH → GPU STEREO</text>
-      <text x="346" y="86" fill="#A9C4F2" font-size="13.5" font-weight="600" font-family="Menlo, monospace">median error · TUM Room · cm</text>
-      <!-- grid -->
+      <rect x="312" y="18" width="436" height="384" rx="18" fill="rgba(255,255,255,.055)" stroke="rgba(165,203,255,.34)" stroke-width="2"/>
+      <text x="338" y="58" fill="#EAF3FF" font-size="17" font-weight="800" letter-spacing="1.2" font-family="Menlo, monospace">RAW DEPTH → GPU STEREO</text>
+      <text x="338" y="82" fill="#A9C4F2" font-size="13.5" font-weight="600" font-family="Menlo, monospace">median error · TUM Room · cm</text>
       <g stroke="rgba(190,215,255,.16)" stroke-width="1.4">
-        <line x1="352" y1="110" x2="712" y2="110"/><line x1="352" y1="166" x2="712" y2="166"/>
-        <line x1="352" y1="222" x2="712" y2="222"/><line x1="352" y1="278" x2="712" y2="278"/>
+        <line x1="348" y1="132" x2="724" y2="132"/><line x1="348" y1="182" x2="724" y2="182"/>
+        <line x1="348" y1="232" x2="724" y2="232"/><line x1="348" y1="282" x2="724" y2="282"/>
       </g>
       <g fill="#93B2E8" font-size="12.5" font-family="Menlo, monospace" text-anchor="end">
-        <text x="344" y="114">60</text><text x="344" y="170">40</text><text x="344" y="226">20</text><text x="344" y="282">0</text>
+        <text x="340" y="136">60</text><text x="340" y="186">40</text><text x="340" y="236">20</text><text x="340" y="286">0</text>
       </g>
-      <!-- funnel curve: (370,96) 63.2 | (452,236) 20.9 | (520,244) 19.4 | (594,276) 13.3 | (690,318) 5.6 -->
-      <path d="M 370 96 C 400 96, 418 214, 452 236 C 478 252, 510 250, 560 262 C 606 272, 650 300, 690 318"
+      <!-- funnel curve: 63.2 @124 | 20.9 @230 | 19.4 @233 | 13.3 @249 | 5.6 @268 -->
+      <path d="M 368 124 C 398 124, 418 216, 452 230 C 480 242, 512 236, 560 247 C 612 259, 654 264, 694 268"
             fill="none" stroke="url(#curveG)" stroke-width="5.5" stroke-linecap="round"/>
-      <!-- faint intermediate dots -->
-      <circle cx="452" cy="236" r="5" fill="#FBBF24" opacity=".95"/>
-      <circle cx="520" cy="244" r="5" fill="#FDBA74" opacity=".9"/>
-      <!-- main points -->
-      <circle cx="370" cy="96" r="8" fill="#FB7185"/>
-      <circle cx="594" cy="276" r="8.5" fill="#7DD3FC"/>
-      <circle cx="690" cy="318" r="10.5" fill="#22D3EE" filter="url(#glow)"/>
-      <!-- labels -->
-      <text x="370" y="78" fill="#FFE1E6" font-size="18" font-weight="800" text-anchor="middle" font-family="Menlo, monospace">63.2</text>
-      <text x="452" y="222" fill="#FDE68A" font-size="13.5" font-weight="700" text-anchor="middle" font-family="Menlo, monospace">20.9</text>
-      <text x="520" y="268" fill="#FDBA74" font-size="13.5" font-weight="700" text-anchor="middle" font-family="Menlo, monospace">19.4</text>
-      <text x="594" y="258" fill="#D6ECFF" font-size="18" font-weight="800" text-anchor="middle" font-family="Menlo, monospace">13.3</text>
-      <text x="690" y="296" fill="#A5F3FC" font-size="20" font-weight="800" text-anchor="end" font-family="Menlo, monospace">5.6</text>
-      <!-- x labels -->
+      <circle cx="452" cy="230" r="5" fill="#FBBF24"/>
+      <circle cx="520" cy="233.5" r="5" fill="#FDBA74" opacity=".9"/>
+      <circle cx="368" cy="124" r="8" fill="#FB7185"/>
+      <circle cx="594" cy="249" r="8.5" fill="#7DD3FC"/>
+      <circle cx="694" cy="268" r="10.5" fill="#22D3EE" filter="url(#glow)"/>
+      <text x="368" y="108" fill="#FFE1E6" font-size="18" font-weight="800" text-anchor="middle" font-family="Menlo, monospace">63.2</text>
+      <text x="448" y="215" fill="#FDE68A" font-size="12.5" font-weight="700" text-anchor="middle" font-family="Menlo, monospace">20.9</text>
+      <text x="524" y="255" fill="#FDBA74" font-size="12.5" font-weight="700" text-anchor="middle" font-family="Menlo, monospace">19.4</text>
+      <text x="594" y="231" fill="#D6ECFF" font-size="18" font-weight="800" text-anchor="middle" font-family="Menlo, monospace">13.3</text>
+      <text x="696" y="246" fill="#A5F3FC" font-size="20" font-weight="800" text-anchor="end" font-family="Menlo, monospace">5.6</text>
       <g fill="#BFD8FF" font-size="13" font-weight="700" font-family="Menlo, monospace" text-anchor="middle">
-        <text x="372" y="332">DA2</text><text x="486" y="332">DA3 · DP2</text><text x="594" y="332">MoGe-2</text><text x="690" y="332">+MVS</text>
+        <text x="370" y="322">DA2</text><text x="486" y="322">DA3 · DP2</text><text x="594" y="322">MoGe-2</text><text x="694" y="322">+MVS</text>
       </g>
+      <text x="530" y="372" fill="#8FB0E6" font-size="12.5" font-weight="600" font-family="Menlo, monospace" text-anchor="middle">lower is better · 32 views · 13.3 → 5.6 cm</text>
 
       <!-- arrow center->right -->
-      <path d="M 750 168 h 30 m -10 -9 l 10 9 l -10 9" fill="none" stroke="#BFD8FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+      <path d="M 756 196 h 28 m -10 -9 l 10 9 l -10 9" fill="none" stroke="#BFD8FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
 
-      <!-- RIGHT · error ladder (like a rating scale) -->
-      <text x="796" y="34" fill="#EAF3FF" font-size="16" font-weight="800" letter-spacing="1" font-family="Menlo, monospace">ERROR (cm) ▼</text>
-      <rect x="808" y="46" width="74" height="308" rx="12" fill="url(#ladder)"/>
+      <!-- RIGHT · error ladder -->
+      <text x="792" y="34" fill="#EAF3FF" font-size="15.5" font-weight="800" letter-spacing="1" font-family="Menlo, monospace">ERROR (cm) ▼</text>
+      <rect x="806" y="48" width="74" height="330" rx="12" fill="url(#ladder)"/>
       <g stroke="rgba(8,25,70,.45)" stroke-width="2.4">
-        <line x1="808" y1="72" x2="882" y2="72"/><line x1="808" y1="98" x2="882" y2="98"/>
-        <line x1="808" y1="124" x2="882" y2="124"/><line x1="808" y1="150" x2="882" y2="150"/>
-        <line x1="808" y1="176" x2="882" y2="176"/><line x1="808" y1="202" x2="882" y2="202"/>
-        <line x1="808" y1="228" x2="882" y2="228"/><line x1="808" y1="254" x2="882" y2="254"/>
-        <line x1="808" y1="280" x2="882" y2="280"/><line x1="808" y1="306" x2="882" y2="306"/>
-        <line x1="808" y1="332" x2="882" y2="332"/>
+        <line x1="806" y1="78" x2="880" y2="78"/><line x1="806" y1="108" x2="880" y2="108"/>
+        <line x1="806" y1="138" x2="880" y2="138"/><line x1="806" y1="168" x2="880" y2="168"/>
+        <line x1="806" y1="198" x2="880" y2="198"/><line x1="806" y1="228" x2="880" y2="228"/>
+        <line x1="806" y1="258" x2="880" y2="258"/><line x1="806" y1="288" x2="880" y2="288"/>
+        <line x1="806" y1="318" x2="880" y2="318"/><line x1="806" y1="348" x2="880" y2="348"/>
       </g>
       <g fill="#DCEAFF" font-size="13.5" font-weight="700" font-family="Menlo, monospace" text-anchor="start">
-        <text x="892" y="64">63</text><text x="892" y="90">55</text><text x="892" y="116">47</text>
-        <text x="892" y="142">39</text><text x="892" y="168">31</text><text x="892" y="194">24</text>
-        <text x="892" y="220">18</text><text x="892" y="246">13</text><text x="892" y="272">10</text>
-        <text x="892" y="298">7</text>
+        <text x="890" y="68">63</text><text x="890" y="98">55</text><text x="890" y="128">47</text>
+        <text x="890" y="158">39</text><text x="890" y="188">31</text><text x="890" y="218">24</text>
+        <text x="890" y="248">18</text><text x="890" y="278">13</text><text x="890" y="308">10</text>
+        <text x="890" y="338">7</text>
       </g>
       <!-- marker at 5.6 -->
-      <rect x="772" y="326" width="112" height="20" rx="10" fill="#EAF6FF"/>
-      <text x="790" y="341" fill="#082258" font-size="15" font-weight="900" font-family="Menlo, monospace">5.6 cm</text>
-      <text x="888" y="341" fill="#06193F" font-size="15" font-weight="900" font-family="Menlo, monospace">◀</text>
+      <rect x="744" y="354" width="132" height="24" rx="12" fill="#EAF6FF"/>
+      <text x="758" y="371" fill="#082258" font-size="15" font-weight="900" font-family="Menlo, monospace">5.6 cm</text>
+      <text x="850" y="371" fill="#06193F" font-size="15" font-weight="900" font-family="Menlo, monospace">◀</text>
     </svg>
   </section>
 
@@ -237,7 +232,7 @@
 
   <!-- ================= PIPELINE ================= -->
   <section class="pipe">
-    <div class="pipe-label">From photons to a floor plan · six stages, one phone</div>
+    <div class="pipe-label">From photons to a floor plan · five stages, one GPU</div>
     <div class="pipe-row">
       <div class="pstage">
         <div class="pbox">
@@ -319,19 +314,17 @@
     <div class="card">
       <div class="ct">Why it fails on blank walls</div>
       <div class="chart">
-        <svg viewBox="0 0 360 168" xmlns="http://www.w3.org/2000/svg" font-family="Menlo, monospace">
-          <line x1="28" y1="12" x2="28" y2="138" stroke="#94A3B8" stroke-width="1.6"/>
-          <line x1="28" y1="138" x2="348" y2="138" stroke="#94A3B8" stroke-width="1.6"/>
-          <line x1="28" y1="76" x2="348" y2="76" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="4 4"/>
-          <!-- sharp peak: textured -->
-          <path d="M 34 128 C 96 128, 122 16, 168 16 C 214 16, 238 128, 310 128" fill="none" stroke="#0284C7" stroke-width="4" stroke-linecap="round"/>
-          <!-- flat: blank wall -->
-          <path d="M 34 112 C 90 108, 124 116, 172 104 C 220 112, 262 106, 318 110" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 6"/>
-          <circle cx="168" cy="16" r="5" fill="#0284C7"/>
-          <text x="176" y="24" fill="#0F172A" font-size="12.5" font-weight="800">textured → sharp peak d*</text>
-          <text x="150" y="100" fill="#B45309" font-size="12.5" font-weight="800">blank wall → flat</text>
-          <text x="30" y="156" fill="#475569" font-size="11.5" font-weight="700">candidate depth d →</text>
-          <text x="12" y="16" fill="#475569" font-size="11.5" font-weight="700" transform="rotate(-90 12 16) translate(-108 0)">ZNCC</text>
+        <svg viewBox="0 0 360 176" xmlns="http://www.w3.org/2000/svg" font-family="Menlo, monospace">
+          <line x1="28" y1="12" x2="28" y2="150" stroke="#94A3B8" stroke-width="1.6"/>
+          <line x1="28" y1="150" x2="348" y2="150" stroke="#94A3B8" stroke-width="1.6"/>
+          <line x1="28" y1="82" x2="348" y2="82" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="4 4"/>
+          <path d="M 34 140 C 96 140, 122 26, 168 26 C 214 26, 238 140, 310 140" fill="none" stroke="#0284C7" stroke-width="4" stroke-linecap="round"/>
+          <path d="M 34 118 C 90 114, 124 124, 172 112 C 220 120, 262 114, 318 118" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 6"/>
+          <circle cx="168" cy="26" r="5" fill="#0284C7"/>
+          <text x="182" y="34" fill="#0F172A" font-size="11.5" font-weight="800">textured → peak d*</text>
+          <text x="206" y="104" fill="#B45309" font-size="11.5" font-weight="800">blank wall → flat</text>
+          <text x="34" y="168" fill="#475569" font-size="11.5" font-weight="700">candidate depth d →</text>
+          <text x="14" y="18" fill="#475569" font-size="11.5" font-weight="700" transform="rotate(-90 14 18) translate(-128 0)">ZNCC similarity</text>
         </svg>
       </div>
       <div class="why-text">No texture, no peak — the tuner raises the prior weight and snaps the wall flat.</div>

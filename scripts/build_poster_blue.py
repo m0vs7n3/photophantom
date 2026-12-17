@@ -24,7 +24,9 @@ def uri(name: str) -> str:
 
 
 def main() -> None:
-    html = SRC.read_text().replace("__ROOM__", uri("hero_room.png")).replace("__OBJ__", uri("hero_object.png"))
+    html = (SRC.read_text().replace("__ROOM__", uri("hero_room.png"))
+           .replace("__OBJ__", uri("hero_object.png"))
+           .replace("__DESK__", uri("hero_desk.png")))
     DELIV.mkdir(exist_ok=True)
     OUT_HTML.write_text(html)
     chrome = next((p for p in CHROME if p.exists()), None) or shutil.which("chrome-headless-shell")

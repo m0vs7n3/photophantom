@@ -34,6 +34,8 @@
 - **16-Slide Finals Deck (dark, everything under the hood):** [`deliverables/PhotoPhantom_Finals_Presentation.pptx`](deliverables/PhotoPhantom_Finals_Presentation.pptx) / [`PDF`](deliverables/PhotoPhantom_Finals_Presentation.pdf) — built by [`scripts/build_presentation.py`](scripts/build_presentation.py)
 - **Oral Defense & Q&A Guide:** [`deliverables/PhotoPhantom_Defense_CheatSheet.md`](deliverables/PhotoPhantom_Defense_CheatSheet.md)
 - **3-Minute Quick Cheatsheet:** [`deliverables/QUICK_CHEATSHEET.md`](deliverables/QUICK_CHEATSHEET.md)
+- **CAU-blue EXERTION-style A0 poster:** [`deliverables/PhotoPhantom_Poster_CAU_Blue.pdf`](deliverables/PhotoPhantom_Poster_CAU_Blue.pdf) — royal-blue CAU layout (hero phone + ZNCC chart + error ladder, 5 icon pipeline, Question / Result / Why-it-fails cards, Live demo + Takeaway), built by [`scripts/build_poster_blue.py`](scripts/build_poster_blue.py) from [`scripts/poster_blue.html`](scripts/poster_blue.html)
+- **CAU-blue 16-slide deck (EXERTION style):** [`deliverables/PhotoPhantom_Deck_CAU_Blue.pptx`](deliverables/PhotoPhantom_Deck_CAU_Blue.pptx) / [`PDF`](deliverables/PhotoPhantom_Deck_CAU_Blue.pdf) — same content as the dark deck in CAU-blue, built by [`scripts/build_presentation_blue.py`](scripts/build_presentation_blue.py)
 
 ---
 
