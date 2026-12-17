@@ -1,11 +1,11 @@
-# `weScan` — Zero-to-Hero CV Finals Oral Defense Cheat Sheet
+# `PhotoPhantom` — Zero-to-Hero CV Finals Oral Defense Cheat Sheet
 
 > **Read this whole page once before walking in.** Everything you need — the 30-second pitch, plain-English intuition for every computer vision stage, why you chose each library/model, exact numbers from our verified runs, and sharp answers to tough professor questions — is right here.
 
 ---
 
 ## 1. Your 30-Second Elevator Pitch (Say This First!)
-> "Most mobile phones don't have a LiDAR scanner, yet cloud 3D models like VGGT, DUSt3R, or LingBot-Map need heavy server GPUs. We built **weScan**, a **100% on-device non-LiDAR 3D scanner running live on iPhone 17 under 13 seconds**. We combine **ARKit 6-DoF camera tracking**, a CoreML **MoGe-2 ViT-S metric depth prior** (which cut raw room depth error by **4.7×**, from 63.2 cm to 13.3 cm), custom **Metal GPU Plane-Sweep Multi-View Stereo** (locking accuracy down to **3.1–5.6 cm**), and **TSDF volumetric fusion + CAD floorplan extraction** — all steered live by an on-device **Liquid AI LFM2.5-VL** + Vision scene tuner inside a 3-tab **Normal vs AI-Assisted vs Compare** app."
+> "Most mobile phones don't have a LiDAR scanner, yet cloud 3D models like VGGT, DUSt3R, or LingBot-Map need heavy server GPUs. We built **PhotoPhantom**, a **100% on-device non-LiDAR 3D scanner running live on iPhone 17 under 13 seconds**. We combine **ARKit 6-DoF camera tracking**, a CoreML **MoGe-2 ViT-S metric depth prior** (which cut raw room depth error by **4.7×**, from 63.2 cm to 13.3 cm), custom **Metal GPU Plane-Sweep Multi-View Stereo** (locking accuracy down to **3.1–5.6 cm**), and **TSDF volumetric fusion + CAD floorplan extraction** — all steered live by an on-device **Liquid AI LFM2.5-VL** + Vision scene tuner inside a 3-tab **Normal vs AI-Assisted vs Compare** app."
 
 ---
 

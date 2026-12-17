@@ -1,6 +1,6 @@
-# weScan — On-Device Non-LiDAR 3D Reconstruction + Real-Time VLM Tuning
+# PhotoPhantom — On-Device Non-LiDAR 3D Reconstruction + Real-Time VLM Tuning
 
-**weScan** is an iOS + Metal + CoreML 3D scanner designed for standard **non-LiDAR iPhones** (tested live on **iPhone 17**). It combines **ARKit 6-DoF VIO poses**, neural metric depth (**MoGe-2 ViT-S Normal** vs **Depth Anything V2 Metric Indoor**), custom **Metal GPU Plane-Sweep Multi-View Stereo**, **TSDF volumetric fusion + Marching Cubes**, automated **CAD floorplan generation (DXF/SVG/JSON)**, and an on-device **Liquid AI `LFM2.5-VL-450M` + Vision** scene tuner inside a 3-tab **Normal · AI-Assisted · Compare** app.
+**PhotoPhantom** is an iOS + Metal + CoreML 3D scanner designed for standard **non-LiDAR iPhones** (tested live on **iPhone 17**). It combines **ARKit 6-DoF VIO poses**, neural metric depth (**MoGe-2 ViT-S Normal** vs **Depth Anything V2 Metric Indoor**), custom **Metal GPU Plane-Sweep Multi-View Stereo**, **TSDF volumetric fusion + Marching Cubes**, automated **CAD floorplan generation (DXF/SVG/JSON)**, and an on-device **Liquid AI `LFM2.5-VL-450M` + Vision** scene tuner inside a 3-tab **Normal · AI-Assisted · Compare** app.
 
 ---
 
@@ -15,7 +15,7 @@
 
 | TUM Room (32v) 3D USDZ | TUM Room CAD Floorplan | TUM Desk (Room Mode) | TUM Desk (Object Mode) |
 | :---: | :---: | :---: | :---: |
-| ![Room](docs/assets/room_preview.png) | ![Floorplan](docs/assets/room_floorplan.png) | ![Desk](docs/assets/desk_preview.png) | ![Object](docs/assets/object_preview.png) |
+| ![Room](docs/assets/hero_room.png) | ![Floorplan](docs/assets/hero_floor.png) | ![Desk](docs/assets/hero_desk.png) | ![Object](docs/assets/hero_object.png) |
 
 ---
 
@@ -30,9 +30,10 @@
 
 ## Finals Deliverables
 
-- **A0 Academic Poster PDF:** [`deliverables/weScan_A0_Poster.pdf`](deliverables/weScan_A0_Poster.pdf)
-- **10-Slide Presentation:** [`deliverables/weScan_Finals_Presentation.pptx`](deliverables/weScan_Finals_Presentation.pptx) / [`PDF`](deliverables/weScan_Finals_Presentation.pdf)
-- **Oral Defense & Q&A Guide:** [`deliverables/CV_Finals_Defense_CheatSheet.md`](deliverables/CV_Finals_Defense_CheatSheet.md)
+- **A0 Dark Academic Poster (PDF):** [`deliverables/PhotoPhantom_A0_Poster.pdf`](deliverables/PhotoPhantom_A0_Poster.pdf) — single-page 841 × 1189 mm, 15 numbered sections, built from [`scripts/poster_template.html`](scripts/poster_template.html) + [`scripts/poster.css`](scripts/poster.css) via [`scripts/build_poster.py`](scripts/build_poster.py)
+- **16-Slide Finals Deck (dark, everything under the hood):** [`deliverables/PhotoPhantom_Finals_Presentation.pptx`](deliverables/PhotoPhantom_Finals_Presentation.pptx) / [`PDF`](deliverables/PhotoPhantom_Finals_Presentation.pdf) — built by [`scripts/build_presentation.py`](scripts/build_presentation.py)
+- **Oral Defense & Q&A Guide:** [`deliverables/PhotoPhantom_Defense_CheatSheet.md`](deliverables/PhotoPhantom_Defense_CheatSheet.md)
+- **3-Minute Quick Cheatsheet:** [`deliverables/QUICK_CHEATSHEET.md`](deliverables/QUICK_CHEATSHEET.md)
 
 ---
 
@@ -42,5 +43,5 @@
 chmod +x scripts/download_models.sh
 ./scripts/download_models.sh
 xcodegen generate
-xcodebuild -project weScan.xcodeproj -scheme weScan -configuration Release -destination 'generic/platform=iOS' build
+xcodebuild -project PhotoPhantom.xcodeproj -scheme PhotoPhantom -configuration Release -destination 'generic/platform=iOS' build
 ```

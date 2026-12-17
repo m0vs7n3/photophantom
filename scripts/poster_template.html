@@ -34,7 +34,7 @@
         </svg>
         <h1>PhotoPhantom</h1>
       </div>
-      <div class="sub">On-Device Non-LiDAR 3D Reconstruction via <span>Neural Metric Depth</span>, <span>GPU Plane-Sweep MVS</span> &amp; <em>Real-Time VLM Scene Tuning</em></div>
+      <div class="sub">On-Device Non-LiDAR 3D Reconstruction via <span>Neural Metric Depth</span>,<br><span>GPU Plane-Sweep MVS</span> &amp; <em>Real-Time VLM Scene Tuning</em></div>
       <div class="meta">
         <span><b>Author:</b> m0vs7n3</span><span class="dot"></span>
         <span><b>Supervisor:</b> Ibragim Atadjanov</span><span class="dot"></span>
@@ -173,13 +173,27 @@
         <div class="fix"><div class="pill">F3</div><div><div class="ft">Static MVS hyper-parameters</div><div class="fd">One fixed trust/snap setting cannot serve both blank drywall and cluttered desks. Fixed: <b>LiquidAITunerEngine</b> adapts baseline, <b>priorTrustWeight</b> and <b>planarSnapStrength</b> at 1.5 Hz live.<div class="res">→ drywall stays flat, props stay sharp</div></div></div></div>
       </section>
 
+      <section class="card a-cyan">
+        <div class="card-head"><div class="num">05</div><div class="ct">Why These Choices · Design Decisions</div><div class="tag">Trade-offs</div></div>
+        <table>
+          <thead><tr><th>Choice</th><th>Why it beats the alternative on a phone</th></tr></thead>
+          <tbody>
+            <tr><td>ARKit VIO <small>vs COLMAP / ORB-SLAM3</small></td><td>60 Hz metric poses + intrinsics, no offline bundle adjustment, GPL-free.</td></tr>
+            <tr><td>MoGe-2 ViT-S <small>vs DepthPro2-S / DA3</small></td><td>13.3 vs 19.4 / 20.9 cm raw room error at 62 ms; stateless single-frame inference.</td></tr>
+            <tr><td>Plane-sweep ZNCC <small>vs learned MVS</small></td><td>Custom Metal shaders on the phone GPU; brightness-invariant; 5–8 real neighbours.</td></tr>
+            <tr><td>TSDF + Marching Cubes <small>vs Poisson / 3DGS</small></td><td>One weighted pass averages outliers, yields clean planar walls for CAD and USDZ.</td></tr>
+            <tr class="win"><td>Vision + VLM tuner <small>vs fixed params</small></td><td>Adapts trust / snap at 1.5 Hz; the VLM tier is optional and never blocks capture.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
     </div>
 
     <!-- ============ COLUMN 2 ============ -->
     <div class="col">
 
       <section class="card a-cyan">
-        <div class="card-head"><div class="num">05</div><div class="ct">Metal Plane-Sweep MVS</div><div class="tag">Geometry engine</div></div>
+        <div class="card-head"><div class="num">06</div><div class="ct">Metal Plane-Sweep MVS</div><div class="tag">Geometry engine</div></div>
         <ul class="tick">
           <li>Around the MoGe-2 prior, every reference pixel sweeps candidate depths <b>d ∈ [d_min, d_max]</b> and reprojects into <b>5–8</b> neighbouring keyframes through plane-induced homographies on the <b>Metal GPU</b>.</li>
           <li><b>ZNCC</b> patch similarity (mean-subtracted, variance-normalised) is invariant to auto-exposure changes while the phone pans across a room light.</li>
@@ -196,7 +210,7 @@
       </section>
 
       <section class="card a-emerald">
-        <div class="card-head"><div class="num">06</div><div class="ct">TSDF Fusion &amp; Mesh Cleanup</div><div class="tag">Volumetric</div></div>
+        <div class="card-head"><div class="num">07</div><div class="ct">TSDF Fusion &amp; Mesh Cleanup</div><div class="tag">Volumetric</div></div>
         <ul class="tick">
           <li><b>Weighted TSDF</b> fuses 24–32 depth maps on a voxel grid: positive in front, negative behind, <b>zero crossing = surface</b>. Conflicting views are averaged by confidence weight.</li>
           <li><b>Marching Cubes</b> extracts the zero level-set into a watertight triangle mesh: 152,693 tris Room · 92,094 Desk room · 198,150 Desk object.</li>
@@ -209,7 +223,7 @@
       </section>
 
       <section class="card a-violet">
-        <div class="card-head"><div class="num">07</div><div class="ct">Automated CAD Floorplan</div><div class="tag">Vector out</div></div>
+        <div class="card-head"><div class="num">08</div><div class="ct">Automated CAD Floorplan</div><div class="tag">Vector out</div></div>
         <div class="steps">
           <div class="step"><div class="s">1</div><div>Slice the reconstructed mesh horizontally <b>above floor level</b> (ignores ceiling &amp; clutter).</div></div>
           <div class="step"><div class="s">2</div><div>Rasterise a top-down <b>2D orthographic occupancy grid</b>; extract wall candidates by thickness.</div></div>
@@ -223,7 +237,7 @@
       </section>
 
       <section class="card a-cyan">
-        <div class="card-head"><div class="num">08</div><div class="ct">Verified TUM RGB-D Results</div><div class="tag">Ground truth</div></div>
+        <div class="card-head"><div class="num">09</div><div class="ct">Verified TUM RGB-D Results</div><div class="tag">Ground truth</div></div>
         <table class="num-col">
           <thead><tr><th>Scene · Backend</th><th>Raw</th><th>MVS</th><th>Fused</th><th>Time</th></tr></thead>
           <tbody>
@@ -249,7 +263,7 @@
       </section>
 
       <section class="card a-amber">
-        <div class="card-head"><div class="num">09</div><div class="ct">Module Map · Under the Hood</div><div class="tag">Source map</div></div>
+        <div class="card-head"><div class="num">10</div><div class="ct">Module Map · Under the Hood</div><div class="tag">Source map</div></div>
         <table>
           <thead><tr><th>Swift / Metal module</th><th>Responsibility</th></tr></thead>
           <tbody>
@@ -272,7 +286,7 @@
     <div class="col">
 
       <section class="card a-violet">
-        <div class="card-head"><div class="num">10</div><div class="ct">Liquid AI Real-Time Scene Tuner</div><div class="tag">LFM2.5-VL-450M</div></div>
+        <div class="card-head"><div class="num">11</div><div class="ct">Liquid AI Real-Time Scene Tuner</div><div class="tag">LFM2.5-VL-450M</div></div>
         <p>Static MVS parameters fail when the camera moves between blank walls and cluttered desks. <b>LiquidAITunerEngine</b> closes the loop with two tiers:</p>
         <ul class="tick" style="margin-bottom:2.6mm">
           <li><b>Tier 1 · always-on, 1.5 Hz:</b> Apple Vision / Accelerate telemetry — Laplacian texture variance, specular glare fraction, H/V gradient ratio, ARPlane count, translation vs angular speed. Zero network, zero model download.</li>
@@ -291,15 +305,38 @@
       </section>
 
       <section class="card a-cyan">
-        <div class="card-head"><div class="num">11</div><div class="ct">Three-Tab iPhone App</div><div class="tag">Live · PID 22467</div></div>
+        <div class="card-head"><div class="num">12</div><div class="ct">Three-Tab iPhone App</div><div class="tag">Live · PID 22467</div></div>
         <div class="tabrow" style="--tc:#38bdf8"><div class="ico">T1</div><div><div class="t">Normal · baseline path</div><div class="d">DepthAnythingV2 Metric Indoor + Metal MVS reference (<b>3.75 s</b> Room). Toggle <b>Build Paired A/B</b> stores <span class="mono">raw_XX.jpg</span> + <span class="mono">keyframes.json</span>.</div></div></div>
         <div class="tabrow" style="--tc:#a78bfa"><div class="ico">T2</div><div><div class="t">AI-Assisted · MoGe-2 + tuner</div><div class="d"><b>MoGe-2 ViT-S Normal</b> metric depth, live <b>LiquidAITunerEngine</b> HUD pill (scene label, texture, trust, snap) and the one-tap on-device LFM2.5-VL downloader.</div></div></div>
         <div class="tabrow" style="--tc:#34d399"><div class="ico">T3</div><div><div class="t">Compare · exact replay</div><div class="d"><b>DualComparisonRunner</b> replays the identical saved frames and ARKit poses through the counterpart model → <b>Split 3D, Normal, AI 3D, CAD Diff</b> + scorecard (time, MVS coverage %, verts/tris, walls).</div></div></div>
         <div class="note" style="border-left-color:#38bdf8"><b>Shipped:</b> XcodeGen + Swift + CoreML + custom Metal kernels + LeapSDK; Release bundle installed wirelessly on iPhone 17 (svin) and running live.</div>
       </section>
 
+      <section class="card a-emerald">
+        <div class="card-head"><div class="num">13</div><div class="ct">Error-Reduction Funnel</div><div class="tag">Room · 32 views</div></div>
+        <div class="bars" style="margin-top:1.6mm">
+          <div class="bar-row" style="--c:#fb7185">
+            <div class="bar-top"><div class="n">DA2 raw neural depth</div><div class="v">63.2 cm</div></div>
+            <div class="track"><div class="fill" style="width:100%"></div></div>
+          </div>
+          <div class="bar-row" style="--c:#38bdf8">
+            <div class="bar-top"><div class="n">MoGe-2 raw prior <small>4.7× better</small></div><div class="v">13.3 cm</div></div>
+            <div class="track"><div class="fill" style="width:21%"></div></div>
+          </div>
+          <div class="bar-row win" style="--c:#22d3ee">
+            <div class="bar-top"><div class="n">+ Metal plane-sweep MVS <small>10,733 verified pts</small></div><div class="v">5.6 cm</div></div>
+            <div class="track"><div class="fill win" style="width:8.9%"></div></div>
+          </div>
+          <div class="bar-row" style="--c:#a78bfa">
+            <div class="bar-top"><div class="n">+ TSDF fused mesh <small>28.3% ≤ 5 cm · 152,693 tris</small></div><div class="v">11.0 cm</div></div>
+            <div class="track"><div class="fill" style="width:17.4%"></div></div>
+          </div>
+        </div>
+        <div class="note"><b>Read it right:</b> MVS scores high-confidence stereo points; the fused figure scores the <b>entire mesh surface</b>, including textureless wall areas carried by the neural prior. Desk room mode: raw 10.3 → MVS 3.1 → fused <b>3.7 cm</b> (58.4% ≤5 cm).</div>
+      </section>
+
       <section class="card a-amber">
-        <div class="card-head"><div class="num">12</div><div class="ct">Limitations &amp; Roadmap</div><div class="tag">Honest limits</div></div>
+        <div class="card-head"><div class="num">14</div><div class="ct">Limitations &amp; Roadmap</div><div class="tag">Honest limits</div></div>
         <ul class="tick">
           <li><b>Specular &amp; dark surfaces:</b> mirrors, glass windows and pitch-black corridors starve NCC stereo; the pipeline falls back to the neural prior instead of pretending.</li>
           <li><b>No global loop closure:</b> ARKit VIO drift accumulates over long multi-room walks; no bundle adjustment runs after capture.</li>
@@ -309,7 +346,7 @@
       </section>
 
       <section class="card a-violet">
-        <div class="card-head"><div class="num">13</div><div class="ct">References</div><div class="tag">Cited work</div></div>
+        <div class="card-head"><div class="num">15</div><div class="ct">References</div><div class="tag">Cited work</div></div>
         <div class="refs">
           <p><b>[1]</b> Wang et al. <i>MoGe / MoGe-2: Unlocking Accurate Monocular Geometry with a Million-Scale Dataset.</i> 2024–25.</p>
           <p><b>[2]</b> Yang et al. <i>Depth Anything V2.</i> NeurIPS 2024.</p>

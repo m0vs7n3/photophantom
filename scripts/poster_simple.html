@@ -1,0 +1,98 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>PhotoPhantom A0 Poster</title>
+<style>
+@page{size:841mm 1189mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{width:841mm;height:1189mm;overflow:hidden;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;background:#EEF2F7;color:#0F172A}
+.page{width:841mm;height:1189mm;display:flex;flex-direction:column}
+.hero{background:linear-gradient(135deg,#0A1222,#16284A);color:#fff;padding:18mm 20mm 14mm;border-bottom:3mm solid #0EA5E9}
+.kick{font-size:20pt;font-weight:800;letter-spacing:2pt;color:#38BDF8;text-transform:uppercase}
+.title{font-size:120pt;font-weight:900;letter-spacing:-3pt;line-height:1.05;margin:4mm 0 2mm}
+.sub{font-size:34pt;font-weight:600;color:#E2E8F0;line-height:1.25}
+.meta{font-size:20pt;color:#94A3B8;margin-top:5mm}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:7mm;margin-top:10mm}
+.kpi{background:rgba(255,255,255,.07);border-top:2mm solid #38BDF8;border-radius:4mm;padding:5mm 6mm}
+.kpi b{display:block;font-size:44pt;font-weight:900;line-height:1.1}
+.kpi span{font-size:18pt;color:#A5B4C8}
+.body{flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10mm;padding:12mm 16mm;align-content:start}
+.col{zoom:1.95;display:flex;flex-direction:column;gap:10mm}
+.card{background:#fff;border:.5mm solid #CBD5E1;border-radius:5mm;padding:8mm 9mm}
+.card h2{font-size:34pt;font-weight:900;margin-bottom:4mm;display:flex;align-items:center;gap:4mm}
+.card h2 i{font-style:normal;background:#0284C7;color:#fff;border-radius:3mm;padding:0 4mm;font-size:28pt}
+.card p,.card li{font-size:25pt;line-height:1.35;color:#334155}
+.card ul{list-style:none}
+.card li{margin:2.5mm 0}
+.card li b,.card p b{color:#0F172A}
+.big{font-size:60pt;font-weight:900;color:#059669;line-height:1}
+.bad{color:#DC2626}
+img{width:100%;display:block;border-radius:3mm;background:#05080F}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm;margin-top:4mm}
+.cap{font-size:19pt;color:#475569;margin-top:2mm;text-align:center}
+.bar{display:flex;align-items:center;gap:4mm;margin:4mm 0;font-size:24pt;font-weight:700}
+.bar div{height:13mm;border-radius:3mm}
+.flow{display:flex;flex-direction:column;gap:3mm}
+.step{background:#F1F5F9;border-left:2.5mm solid #0284C7;border-radius:3mm;padding:3mm 5mm;font-size:24pt}
+.step b{color:#0369A1}
+.foot{background:#0F172A;color:#CBD5E1;padding:8mm 20mm;font-size:22pt;display:flex;justify-content:space-between}
+.foot b{color:#38BDF8}
+</style></head><body><div class="page">
+<div class="hero">
+ <div class="kick">Central Asian University · Computer Vision Finals · 3D Vision</div>
+ <div class="title">PhotoPhantom</div>
+ <div class="sub">3D scanning on a normal iPhone, no LiDAR, in under 15 seconds</div>
+ <div class="meta">m0vs7n3 · Supervisor: Ibragim Atadjanov · Tashkent, Dec 2026</div>
+ <div class="kpis">
+  <div class="kpi"><b>4.7× better</b><span>depth error 63 → 13 cm</span></div>
+  <div class="kpi"><b>3–6 cm</b><span>after multi-view check</span></div>
+  <div class="kpi"><b>4–12 s</b><span>full scan to 3D (Mac test)</span></div>
+  <div class="kpi"><b>100% on phone</b><span>no cloud, no LiDAR</span></div>
+ </div>
+</div>
+<div class="body">
+ <div class="col">
+  <div class="card"><h2><i>1</i>The problem</h2>
+   <ul><li>Most iPhones have <b>no LiDAR</b>.</li>
+   <li>One-photo depth AI is wrong by <b class="bad">60 cm</b> in a room.</li>
+   <li>Big 3D AI (VGGT, DUSt3R) needs a <b>server GPU</b>.</li>
+   <li>Goal: <b>cm accuracy, on the phone, fast</b>.</li></ul></div>
+  <div class="card"><h2><i>2</i>Our idea</h2>
+   <div class="flow">
+    <div class="step"><b>1 ARKit</b> gives camera poses</div>
+    <div class="step"><b>2 MoGe-2</b> AI guesses depth</div>
+    <div class="step"><b>3 Metal MVS</b> checks it in many views</div>
+    <div class="step"><b>4 TSDF</b> fuses it into a mesh</div>
+    <div class="step"><b>5 CAD</b> floor plan (DXF/SVG)</div>
+    <div class="step"><b>6 Liquid AI</b> tunes settings live</div>
+   </div></div>
+  <div class="card"><h2><i>3</i>Hypotheses</h2>
+   <ul><li><b>H1</b> AI depth under 15 cm ✔ <b>13.3 cm</b></li>
+   <li><b>H2</b> multi-view fix to 5 cm ✔ <b>3.1–5.6 cm</b></li>
+   <li><b>H3</b> whole scan under 30 s ✔ <b>4–12 s</b></li></ul></div>
+ </div>
+ <div class="col">
+  <div class="card"><h2><i>4</i>Which depth AI?</h2>
+   <p>Median error, TUM Room:</p>
+   <div class="bar"><div style="width:62%;background:#EF4444"></div>63 cm · DA2</div>
+   <div class="bar"><div style="width:21%;background:#F59E0B"></div>21 cm · DA3</div>
+   <div class="bar"><div style="width:19%;background:#3B82F6"></div>19 cm · DepthPro2</div>
+   <div class="bar"><div style="width:13%;background:#10B981"></div><b style="color:#047857">13 cm · MoGe-2 ✔ winner</b></div></div>
+  <div class="card"><h2><i>5</i>Real 3D results</h2>
+   <img src="__ROOM__"><div class="cap">TUM Room · 11 cm · 12 s · 7 walls</div>
+   <div class="row3"><div><img src="__DESK__"><div class="cap">Desk 3.7 cm</div></div>
+   <div><img src="__OBJ__"><div class="cap">Object 5.1 cm</div></div>
+   <div><img src="__FLOOR__" style="background:#fff"><div class="cap">CAD plan</div></div></div></div>
+ </div>
+ <div class="col">
+  <div class="card"><h2><i>6</i>Why Room mode failed</h2>
+   <ul><li>Wrist twist = <b>no movement</b> = no 3D. Fix: move <b>0.24 m</b>.</li>
+   <li>Edge pixels smeared walls. Fix: <b>black border</b>.</li>
+   <li>Fixed settings fail on blank walls. Fix: <b>live tuner</b>.</li></ul></div>
+  <div class="card"><h2><i>7</i>Live AI tuner</h2>
+   <p>Camera stats at <b>1.5 Hz</b> (texture, glare, planes) plus a tiny on-phone VLM, <b>LFM2.5-VL 450M</b>, adjust depth trust and wall snapping while you scan.</p></div>
+  <div class="card"><h2><i>8</i>The app: 3 tabs</h2>
+   <ul><li><b>Normal</b> baseline</li><li><b>AI-Assisted</b> MoGe-2 + tuner</li><li><b>Compare</b> same frames, side by side</li></ul></div>
+  <div class="card"><h2><i>9</i>Limits and next</h2>
+   <ul><li>Mirrors, glass and dark rooms are hard.</li><li>No loop closure yet.</li><li>Next: silicone colon phantoms, Gaussian splats.</li></ul></div>
+ </div>
+</div>
+<div class="foot"><span><b>PhotoPhantom</b> · Refs: MoGe-2, VGGT, DUSt3R, Depth Anything V2, LingBot-Map, ORB-SLAM3, TUM RGB-D</span><span><b>github.com/m0vs7n3/photophantom</b></span></div>
+</div></body></html>

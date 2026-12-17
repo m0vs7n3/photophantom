@@ -118,10 +118,10 @@
 
   /* ============ MAIN COLUMNS ============ */
   .main { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5.8mm; }
-  .col { display: flex; flex-direction: column; gap: 5.8mm; min-height: 0; }
+  .col { display: flex; flex-direction: column; gap: 5.8mm; min-height: 0; justify-content: space-between; }
   .card {
     --acc: var(--cyan);
-    position: relative; border-radius: 5.6mm; padding: 7.2mm 7.4mm 7.4mm;
+    position: relative; border-radius: 5.6mm; padding: 7.2mm 7.4mm 7mm;
     background: linear-gradient(180deg, rgba(16,25,47,.86), rgba(8,13,26,.92));
     border: .3mm solid var(--line); box-shadow: inset 0 .4mm 0 rgba(255,255,255,.05), 0 1.5mm 6mm rgba(0,0,0,.3);
   }
@@ -131,7 +131,7 @@
   }
   .a-cyan { --acc: #38bdf8; } .a-violet { --acc: #a78bfa; } .a-emerald { --acc: #34d399; }
   .a-amber { --acc: #fbbf24; } .a-rose { --acc: #fb7185; }
-  .card-head { display: flex; align-items: center; gap: 4mm; margin-bottom: 4.4mm; }
+  .card-head { display: flex; align-items: center; gap: 4mm; margin-bottom: 4mm; }
   .num {
     flex: 0 0 auto; min-width: 16mm; text-align: center; padding: 2.8mm 3.2mm;
     font: 800 18.5pt/1 var(--mono); color: #06111f; letter-spacing: .2pt;
@@ -144,7 +144,7 @@
     color: var(--acc); border: .26mm solid color-mix(in srgb, var(--acc) 45%, transparent);
     background: color-mix(in srgb, var(--acc) 10%, transparent); padding: 2.2mm 3mm; border-radius: 8mm; white-space: nowrap;
   }
-  .card p { margin-bottom: 4mm; }
+  .card p { margin-bottom: 3.5mm; }
   .card p:last-child { margin-bottom: 0; }
   .card p b, .li b { color: #f1f6ff; font-weight: 700; }
   .card p em, .li em { font-style: normal; color: var(--acc); font-weight: 700; }
@@ -154,7 +154,7 @@
   /* tables */
   table { width: 100%; border-collapse: collapse; font-size: 19.2pt; line-height: 1.3; }
   th { text-align: left; font: 800 12.6pt/1.2 var(--mono); letter-spacing: .3pt; text-transform: uppercase; color: #7b8fb4; padding: 2.4mm 2mm; border-bottom: .3mm solid rgba(125,165,255,.22); }
-  td { padding: 3mm 2.2mm; border-bottom: .24mm solid rgba(125,165,255,.09); vertical-align: top; color: #c7d4ea; }
+  td { padding: 2.6mm 2.2mm; border-bottom: .24mm solid rgba(125,165,255,.09); vertical-align: top; color: #c7d4ea; }
   tr:last-child td { border-bottom: none; }
   td:first-child { color: #f1f6ff; font-weight: 700; }
   tr.win td { background: rgba(56,189,248,.09); }
@@ -187,14 +187,14 @@
   .hyp .s { font-size: 15pt; color: #8fa3c4; line-height: 1.3; }
 
   /* fix rows */
-  .fix { display: flex; gap: 4mm; padding: 4mm 0; border-bottom: .24mm solid rgba(125,165,255,.09); }
+  .fix { display: flex; gap: 4mm; padding: 3.2mm 0; border-bottom: .24mm solid rgba(125,165,255,.09); }
   .fix:last-child { border-bottom: none; padding-bottom: 0; }
   .fix:first-child { padding-top: .8mm; }
   .fix .pill { flex: 0 0 auto; height: fit-content; font: 800 14pt/1 var(--mono); letter-spacing: .4pt; padding: 2mm 2.8mm; border-radius: 2.8mm; color: #1a0b12; background: linear-gradient(135deg, var(--acc), color-mix(in srgb, var(--acc) 50%, #fff)); }
   .fix .ft { font-size: 20pt; font-weight: 800; color: #f3f7ff; margin-bottom: .9mm; }
-  .fix .fd { font-size: 18pt; color: #b4c4de; line-height: 1.36; }
+  .fix .fd { font-size: 17.5pt; color: #b4c4de; line-height: 1.36; }
   .fix .fd b { color: #f1f6ff; }
-  .fix .res { display: inline-block; margin-top: 1.4mm; font: 700 15pt/1.25 var(--mono); color: var(--emerald); }
+  .fix .res { display: block; margin-top: 1mm; font: 700 15pt/1.25 var(--mono); color: var(--emerald); }
 
   /* lists */
   ul.tick { list-style: none; display: flex; flex-direction: column; gap: 3.4mm; }
