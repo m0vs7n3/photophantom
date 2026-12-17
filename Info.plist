@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>weScan</string>
+	<string>PhotoPhantom</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -32,7 +32,7 @@
 	<key>NSCameraUsageDescription</key>
 	<string>Captures real-time RGB video and ARKit tracking to reconstruct true-scale 3D models and CAD floor plans without LiDAR.</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Connects to weScan Studio on your Mac for sub-millimeter Photogrammetry and VGGT-1B 3D reconstruction.</string>
+	<string>Connects to PhotoPhantom Studio on your Mac for sub-millimeter Photogrammetry and VGGT-1B 3D reconstruction.</string>
 	<key>UIFileSharingEnabled</key>
 	<true/>
 	<key>UIRequiredDeviceCapabilities</key>
