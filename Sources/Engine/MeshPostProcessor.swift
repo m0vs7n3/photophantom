@@ -53,7 +53,7 @@ enum MeshPostProcessor {
             welded = pruneSmallComponents(mesh: welded, minTriangles: mode.minPruneTriangles)
 
             progressHandler?("Refining surface geometry...", 0.52)
-            welded = taubinSmooth(mesh: welded, passes: 6, lambda: 0.42, mu: -0.43)
+            welded = taubinSmooth(mesh: welded, passes: 3, lambda: 0.42, mu: -0.43)
             recomputeSmoothNormals(mesh: &welded)
 
             if mode == .room && planarSnapStrength > 0.05 {
@@ -538,8 +538,8 @@ enum MeshPostProcessor {
             let zBuf: [Float]   // zW x zH visibility depth buffer
         }
 
-        let zW = 384
-        let zH = 288
+        let zW = 640
+        let zH = 480
         let triCount = mesh.triangleCount
         let maxOcclusionSlack = max(0.035, 2.8 * voxelSize)
 

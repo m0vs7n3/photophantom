@@ -1,7 +1,7 @@
 import Foundation
 import simd
 
-/// Reconstruction profile differentiating Standard DepthAnythingV2+MVS vs SOTA MoGe-2 + Liquid AI Realtime Tuner.
+/// Reconstruction profile differentiating the DepthAnythingV2 baseline from the MoGe-2 ViT-S + Metal MVS pipeline.
 enum PipelineProfile: String, Codable, CaseIterable, Identifiable {
     case normal = "normal"
     case aiAssisted = "aiAssisted"
@@ -17,8 +17,8 @@ enum PipelineProfile: String, Codable, CaseIterable, Identifiable {
 
     var badgeText: String {
         switch self {
-        case .normal: return "NORMAL · DA2+MVS"
-        case .aiAssisted: return "AI · MoGe-2 + LFM"
+        case .normal: return "Normal · DA2 + MVS"
+        case .aiAssisted: return "MoGe-2 + MVS"
         }
     }
 
@@ -30,7 +30,7 @@ enum PipelineProfile: String, Codable, CaseIterable, Identifiable {
     }
 }
 
-/// Real-time local vision AI tuning parameters applied during capture, MVS fusion, and planar snap.
+/// Static per-mode pipeline parameters (recorded in scan metadata; no online tuner).
 struct AITuningProfile: Codable, Equatable {
     var sceneClass: String
     var keyframeBaselineMeters: Float
@@ -46,10 +46,10 @@ struct AITuningProfile: Codable, Equatable {
             return AITuningProfile(
                 sceneClass: "Architectural Room",
                 keyframeBaselineMeters: 0.24,
-                planarSnapStrength: 0.78,
-                mvsZnccThreshold: 0.66,
-                priorTrustWeight: 1.35,
-                tunerSource: "Vision + ARKit Neural Tuner",
+                planarSnapStrength: 0.72,
+                mvsZnccThreshold: 0.64,
+                priorTrustWeight: 1.0,
+                tunerSource: "Static scene profile",
                 liveGuidance: "Slide laterally across walls & floor"
             )
         case .object:
@@ -57,9 +57,9 @@ struct AITuningProfile: Codable, Equatable {
                 sceneClass: "Close Object",
                 keyframeBaselineMeters: 0.10,
                 planarSnapStrength: 0.25,
-                mvsZnccThreshold: 0.68,
-                priorTrustWeight: 1.15,
-                tunerSource: "Vision + ARKit Neural Tuner",
+                mvsZnccThreshold: 0.64,
+                priorTrustWeight: 1.0,
+                tunerSource: "Static scene profile",
                 liveGuidance: "Orbit smoothly 360° around object"
             )
         }
@@ -80,22 +80,22 @@ enum ScanMode: String, Codable, CaseIterable {
 
     var badgeText: String {
         switch self {
-        case .room: return "ROOM · 2.2cm"
-        case .object: return "OBJECT · 9mm"
+        case .room: return "ROOM · 1.8cm"
+        case .object: return "OBJECT · 8mm"
         }
     }
 
     var voxelSize: Float {
         switch self {
-        case .room: return 0.022     // 2.2 cm crisp architectural voxels
-        case .object: return 0.009   // 9 mm clean watertight object voxels
+        case .room: return 0.018     // 1.8 cm crisp architectural voxels
+        case .object: return 0.008   // 8 mm clean watertight object voxels
         }
     }
 
     var truncDist: Float {
         switch self {
-        case .room: return 0.072
-        case .object: return 0.028
+        case .room: return 0.054
+        case .object: return 0.024
         }
     }
 

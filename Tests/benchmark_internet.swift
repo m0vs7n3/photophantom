@@ -130,6 +130,26 @@ func percentile(_ sorted: [Float], _ p: Float) -> Float {
     return sorted[idx]
 }
 
+/// Aspect-preserving letterbox for MoGe-2 (768x512): black padding, image centred at native aspect.
+func makeMogeLetterbox(from cgImg: CGImage, dstW: Int, dstH: Int) -> (pixels: [Float], activeW: Int, activeH: Int, padX: Int, padY: Int) {
+    var rgba = [UInt8](repeating: 0, count: dstW * dstH * 4)
+    let sw = CGFloat(cgImg.width), sh = CGFloat(cgImg.height)
+    let scale = min(CGFloat(dstW) / sw, CGFloat(dstH) / sh)
+    let w2 = sw * scale, h2 = sh * scale
+    let ox = (CGFloat(dstW) - w2) * 0.5, oy = (CGFloat(dstH) - h2) * 0.5
+    let cs = CGColorSpaceCreateDeviceRGB()
+    if let ctx = CGContext(data: &rgba, width: dstW, height: dstH, bitsPerComponent: 8, bytesPerRow: dstW * 4,
+                           space: cs, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) {
+        ctx.interpolationQuality = .high
+        ctx.draw(cgImg, in: CGRect(x: ox, y: oy, width: w2, height: h2))
+    }
+    let activeW = Int(w2.rounded()), activeH = Int(h2.rounded())
+    let padX = Int((CGFloat(dstW) - CGFloat(activeW)) * 0.5), padY = Int((CGFloat(dstH) - CGFloat(activeH)) * 0.5)
+    var out = [Float](repeating: 0, count: dstW * dstH * 4)
+    for i in 0..<(dstW * dstH * 4) { out[i] = Float(rgba[i]) / 255.0 }
+    return (out, activeW, activeH, padX, padY)
+}
+
 // Parse CLI args
 @main
 struct BenchmarkRunner {
@@ -200,14 +220,14 @@ for (k, fr) in selected.enumerated() {
     let rgbaMVS = extractRGBA(from: cgImg, width: mvsW, height: mvsH)
     if modelKind == "moge2" {
         let mW = 768, mH = 512
-        let rgba768 = extractRGBA(from: cgImg, width: mW, height: mH)
+        let lb = makeMogeLetterbox(from: cgImg, dstW: mW, dstH: mH)
         let ma = try MLMultiArray(shape: [1, 3, NSNumber(value: mH), NSNumber(value: mW)], dataType: .float32)
         let plane = mW * mH
         let ptr = ma.dataPointer.bindMemory(to: Float.self, capacity: 3 * plane)
         for p in 0..<plane {
-            ptr[0 * plane + p] = Float(rgba768[p * 4 + 0]) / 255.0
-            ptr[1 * plane + p] = Float(rgba768[p * 4 + 1]) / 255.0
-            ptr[2 * plane + p] = Float(rgba768[p * 4 + 2]) / 255.0
+            ptr[0 * plane + p] = lb.pixels[p * 4 + 0]
+            ptr[1 * plane + p] = lb.pixels[p * 4 + 1]
+            ptr[2 * plane + p] = lb.pixels[p * 4 + 2]
         }
         let fp = try MLDictionaryFeatureProvider(dictionary: ["image": MLFeatureValue(multiArray: ma)])
         let out = try mlModel.prediction(from: fp)
@@ -239,7 +259,15 @@ for (k, fr) in selected.enumerated() {
                 }
             }
         }
-        neuralMVS = bilinearResize(raw768, sw: mW, sh: mH, dw: mvsW, dh: mvsH)
+        // Crop the letterboxed active region before resampling to MVS grid
+        var active = [Float](repeating: 0, count: lb.activeW * lb.activeH)
+        for y in 0..<lb.activeH {
+            for x in 0..<lb.activeW {
+                let sx = min(mW - 1, max(0, lb.padX + x)), sy = min(mH - 1, max(0, lb.padY + y))
+                active[y * lb.activeW + x] = raw768[sy * mW + sx]
+            }
+        }
+        neuralMVS = bilinearResize(active, sw: lb.activeW, sh: lb.activeH, dw: mvsW, dh: mvsH)
     } else {
         let pb = makeRGBPixelBuffer(from: cgImg, width: 518, height: 392)!
         let fp = try MLDictionaryFeatureProvider(dictionary: ["image": MLFeatureValue(pixelBuffer: pb)])

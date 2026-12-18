@@ -4,7 +4,7 @@ import ImageIO
 import simd
 
 /// Reconstructs any saved scan from its persisted keyframes.json + raw_XX.jpg images
-/// under either Normal (DA2 Metric + MVS) or AI-Assisted (MoGe-2 ViT-S Normal + MVS + AI Tuner)
+/// under either Normal (DA2 Metric + MVS) or AI-Assisted (MoGe-2 ViT-S Normal + Metal MVS)
 /// for apples-to-apples A/B comparison inside the Compare tab.
 enum DualComparisonRunner {
     static func reconstructCounterpart(
@@ -202,7 +202,7 @@ enum DualComparisonRunner {
             triangleCount: meshOut.mesh.triangleCount,
             photoCount: capturedKeyframes.count,
             isStudioHD: false,
-            engineLabel: targetProfile == .aiAssisted ? "AI · MoGe-2 + LFM + MVS" : "Normal · DA2 + MVS",
+            engineLabel: targetProfile == .aiAssisted ? "MoGe-2 + Metal MVS" : "Normal · DA2 + MVS",
             plyFilename: meshOut.plyFilename,
             objFilename: meshOut.objFilename,
             usdzFilename: meshOut.usdzFilename,
@@ -212,7 +212,7 @@ enum DualComparisonRunner {
             thumbnailFilename: cadOut.thumbnailFilename,
             pipelineProfile: targetProfile,
             depthModelName: depthEngine.activeModelName,
-            aiTunerSummary: tuning.map { "\($0.sceneClass) · Snap \(Int($0.planarSnapStrength * 100))%" },
+            aiTunerSummary: (targetProfile == .aiAssisted && source.mode == .room) ? "Snap \(Int((tuning?.planarSnapStrength ?? 0.72) * 100))%" : nil,
             processingSeconds: elapsed,
             mvsCoveragePercent: mvsPct,
             wallCount: cadOut.floorPlan.walls.count,

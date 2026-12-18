@@ -15,7 +15,7 @@ struct ProcessingView: View {
     private var steps: [String] {
         if payload.pipelineProfile == .aiAssisted {
             return [
-                "MoGe-2 metric depth & Liquid AI scene tuning",
+                "MoGe-2 metric depth (aspect-true letterbox)",
                 "Metal GPU Multi-View Stereo & planar TSDF",
                 "MRF textures, CAD plan & A/B baseline"
             ]
@@ -243,10 +243,10 @@ struct ProcessingView: View {
 
             let elapsed = CFAbsoluteTimeGetCurrent() - tStart
             let engineLabel = (payload.pipelineProfile == .aiAssisted)
-                ? "AI · MoGe-2 + LFM + MVS"
+                ? "MoGe-2 + Metal MVS"
                 : "Normal · DA2 + MVS"
-            let tunerSummary: String? = (payload.pipelineProfile == .aiAssisted)
-                ? "\(payload.aiTuning.sceneClass) · Snap \(Int(payload.aiTuning.planarSnapStrength * 100))%"
+            let tunerSummary: String? = (payload.mode == .room && payload.pipelineProfile == .aiAssisted)
+                ? "Snap \(Int(payload.aiTuning.planarSnapStrength * 100))%"
                 : nil
 
             var record = ScanRecord(

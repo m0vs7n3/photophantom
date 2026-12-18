@@ -6,10 +6,9 @@ enum HomeRootTab: Int, Hashable {
     case compare = 2
 }
 
-/// 3-Tab workspace: Normal (DepthAnythingV2 + MVS), AI-Assisted (MoGe-2 + Liquid AI Realtime Tuner), and Compare (A/B).
+/// 3-Tab workspace: Normal (DepthAnythingV2 baseline + MVS), AI-Assisted (MoGe-2 prior + Metal MVS), and Compare (A/B).
 struct HomeView: View {
     @StateObject private var store = ScanStore()
-    @StateObject private var aiTuner = LiquidAITunerEngine.shared
 
     @State private var activeTab: HomeRootTab = .aiAssisted
     @State private var showNamePrompt = false
@@ -53,8 +52,8 @@ struct HomeView: View {
                 Button("Cancel", role: .cancel) {}
             } message: {
                 Text(pendingProfile == .aiAssisted
-                     ? "Uses MoGe-2 ViT-S Normal + Liquid AI realtime scene tuning & Metal MVS (< 10 s on-device)."
-                     : "Uses baseline DepthAnythingV2 Metric Indoor + Metal GPU MVS (< 10 s on-device).")
+                     ? "Uses MoGe-2 ViT-S Normal with aspect-true letterboxing, calibrated depth, and Metal MVS."
+                     : "Uses the depth-anything-v2 baseline: DepthAnythingV2 Metric Indoor + Metal GPU MVS.")
             }
             .fullScreenCover(isPresented: $showScanner) {
                 ScannerView(
@@ -129,7 +128,7 @@ struct HomeView: View {
                 .padding(.bottom, 10)
 
                 if profile == .aiAssisted {
-                    liquidAICard
+                    pipelineCard
                         .padding(.horizontal, 16)
                         .padding(.bottom, 10)
                 }
@@ -169,10 +168,10 @@ struct HomeView: View {
                         VStack(spacing: 4) {
                             HStack(spacing: 7) {
                                 Image(systemName: "house.and.flag.fill")
-                                Text(profile == .aiAssisted ? "Scan Room (AI)" : "Scan Room")
+                                Text(profile == .aiAssisted ? "Scan Room" : "Scan Room (Baseline)")
                             }
                             .font(.system(size: 15, weight: .bold))
-                            Text(profile == .aiAssisted ? "MoGe-2 + LFM Tuner" : "DA2 Metric + MVS")
+                            Text(profile == .aiAssisted ? "MoGe-2 + Metal MVS" : "DA2 Metric + MVS")
                                 .font(.system(size: 11, weight: .medium))
                                 .foregroundColor(.white.opacity(0.84))
                         }
@@ -192,10 +191,10 @@ struct HomeView: View {
                         VStack(spacing: 4) {
                             HStack(spacing: 7) {
                                 Image(systemName: "cube.transparent.fill")
-                                Text(profile == .aiAssisted ? "Scan Object (AI)" : "Scan Object")
+                                Text(profile == .aiAssisted ? "Scan Object" : "Scan Object (Baseline)")
                             }
                             .font(.system(size: 15, weight: .bold))
-                            Text(profile == .aiAssisted ? "MoGe-2 9mm + MVS" : "DA2 9mm + MVS")
+                            Text(profile == .aiAssisted ? "MoGe-2 8mm + MVS" : "DA2 8mm + MVS")
                                 .font(.system(size: 11, weight: .medium))
                                 .foregroundColor(.white.opacity(0.86))
                         }
@@ -215,58 +214,26 @@ struct HomeView: View {
         }
     }
 
-    private var liquidAICard: some View {
+    private var pipelineCard: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 10) {
-                Image(systemName: "brain.head.profile")
+                Image(systemName: "cube.transparent.fill")
                     .font(.system(size: 18, weight: .bold))
                     .foregroundColor(WeScanTheme.meshCyan)
                     .frame(width: 34, height: 34)
                     .background(WeScanTheme.meshCyan.opacity(0.15), in: RoundedRectangle(cornerRadius: 10))
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("MoGe-2 ViT-S Normal + Liquid AI Tuner")
+                    Text("MoGe-2 ViT-S Normal + Metal MVS")
                         .font(.system(size: 13, weight: .bold))
                         .foregroundColor(.white)
-                    Text(aiTuner.liquidState.statusText)
+                    Text("Aspect-true letterbox · calibrated ZNCC plane sweep · 1.8 cm TSDF")
                         .font(.system(size: 11))
-                        .foregroundColor(aiTuner.liquidState.isReady ? WeScanTheme.trackingGreen : WeScanTheme.textSecondary)
+                        .foregroundColor(WeScanTheme.textSecondary)
                         .lineLimit(1)
                 }
 
                 Spacer()
-
-                switch aiTuner.liquidState {
-                case .notLoaded:
-                    Button {
-                        Task { await aiTuner.loadLiquidModel() }
-                    } label: {
-                        Text("Load LFM")
-                            .font(.system(size: 11, weight: .bold))
-                            .foregroundColor(.white)
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 6)
-                            .background(WeScanTheme.crimson, in: Capsule())
-                    }
-                case .downloading(let prog, _):
-                    ProgressView(value: prog)
-                        .frame(width: 54)
-                        .tint(WeScanTheme.meshCyan)
-                case .ready:
-                    Text("LFM READY")
-                        .font(.system(size: 9, weight: .heavy))
-                        .foregroundColor(.white)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 4)
-                        .background(WeScanTheme.trackingGreen, in: Capsule())
-                case .unavailable:
-                    Text("VISION TUNER")
-                        .font(.system(size: 9, weight: .heavy))
-                        .foregroundColor(.white)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 4)
-                        .background(Color.blue.opacity(0.75), in: Capsule())
-                }
             }
 
             Toggle(isOn: $autoBuildComparison) {
@@ -298,7 +265,7 @@ struct HomeView: View {
                     .font(.system(size: 19, weight: .bold))
                     .foregroundColor(.white)
                 Text(profile == .aiAssisted
-                     ? "Pairs MoGe-2 ViT-S metric geometry (4.7x lower room error than baseline) with real-time Liquid AI + Vision scene tuning."
+                     ? "MoGe-2 ViT-S metric depth prior with aspect-true letterboxing, scale-calibrated plane-sweep MVS, TSDF mesh and CAD floor plan."
                      : "Standard DepthAnythingV2 Metric Small + Metal GPU Multi-View Stereo pipeline preserved for comparison.")
                     .font(.system(size: 12))
                     .foregroundColor(WeScanTheme.textSecondary)
@@ -309,13 +276,13 @@ struct HomeView: View {
             VStack(alignment: .leading, spacing: 10) {
                 FeaturePillRow(
                     icon: "house.and.flag.fill",
-                    title: profile == .aiAssisted ? "MoGe-2 Metric Depth + Planar Snap" : "DA2 Metric + Metal MVS",
-                    sub: profile == .aiAssisted ? "Fixed 24 cm room parallax baselines & clean portrait crops" : "Standard indoor metric estimation"
+                    title: profile == .aiAssisted ? "MoGe-2 ViT-S Normal (CoreML)" : "DA2 Metric + Metal MVS",
+                    sub: profile == .aiAssisted ? "Aspect-true letterbox input · calibrated MVS · sharp HD textures" : "Baseline indoor metric estimation"
                 )
                 FeaturePillRow(
                     icon: "cpu.fill",
-                    title: profile == .aiAssisted ? "Liquid AI + Vision Realtime Tuner" : "100% On-Device (< 10 s)",
-                    sub: profile == .aiAssisted ? "Classifies walls/glare/corners live & adapts MVS parameters" : "Fast offline Metal TSDF + MRF USDZ"
+                    title: profile == .aiAssisted ? "Plane-Sweep ZNCC MVS + TSDF" : "100% On-Device",
+                    sub: profile == .aiAssisted ? "Dense 96-step sweep · robust scale alignment · 1.8 cm voxels" : "Fast off-device-compatible Metal TSDF + MRF USDZ"
                 )
             }
             .padding(14)

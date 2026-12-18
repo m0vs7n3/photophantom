@@ -40,8 +40,6 @@ final class DepthEngine {
     private let backend: BackendKind
     private let inW: Int
     private let inH: Int
-    private let portraitActiveW: Int
-    private let portraitPadX: Int
 
     private let coreMLModel: MLModel
     private let ciContext: CIContext
@@ -62,16 +60,12 @@ final class DepthEngine {
             self.activeModelName = "MoGe-2 ViT-S Normal"
             self.inW = 768
             self.inH = 512
-            self.portraitActiveW = 384 // 512 * (3/4) -> centered inside 768 with black letterbox bars
-            self.portraitPadX = 192
         } else if let url = Self.locateModel(named: "DepthAnythingV2MetricIndoorSmallF16") {
             self.coreMLModel = try Self.loadModel(at: url, config: cfg)
             self.backend = .da2Metric
             self.activeModelName = "DepthAnythingV2 Metric Small"
             self.inW = 518
             self.inH = 392
-            self.portraitActiveW = 294 // 392 * (3/4) -> centered inside 518 with black letterbox bars
-            self.portraitPadX = 112
         } else {
             throw NSError(domain: "PhotoPhantom.DepthEngine", code: -1, userInfo: [
                 NSLocalizedDescriptionKey: "No metric depth CoreML model found in app bundle."
@@ -104,6 +98,10 @@ final class DepthEngine {
         let rawH = CVPixelBufferGetHeight(capturedImage)
         let cgOrient = cgOrientation(for: interfaceOrientation)
         let isPortrait = (cgOrient == .right || cgOrient == .left)
+        let active = modelActiveRect(
+            uprightW: CGFloat(isPortrait ? rawH : rawW),
+            uprightH: CGFloat(isPortrait ? rawW : rawH)
+        )
 
         let rawDepth = try runMetricInference(
             ciImage: CIImage(cvPixelBuffer: capturedImage),
@@ -117,7 +115,7 @@ final class DepthEngine {
         sampleBufferToRaw(
             targetW: mW, targetH: mH,
             outW: inW, outH: inH,
-            orientation: cgOrient, isPortrait: isPortrait,
+            orientation: cgOrient, activeRect: active,
             readPixel: { ox, oy in rawDepth[oy * inW + ox] },
             into: &mvsDepth
         )
@@ -128,7 +126,7 @@ final class DepthEngine {
         sampleBufferToRaw(
             targetW: targetW, targetH: targetH,
             outW: inW, outH: inH,
-            orientation: cgOrient, isPortrait: isPortrait,
+            orientation: cgOrient, activeRect: active,
             readPixel: { ox, oy in
                 let d = max(0.20, rawDepth[oy * inW + ox])
                 return d > 0.05 ? min(1.0, 0.25 / d) : 0.0
@@ -164,12 +162,17 @@ final class DepthEngine {
         } else {
             let cgOrient = cgOrientation(for: interfaceOrientation)
             let isPortrait = (cgOrient == .right || cgOrient == .left)
+            let bw = CVPixelBufferGetWidth(capturedImage), bh = CVPixelBufferGetHeight(capturedImage)
+            let active = modelActiveRect(
+                uprightW: CGFloat(isPortrait ? bh : bw),
+                uprightH: CGFloat(isPortrait ? bw : bh)
+            )
             let raw = try runMetricInference(ciImage: CIImage(cvPixelBuffer: capturedImage), orientation: cgOrient, isPortrait: isPortrait)
             var out = [Float](repeating: 0, count: mW * mH)
             sampleBufferToRaw(
                 targetW: mW, targetH: mH,
                 outW: inW, outH: inH,
-                orientation: cgOrient, isPortrait: isPortrait,
+                orientation: cgOrient, activeRect: active,
                 readPixel: { ox, oy in raw[oy * inW + ox] },
                 into: &out
             )
@@ -185,11 +188,12 @@ final class DepthEngine {
         let raw = try runMetricInference(ciImage: CIImage(cgImage: cgImage), orientation: .up, isPortrait: false)
         let mW = Self.mvsWidth
         let mH = Self.mvsHeight
+        let active = modelActiveRect(uprightW: CGFloat(cgImage.width), uprightH: CGFloat(cgImage.height))
         var out = [Float](repeating: 0, count: mW * mH)
         sampleBufferToRaw(
             targetW: mW, targetH: mH,
             outW: inW, outH: inH,
-            orientation: .up, isPortrait: false,
+            orientation: .up, activeRect: active,
             readPixel: { ox, oy in raw[oy * inW + ox] },
             into: &out
         )
@@ -335,23 +339,29 @@ final class DepthEngine {
                                                             y: -upright.extent.origin.y))
 
         let dstRect = CGRect(x: 0, y: 0, width: inW, height: inH)
+        // Preserve the true image aspect ratio in every orientation (no stretching): fit inside the tensor, pad with black.
+        let rect = modelActiveRect(uprightW: upright.extent.width, uprightH: upright.extent.height)
+        let scale = rect.w / max(upright.extent.width, 1)
+        let scaled = upright.transformed(by: CGAffineTransform(scaleX: scale, y: scale))
+        let centered = scaled.transformed(by: CGAffineTransform(translationX: rect.x, y: rect.y))
         let rendered: CIImage
-        if isPortrait {
-            // Preserve exact 3:4 portrait aspect ratio over clean black letterbox matte (no stretched borders!)
-            let sx = CGFloat(portraitActiveW) / max(upright.extent.width, 1)
-            let sy = CGFloat(inH) / max(upright.extent.height, 1)
-            let scaled = upright.transformed(by: CGAffineTransform(scaleX: sx, y: sy))
-            let centered = scaled.transformed(by: CGAffineTransform(translationX: CGFloat(portraitPadX), y: 0))
+        if rect.x > 0.5 || rect.y > 0.5 {
             let blackBG = CIImage(color: .black).cropped(to: dstRect)
             rendered = centered.composited(over: blackBG).cropped(to: dstRect)
         } else {
-            let sx = CGFloat(inW) / max(upright.extent.width, 1)
-            let sy = CGFloat(inH) / max(upright.extent.height, 1)
-            rendered = upright.transformed(by: CGAffineTransform(scaleX: sx, y: sy))
+            rendered = centered.cropped(to: dstRect)
         }
 
         ciContext.render(rendered, to: pb, bounds: dstRect, colorSpace: CGColorSpaceCreateDeviceRGB())
         return pb
+    }
+
+    /// Active (non-padded) model-space rectangle for an upright image of the given size.
+    private func modelActiveRect(uprightW: CGFloat, uprightH: CGFloat) -> (x: CGFloat, y: CGFloat, w: CGFloat, h: CGFloat) {
+        let w = max(uprightW, 1), h = max(uprightH, 1)
+        let scale = min(CGFloat(inW) / w, CGFloat(inH) / h)
+        let aw = w * scale, ah = h * scale
+        return ((CGFloat(inW) - aw) * 0.5, (CGFloat(inH) - ah) * 0.5, aw, ah)
     }
 
     private func sampleBufferToRaw(
@@ -360,16 +370,17 @@ final class DepthEngine {
         outW: Int,
         outH: Int,
         orientation: CGImagePropertyOrientation,
-        isPortrait: Bool,
+        activeRect: (x: CGFloat, y: CGFloat, w: CGFloat, h: CGFloat),
         readPixel: (Int, Int) -> Float,
         into output: inout [Float]
     ) {
         let invTW = 1.0 / Float(max(targetW - 1, 1))
         let invTH = 1.0 / Float(max(targetH - 1, 1))
-        let maxOY = Float(outH - 2)
-        // Inset 2px from active crop margin so letterbox boundary pixels never bleed
-        let minOX: Float = isPortrait ? Float(portraitPadX + 2) : 0.0
-        let spanOX: Float = isPortrait ? Float(portraitActiveW - 5) : Float(outW - 1)
+        // Inset 2px from the active region so letterbox boundary pixels never bleed
+        let minOX = Float(activeRect.x) + 2.0
+        let minOY = Float(activeRect.y) + 2.0
+        let spanOX = max(1.0, Float(activeRect.w) - 5.0)
+        let spanOY = max(1.0, Float(activeRect.h) - 5.0)
 
         for y in 0..<targetH {
             let ny = Float(y) * invTH
@@ -378,7 +389,7 @@ final class DepthEngine {
                 let nx = Float(x) * invTW
                 let (ux, uy) = rawToUprightNormalized(nx: nx, ny: ny, orientation: orientation)
                 let ox = min(outW - 1, max(0, Int((minOX + ux * spanOX).rounded())))
-                let oy = min(outH - 1, max(0, Int((uy * maxOY).rounded())))
+                let oy = min(outH - 1, max(0, Int((minOY + uy * spanOY).rounded())))
                 output[rowBase + x] = readPixel(ox, oy)
             }
         }

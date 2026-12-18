@@ -110,9 +110,6 @@ final class ScannerController: NSObject, ObservableObject, ARSessionDelegate {
         self.calibrator.configure(for: mode)
         self.scanDirectory = store.scanDirectory(for: scanID)
         super.init()
-        if pipelineProfile == .aiAssisted {
-            LiquidAITunerEngine.shared.reset(for: mode)
-        }
         if mode == .object {
             self.statusMessage = "Point center at object (30-70cm), move slowly to lock scale"
         }
@@ -327,7 +324,7 @@ final class ScannerController: NSObject, ObservableObject, ARSessionDelegate {
             try? kfData.write(to: sdir.appendingPathComponent("keyframes.json"))
         }
 
-        let finalTuning = (pipelineProfile == .aiAssisted) ? LiquidAITunerEngine.shared.currentProfile : aiTuning
+        let finalTuning = aiTuning
         return PendingScanPayload(
             id: sid,
             name: floorName,
@@ -454,21 +451,6 @@ final class ScannerController: NSObject, ObservableObject, ARSessionDelegate {
                 self?.stateLock.unlock()
             }
             guard let self = self, let engine = self.depthEngine else { return }
-
-            if self.pipelineProfile == .aiAssisted {
-                LiquidAITunerEngine.shared.analyzeLiveFrame(
-                    capturedImage: pixelBuffer,
-                    timestamp: ts,
-                    mode: self.mode,
-                    planeCount: anchorsSnapshot.count,
-                    translationStep: transStepSnap,
-                    angularSpeed: angSpeedSnap
-                )
-                let updatedTuning = LiquidAITunerEngine.shared.currentProfile
-                DispatchQueue.main.async {
-                    self.aiTuning = updatedTuning
-                }
-            }
 
             let minDist: Float = (self.mode == .object) ? 0.025 : 0.055
             let minDeg: Float = (self.mode == .object) ? 4.0 : 6.0
@@ -653,9 +635,7 @@ final class ScannerController: NSObject, ObservableObject, ARSessionDelegate {
             trajectoryWorld.append(pos)
         }
 
-        let baseDist: Float = (pipelineProfile == .aiAssisted)
-            ? LiquidAITunerEngine.shared.currentProfile.keyframeBaselineMeters
-            : ((mode == .object) ? 0.10 : 0.24)
+        let baseDist: Float = aiTuning.keyframeBaselineMeters
         let minKfDist = max(0.08, baseDist)
         let minKfDeg: Float = (mode == .object) ? 14.0 : 20.0
         var needKF = false
@@ -725,11 +705,15 @@ final class ScannerController: NSObject, ObservableObject, ARSessionDelegate {
                 try? jpgData.write(to: uprightURL)
             }
 
-            // 2. Save 960x720 JPEG in EXACT raw camera coordinates (matching intrinsics + cameraTransform for HD texture UV projection)
-            let scaledRawCI = ciImg.transformed(by: CGAffineTransform(scaleX: 960.0 / CGFloat(rawW),
-                                                                      y: 720.0 / CGFloat(rawH)))
-            if let rawCG = self.ciContext.createCGImage(scaledRawCI, from: CGRect(x: 0, y: 0, width: 960, height: 720)),
-               let rawJPG = UIImage(cgImage: rawCG).jpegData(compressionQuality: 0.88) {
+            // 2. Save native-resolution JPEG (up to 1920 px side) in exact raw camera coordinates for sharp HD texture UV projection
+            let rawScale = min(1.0, 1920.0 / CGFloat(max(rawW, rawH)))
+            let texW = max(1, Int((CGFloat(rawW) * rawScale).rounded()))
+            let texH = max(1, Int((CGFloat(rawH) * rawScale).rounded()))
+            let scaledRawCI = rawScale < 0.999
+                ? ciImg.transformed(by: CGAffineTransform(scaleX: rawScale, y: rawScale))
+                : ciImg
+            if let rawCG = self.ciContext.createCGImage(scaledRawCI, from: CGRect(x: 0, y: 0, width: texW, height: texH)),
+               let rawJPG = UIImage(cgImage: rawCG).jpegData(compressionQuality: 0.90) {
                 try? rawJPG.write(to: rawURL)
             }
 

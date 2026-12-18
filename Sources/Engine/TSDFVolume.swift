@@ -125,7 +125,7 @@ final class TSDFVolume {
 
         let blockSpan = blockWorldSpan
         let invBlockSpan = 1.0 / blockSpan
-        let pixelStride = voxelSize < 0.015 ? 1 : 2
+        let pixelStride = 1
 
         // Step 1: Identify candidate blocks near observed 3D surface hits
         var candidateKeys = Set<BlockKey>()

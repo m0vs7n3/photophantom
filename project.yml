@@ -3,10 +3,6 @@ options:
   bundleIdPrefix: com.wescan
   deploymentTarget:
     iOS: "18.0"
-packages:
-  LeapSDK:
-    url: https://github.com/Liquid4All/leap-sdk.git
-    branch: main
 settings:
   base:
     DEVELOPMENT_TEAM: QZF79SD4UY
@@ -25,11 +21,6 @@ targets:
       - path: Models/DepthAnythingV2MetricIndoorSmallF16.mlpackage
       - path: Models/MoGe2ViTSNormal.mlpackage
       - path: Resources/Assets.xcassets
-    dependencies:
-      - package: LeapSDK
-        product: LeapSDK
-      - package: LeapSDK
-        product: LeapModelDownloader
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.wescan.scanner

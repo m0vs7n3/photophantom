@@ -7,8 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0DC28A0BD1EAE9428203F141 /* LeapModelDownloader in Frameworks */ = {isa = PBXBuildFile; productRef = 2EA8307524FCB06A6FCCC9BF /* LeapModelDownloader */; };
-		10864524018250D94E7BA55F /* LeapSDK in Frameworks */ = {isa = PBXBuildFile; productRef = 0D50294C8230FF6EAE09E721 /* LeapSDK */; };
 		2469C556398BF3B985687FE7 /* ScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ADCC2DCF7D2D85B928EFF7A /* ScannerView.swift */; };
 		2C60C086B15DDDFBDADFB047 /* DepthEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B39E640902F1D750A94BFC60 /* DepthEngine.swift */; };
 		2F3A494549687C8E063A846F /* CompareView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBE7CAF885DDFF940CDB1E9A /* CompareView.swift */; };
@@ -24,7 +22,6 @@
 		7931D1AB281C833A0FE8DD0D /* StudioClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C6C2F76945EA05D4577885E /* StudioClient.swift */; };
 		8E40EEF543A47C8C3CA546C3 /* ScanModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD8F93A6ECF6A33A5740246E /* ScanModels.swift */; };
 		A51FB3162DCE775F448594E5 /* TSDFVolume.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCCE00D0169BE5A7E26BAAA1 /* TSDFVolume.swift */; };
-		A79604E77007B861973957AA /* LiquidAITunerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A39C88FB0B302EC3B8D92BBA /* LiquidAITunerEngine.swift */; };
 		AA38B4B672FD652A358B96F5 /* StereoDepthRefiner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CF432AE7EFB000E95BC381E /* StereoDepthRefiner.swift */; };
 		AB5ED926AC27ED087C6717E6 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BE3419081B51DD32E8180D6 /* HomeView.swift */; };
 		B72642E8C7949C0E2A1175E1 /* Model3DViewport.swift in Sources */ = {isa = PBXBuildFile; fileRef = D66E82B5907FAE4208E5E69B /* Model3DViewport.swift */; };
@@ -54,7 +51,6 @@
 		8ADCC2DCF7D2D85B928EFF7A /* ScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScannerView.swift; sourceTree = "<group>"; };
 		9697FD691C47666D612BAC48 /* MoGe2ViTSNormal.mlpackage */ = {isa = PBXFileReference; path = MoGe2ViTSNormal.mlpackage; sourceTree = "<group>"; };
 		9C6C2F76945EA05D4577885E /* StudioClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioClient.swift; sourceTree = "<group>"; };
-		A39C88FB0B302EC3B8D92BBA /* LiquidAITunerEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiquidAITunerEngine.swift; sourceTree = "<group>"; };
 		A4CB23B05E642ECA59328A7B /* ScannerController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScannerController.swift; sourceTree = "<group>"; };
 		AD8F93A6ECF6A33A5740246E /* ScanModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanModels.swift; sourceTree = "<group>"; };
 		B39E640902F1D750A94BFC60 /* DepthEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DepthEngine.swift; sourceTree = "<group>"; };
@@ -68,18 +64,6 @@
 		E86475FFC4CFC8069B01C1E5 /* DualComparisonRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DualComparisonRunner.swift; sourceTree = "<group>"; };
 		F4F8B83629744B65448DF217 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
-
-/* Begin PBXFrameworksBuildPhase section */
-		6135A54CB48DE3229F94F381 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				10864524018250D94E7BA55F /* LeapSDK in Frameworks */,
-				0DC28A0BD1EAE9428203F141 /* LeapModelDownloader in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		0317F8043E04DAEC6B7DCA62 /* Sources */ = {
@@ -151,7 +135,6 @@
 				646869DBE31AD09205C6EE8F /* CADFloorPlanGenerator.swift */,
 				B39E640902F1D750A94BFC60 /* DepthEngine.swift */,
 				E86475FFC4CFC8069B01C1E5 /* DualComparisonRunner.swift */,
-				A39C88FB0B302EC3B8D92BBA /* LiquidAITunerEngine.swift */,
 				1C0EB863426E7B2194CF1E6C /* MarchingCubes.swift */,
 				E71A9B1ED16BB370BCC34932 /* MeshPostProcessor.swift */,
 				7982BD1C1F2F21379A897E53 /* MetricScaleCalibrator.swift */,
@@ -189,7 +172,6 @@
 			buildPhases = (
 				5606E3D4D74EB45D0C66D5A3 /* Sources */,
 				96806661D07E2CF77F65F688 /* Resources */,
-				6135A54CB48DE3229F94F381 /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -197,8 +179,6 @@
 			);
 			name = weScan;
 			packageProductDependencies = (
-				0D50294C8230FF6EAE09E721 /* LeapSDK */,
-				2EA8307524FCB06A6FCCC9BF /* LeapModelDownloader */,
 			);
 			productName = weScan;
 			productReference = BC5F9822A4530575C469CDFF /* weScan.app */;
@@ -228,9 +208,6 @@
 			);
 			mainGroup = 1725A30CA1B5C61FB19BA76B;
 			minimizedProjectReferenceProxies = 1;
-			packageReferences = (
-				57DED3814410CE977741FEDD /* XCRemoteSwiftPackageReference "leap-sdk" */,
-			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 73FD3CDB3290BB894E59494E /* Products */;
 			projectDirPath = "";
@@ -265,7 +242,6 @@
 				2C60C086B15DDDFBDADFB047 /* DepthEngine.swift in Sources */,
 				FE594384F13FA929A2950AAE /* DualComparisonRunner.swift in Sources */,
 				AB5ED926AC27ED087C6717E6 /* HomeView.swift in Sources */,
-				A79604E77007B861973957AA /* LiquidAITunerEngine.swift in Sources */,
 				6F92D0F543364B4CDD1A8E4B /* MVSMetalEngine.swift in Sources */,
 				E9EBB335793C03F13C9683A5 /* MarchingCubes.swift in Sources */,
 				B9DFCD27C11DA9A9CD45D317 /* MeshPostProcessor.swift in Sources */,
@@ -492,30 +468,6 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
-
-/* Begin XCRemoteSwiftPackageReference section */
-		57DED3814410CE977741FEDD /* XCRemoteSwiftPackageReference "leap-sdk" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/Liquid4All/leap-sdk.git";
-			requirement = {
-				branch = main;
-				kind = branch;
-			};
-		};
-/* End XCRemoteSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		0D50294C8230FF6EAE09E721 /* LeapSDK */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 57DED3814410CE977741FEDD /* XCRemoteSwiftPackageReference "leap-sdk" */;
-			productName = LeapSDK;
-		};
-		2EA8307524FCB06A6FCCC9BF /* LeapModelDownloader */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 57DED3814410CE977741FEDD /* XCRemoteSwiftPackageReference "leap-sdk" */;
-			productName = LeapModelDownloader;
-		};
-/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 16CF55AC75272AF51EEF1F16 /* Project object */;
 }

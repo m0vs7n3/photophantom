@@ -389,7 +389,7 @@ final class MVSMetalEngine {
             if abs(denom) > 1e-8 {
                 let a = (dn * sumXY - sumX * sumY) / denom
                 let b = (sumY - a * sumX) / dn
-                if a >= 0.30 && a <= 3.00 && abs(b) <= 0.85 {
+                if a >= 0.30 && a <= 3.00 && abs(b) <= 0.02 {
                     return (pairs.count, Float(a), Float(b))
                 }
             }

@@ -8,7 +8,7 @@ enum CompareDisplayMode: String, CaseIterable {
 }
 
 /// Interactive A/B Comparison workspace contrasting Normal (DA2 Metric + MVS) vs
-/// AI-Assisted (MoGe-2 ViT-S Normal + Liquid AI Realtime Tuner + MVS) 3D models, CAD plans, and metrics.
+/// AI-Assisted (MoGe-2 ViT-S Normal + Metal MVS) 3D models, CAD plans, and metrics.
 struct CompareView: View {
     @ObservedObject var store: ScanStore
     @State private var selectedNormalID: String = ""
@@ -102,7 +102,7 @@ struct CompareView: View {
                         onSelect: { selectedNormalID = $0.id }
                     )
                     CompareSelectorPill(
-                        title: "AI-ASSISTED (MoGe-2+LFM)",
+                        title: "MOGE-2 (AI-ASSISTED)",
                         accent: WeScanTheme.crimson,
                         selectedName: scanB?.name ?? "None yet",
                         scans: aiScans,
@@ -135,7 +135,7 @@ struct CompareView: View {
                             viewportBox(record: scanA, label: "NORMAL · DA2 METRIC", accent: Color.blue)
                                 .padding(.horizontal, 14)
                         case .ai3D:
-                            viewportBox(record: scanB, label: "AI · MoGe-2 + LFM", accent: WeScanTheme.crimson)
+                            viewportBox(record: scanB, label: "MoGe-2 + MVS", accent: WeScanTheme.crimson)
                                 .padding(.horizontal, 14)
                         case .cadDiff:
                             HStack(spacing: 8) {
@@ -266,7 +266,7 @@ struct CompareView: View {
             Text("No Scans to Compare Yet")
                 .font(.system(size: 17, weight: .bold))
                 .foregroundColor(.white)
-            Text("Scan a room in Normal or AI-Assisted mode, then tap \"Run A/B on Scan\" to compare DepthAnythingV2 vs MoGe-2 + Liquid AI on the exact same frames.")
+            Text("Scan a room in Normal or AI-Assisted mode, then tap \"Run A/B on Scan\" to compare DepthAnythingV2 vs MoGe-2 + Metal MVS on the exact same frames.")
                 .font(.system(size: 12))
                 .foregroundColor(WeScanTheme.textSecondary)
                 .multilineTextAlignment(.center)

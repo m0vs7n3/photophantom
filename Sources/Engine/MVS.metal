@@ -123,8 +123,8 @@ kernel void mvs_plane_sweep(
         zMin = max(params.minDepth, min(0.45f * z0, max(0.32f, 0.55f * params.focusDist)));
         zMax = min(params.maxDepth, max(1.85f * z0, params.focusDist + 0.35f));
     } else {
-        zMin = max(params.minDepth, 0.32f * z0);
-        zMax = min(params.maxDepth, 2.25f * z0);
+        zMin = max(params.minDepth, 0.55f * z0);
+        zMax = min(params.maxDepth, 1.75f * z0);
     }
     if (zMax <= zMin + 0.02f) {
         outDepth.write(float4(0.0f), gid);
@@ -134,7 +134,7 @@ kernel void mvs_plane_sweep(
 
     float invZMin = 1.0f / zMax;
     float invZMax = 1.0f / zMin;
-    constexpr int NUM_COARSE = 64;
+    constexpr int NUM_COARSE = 96;
     float coarseScores[NUM_COARSE];
 
     int bestK = 0;
@@ -193,7 +193,7 @@ kernel void mvs_plane_sweep(
         }
     }
 
-    if (bestScore < 0.68f || (bestScore - minScore) < 0.13f) {
+    if (bestScore < 0.64f || (bestScore - minScore) < 0.10f) {
         outDepth.write(float4(0.0f), gid);
         outConf.write(float4(0.0f), gid);
         return;
@@ -293,7 +293,7 @@ kernel void mvs_geometric_consistency(
 
     float zRef = texDepthRef.read(gid).r;
     float conf = texConfRef.read(gid).r;
-    if (zRef <= 0.08f || conf < 0.68f) {
+    if (zRef <= 0.08f || conf < 0.64f) {
         outVerified.write(float4(0.0f), gid);
         return;
     }
@@ -337,7 +337,7 @@ kernel void mvs_geometric_consistency(
 
         float reprojErr = length(float2(bu - float(gid.x), bv - float(gid.y)));
         float relDepthErr = fabs(bz - zRef) / zRef;
-        if (reprojErr <= 1.25f && relDepthErr <= 0.025f) {
+        if (reprojErr <= 1.45f && relDepthErr <= 0.030f) {
             agreeCount++;
         }
     }
