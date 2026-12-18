@@ -163,6 +163,8 @@ struct CapturedKeyframe {
     let previewWidth: Int
     let previewHeight: Int
     let previewRGB: [UInt8]
+    /// CGImagePropertyOrientation rawValue of the raw ARKit frame used for this keyframe (0 = unknown/legacy).
+    var orientationRaw: UInt32 = 0
 }
 
 /// 2D architectural wall segment in rotated room-aligned coordinates (meters).
@@ -227,14 +229,16 @@ struct KeyframePoseEntry: Codable {
     let rawHeight: Int
     let cameraTransform: [Float] // 16 column-major floats
     let intrinsics: [Float]      // 9 column-major floats
+    let orientationRaw: Int?     // CGImagePropertyOrientation rawValue (nil on older scans)
 
-    init(filename: String, rawPhotoFilename: String? = nil, rawWidth: Int, rawHeight: Int, cameraTransform: [Float], intrinsics: [Float]) {
+    init(filename: String, rawPhotoFilename: String? = nil, rawWidth: Int, rawHeight: Int, cameraTransform: [Float], intrinsics: [Float], orientationRaw: Int? = nil) {
         self.filename = filename
         self.rawPhotoFilename = rawPhotoFilename
         self.rawWidth = rawWidth
         self.rawHeight = rawHeight
         self.cameraTransform = cameraTransform
         self.intrinsics = intrinsics
+        self.orientationRaw = orientationRaw
     }
 }
 

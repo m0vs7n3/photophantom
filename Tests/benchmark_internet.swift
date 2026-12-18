@@ -167,6 +167,7 @@ let outDirPath = argValue("--out", default: "/tmp/wescan_bench/out_room")
 let modelPath = argValue("--model", default: "/tmp/wescan_bench/DepthAnythingV2MetricIndoorSmallF16.mlmodelc")
 let modelKind = argValue("--model-kind", default: "da2")
 let metalPath = argValue("--metal", default: "/Users/johan/.gemini/antigravity/scratch/weScan/Sources/Engine/MVS.metal")
+let depthDir = argValue("--depth-dir", default: "")
 let scanMode: ScanMode = (modeStr == "object") ? .object : .room
 
 let data = try Data(contentsOf: URL(fileURLWithPath: datasetPath))
@@ -218,7 +219,16 @@ for (k, fr) in selected.enumerated() {
     }
     let neuralMVS: [Float]
     let rgbaMVS = extractRGBA(from: cgImg, width: mvsW, height: mvsH)
-    if modelKind == "moge2" {
+    if modelKind == "da3bin" {
+        // Precomputed depth maps (mvsW x mvsH Float32) for external backends evaluated offline
+        let dsName = URL(fileURLWithPath: datasetPath).deletingLastPathComponent().lastPathComponent
+        let fname = String(format: "%@/%@/mvs_%02d.bin", depthDir, dsName, k)
+        let raw = try Data(contentsOf: URL(fileURLWithPath: fname))
+        var buf = [Float](repeating: 0, count: mvsW * mvsH)
+        precondition(raw.count == mvsW * mvsH * MemoryLayout<Float>.size, "bad depth bin size")
+        _ = raw.withUnsafeBytes { memcpy(&buf, $0.baseAddress!, mvsW * mvsH * MemoryLayout<Float>.size) }
+        neuralMVS = buf
+    } else if modelKind == "moge2" {
         let mW = 768, mH = 512
         let lb = makeMogeLetterbox(from: cgImg, dstW: mW, dstH: mH)
         let ma = try MLMultiArray(shape: [1, 3, NSNumber(value: mH), NSNumber(value: mW)], dataType: .float32)

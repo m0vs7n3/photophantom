@@ -15,7 +15,7 @@ struct ProcessingView: View {
     private var steps: [String] {
         if payload.pipelineProfile == .aiAssisted {
             return [
-                "MoGe-2 metric depth (aspect-true letterbox)",
+                "MoGe-2 depth prior (ViT-L HQ Room · ViT-S Object)",
                 "Metal GPU Multi-View Stereo & planar TSDF",
                 "MRF textures, CAD plan & A/B baseline"
             ]
@@ -168,13 +168,31 @@ struct ProcessingView: View {
 
             // On-device Metal GPU MVS + locally-anchored metric neural TSDF fusion
             if payload.mvsKeyframes.count >= 2, let mvsEngine = try? MVSMetalEngine() {
+                var mvsInputs = payload.mvsKeyframes
+                // HQ Room prior: MoGe-2 ViT-L Normal (331M, mixed fp16 CoreML, portrait/landscape full-res)
+                // replaces the fast ViT-S depth maps before MVS/TSDF. Runs on saved upright keyframe photos.
+                if payload.pipelineProfile == .aiAssisted, payload.mode == .room,
+                   mvsInputs.count == payload.keyframes.count {
+                    DispatchQueue.main.async {
+                        statusText = "MoGe-2 ViT-L HQ depth pass (0/\(mvsInputs.count))..."
+                        progress = 0.10
+                    }
+                    if let refiner = try? LargePriorRefiner() {
+                        refiner.refine(inputs: &mvsInputs, keyframes: payload.keyframes, outputDirectory: payload.outputDirectory) { done, total in
+                            DispatchQueue.main.async {
+                                statusText = "MoGe-2 ViT-L HQ depth pass (\(done)/\(total))..."
+                                progress = 0.10 + 0.12 * Double(done) / Double(max(total, 1))
+                            }
+                        }
+                    }
+                }
                 DispatchQueue.main.async {
-                    statusText = "Running Metal GPU MVS (\(payload.mvsKeyframes.count) views · \(payload.pipelineProfile.displayName))..."
+                    statusText = "Running Metal GPU MVS (\(mvsInputs.count) views · \(payload.pipelineProfile.displayName))..."
                     progress = 0.22
                 }
                 let tuningOpt: AITuningProfile? = (payload.pipelineProfile == .aiAssisted) ? payload.aiTuning : nil
                 let fusedFrames = mvsEngine.computeFusedDepths(
-                    keyframes: payload.mvsKeyframes,
+                    keyframes: mvsInputs,
                     mode: payload.mode,
                     focusCenter: payload.focusCenter,
                     tuning: tuningOpt

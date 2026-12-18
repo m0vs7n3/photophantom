@@ -20,6 +20,7 @@ targets:
         buildPhase: resources
       - path: Models/DepthAnythingV2MetricIndoorSmallF16.mlpackage
       - path: Models/MoGe2ViTSNormal.mlpackage
+      - path: Models/MoGe2ViTLNormal.mlpackage
       - path: Resources/Assets.xcassets
     settings:
       base:

@@ -171,7 +171,7 @@ struct HomeView: View {
                                 Text(profile == .aiAssisted ? "Scan Room" : "Scan Room (Baseline)")
                             }
                             .font(.system(size: 15, weight: .bold))
-                            Text(profile == .aiAssisted ? "MoGe-2 + Metal MVS" : "DA2 Metric + MVS")
+                            Text(profile == .aiAssisted ? "Room: ViT-L HQ · MVS" : "DA2 Metric + MVS")
                                 .font(.system(size: 11, weight: .medium))
                                 .foregroundColor(.white.opacity(0.84))
                         }
@@ -224,10 +224,10 @@ struct HomeView: View {
                     .background(WeScanTheme.meshCyan.opacity(0.15), in: RoundedRectangle(cornerRadius: 10))
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("MoGe-2 ViT-S Normal + Metal MVS")
+                    Text("MoGe-2 ViT-L Normal (Room HQ) + Metal MVS")
                         .font(.system(size: 13, weight: .bold))
                         .foregroundColor(.white)
-                    Text("Aspect-true letterbox · calibrated ZNCC plane sweep · 1.8 cm TSDF")
+                    Text("ViT-L portrait pass · calibrated ZNCC plane sweep · 1.8 cm TSDF")
                         .font(.system(size: 11))
                         .foregroundColor(WeScanTheme.textSecondary)
                         .lineLimit(1)
@@ -265,7 +265,7 @@ struct HomeView: View {
                     .font(.system(size: 19, weight: .bold))
                     .foregroundColor(.white)
                 Text(profile == .aiAssisted
-                     ? "MoGe-2 ViT-S metric depth prior with aspect-true letterboxing, scale-calibrated plane-sweep MVS, TSDF mesh and CAD floor plan."
+                     ? "MoGe-2 ViT-L HQ metric depth prior (Room), ViT-S (Object), scale-calibrated plane-sweep MVS, TSDF mesh and CAD floor plan."
                      : "Standard DepthAnythingV2 Metric Small + Metal GPU Multi-View Stereo pipeline preserved for comparison.")
                     .font(.system(size: 12))
                     .foregroundColor(WeScanTheme.textSecondary)

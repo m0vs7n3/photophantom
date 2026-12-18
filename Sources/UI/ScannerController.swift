@@ -317,7 +317,8 @@ final class ScannerController: NSObject, ObservableObject, ARSessionDelegate {
                     k.columns.0.x, k.columns.0.y, k.columns.0.z,
                     k.columns.1.x, k.columns.1.y, k.columns.1.z,
                     k.columns.2.x, k.columns.2.y, k.columns.2.z
-                ]
+                ],
+                orientationRaw: Int(kf.orientationRaw)
             )
         }
         if let kfData = try? JSONEncoder().encode(poseEntries) {
@@ -743,6 +744,14 @@ final class ScannerController: NSObject, ObservableObject, ARSessionDelegate {
                 CVPixelBufferUnlockBaseAddress(outPB, .readOnly)
             }
 
+            let kfOrientation: CGImagePropertyOrientation
+            switch uiOrient {
+            case .portrait: kfOrientation = .right
+            case .portraitUpsideDown: kfOrientation = .left
+            case .landscapeLeft: kfOrientation = .down
+            case .landscapeRight: kfOrientation = .up
+            default: kfOrientation = .right
+            }
             let kf = CapturedKeyframe(
                 id: UUID().uuidString,
                 label: "Waypoint \(idx)",
@@ -755,7 +764,8 @@ final class ScannerController: NSObject, ObservableObject, ARSessionDelegate {
                 rawHeight: rawH,
                 previewWidth: pw,
                 previewHeight: ph,
-                previewRGB: rgb
+                previewRGB: rgb,
+                orientationRaw: kfOrientation.rawValue
             )
             self.stateLock.lock()
             self.keyframes.append(kf)
