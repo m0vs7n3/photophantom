@@ -166,7 +166,7 @@ let maxViews = Int(argValue("--max-views", default: "20")) ?? 20
 let outDirPath = argValue("--out", default: "/tmp/wescan_bench/out_room")
 let modelPath = argValue("--model", default: "/tmp/wescan_bench/DepthAnythingV2MetricIndoorSmallF16.mlmodelc")
 let modelKind = argValue("--model-kind", default: "da2")
-let metalPath = argValue("--metal", default: "/Users/johan/.gemini/antigravity/scratch/weScan/Sources/Engine/MVS.metal")
+let metalPath = argValue("--metal", default: "Sources/Engine/MVS.metal")
 let depthDir = argValue("--depth-dir", default: "")
 let scanMode: ScanMode = (modeStr == "object") ? .object : .room
 

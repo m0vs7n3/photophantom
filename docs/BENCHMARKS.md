@@ -85,15 +85,16 @@ swiftc -O Tests/benchmark_internet.swift \
 xcrun coremlcompiler compile Models/MoGe2ViTSNormal.mlpackage /tmp/models/
 xcrun coremlcompiler compile Models/DepthAnythingV2MetricIndoorSmallF16.mlpackage /tmp/models/
 
-# 3. Run (example: TUM Room 32 views, MoGe-2 ViT-S)
+# 3. Run from the repository root (example: TUM Room 32 views, MoGe-2 ViT-S)
 ./bench --dataset /path/to/tum_room/frames.json --max-views 32 --mode room \
+        --metal Sources/Engine/MVS.metal \
         --model /tmp/models/MoGe2ViTSNormal.mlmodelc --model-kind moge2 --out /tmp/out_room
 
 # Desk, room mode (28 views) / object mode (24 views): same command with tum_desk/frames.json
 # Normal baseline: --model /tmp/models/DepthAnythingV2MetricIndoorSmallF16.mlmodelc --model-kind da2
 ```
 
-The Swift `MVS.metal` path defaults to the repository copy in the harness (`--metal` overrides).
+Run the harness from the repository root (or pass `--metal`); the MVS shader source is read from `Sources/Engine/MVS.metal`.
 
 ### Precomputed ViT-L depths
 
@@ -103,6 +104,7 @@ TUM frame, resampling the metric depth to the 384×288 MVS grid (`mvs_XX.bin`, F
 ```bash
 ./bench --dataset .../tum_room/frames.json --max-views 32 --mode room \
         --model-kind da3bin --depth-dir /path/to/vitl_depths \
+        --metal Sources/Engine/MVS.metal \
         --model /tmp/models/MoGe2ViTSNormal.mlmodelc --out /tmp/out_vitl_room
 ```
 
@@ -118,6 +120,7 @@ TUM frame, resampling the metric depth to the 384×288 MVS grid (`mvs_XX.bin`, F
 
 ```bash
 ./bench --dataset .../tum_room/frames.json --max-views 32 --mode room \
+        --metal Sources/Engine/MVS.metal \
         --model /tmp/models/moge3_vitl.mlmodelc --model-kind moge2 --out /tmp/out_moge3_room
 ```
 
