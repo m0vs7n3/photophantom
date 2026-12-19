@@ -102,7 +102,8 @@ enum DualComparisonRunner {
                 rawHeight: entry.rawHeight,
                 previewWidth: mvsW,
                 previewHeight: mvsH,
-                previewRGB: previewRGB
+                previewRGB: previewRGB,
+                orientationRaw: UInt32(entry.orientationRaw ?? 0)
             ))
             trajectoryWorld.append(SIMD3<Float>(tf.columns.3.x, tf.columns.3.y, tf.columns.3.z))
 
@@ -128,11 +129,21 @@ enum DualComparisonRunner {
             focusCenter = SIMD3<Float>(xs[xs.count / 2], ys[ys.count / 2], zs[zs.count / 2])
         }
 
+        var usedMoGe3 = false
+        if targetProfile == .aiAssisted, let refiner = try? MoGe3PriorPass() {
+            progressHandler?("Running MoGe-3 ViT-L HQ prior pass...", 0.36)
+            refiner.refine(inputs: &mvsInputs, keyframes: capturedKeyframes, outputDirectory: srcDir) { done, total in
+                let pct = 0.36 + 0.08 * Double(done) / Double(max(total, 1))
+                progressHandler?("MoGe-3 ViT-L depth pass (\(done)/\(total))...", pct)
+            }
+            usedMoGe3 = true
+        }
+
         let tuning: AITuningProfile? = (targetProfile == .aiAssisted)
             ? AITuningProfile.defaultProfile(for: source.mode)
             : nil
 
-        progressHandler?("Running Metal GPU Multi-View Stereo...", 0.40)
+        progressHandler?("Running Metal GPU Multi-View Stereo...", 0.45)
         let mvsEngine = try MVSMetalEngine()
         let fused = mvsEngine.computeFusedDepths(
             keyframes: mvsInputs,
@@ -202,7 +213,9 @@ enum DualComparisonRunner {
             triangleCount: meshOut.mesh.triangleCount,
             photoCount: capturedKeyframes.count,
             isStudioHD: false,
-            engineLabel: targetProfile == .aiAssisted ? "MoGe-2 + Metal MVS" : "Normal · DA2 + MVS",
+            engineLabel: targetProfile == .aiAssisted
+                ? (usedMoGe3 ? "MoGe-3 + Metal MVS" : "MoGe-2 + Metal MVS")
+                : "Normal · DA2 + MVS",
             plyFilename: meshOut.plyFilename,
             objFilename: meshOut.objFilename,
             usdzFilename: meshOut.usdzFilename,
@@ -211,7 +224,9 @@ enum DualComparisonRunner {
             dxfFilename: cadOut.dxfFilename,
             thumbnailFilename: cadOut.thumbnailFilename,
             pipelineProfile: targetProfile,
-            depthModelName: depthEngine.activeModelName,
+            depthModelName: targetProfile == .aiAssisted && usedMoGe3
+                ? "MoGe-3 ViT-L Normal + MVS"
+                : depthEngine.activeModelName,
             aiTunerSummary: (targetProfile == .aiAssisted && source.mode == .room) ? "Snap \(Int((tuning?.planarSnapStrength ?? 0.72) * 100))%" : nil,
             processingSeconds: elapsed,
             mvsCoveragePercent: mvsPct,

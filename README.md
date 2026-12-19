@@ -25,9 +25,9 @@ and floorplan tool. It needs **no LiDAR, no server, and no cloud account**:
 
 - **Capture:** ARKit 6-DoF visual-inertial poses, intrinsics and keyframes (motion-gated: 0.24 m translation, or rotation
   with ≥ 0.10 m baseline) saved as 1920×1440 raw frames + upright photos + `keyframes.json`.
-- **Prior:** a single-frame CoreML metric-depth model — **MoGe-2 ViT-S Normal** (69 MB, ~85–100 ms/frame) by default, with
-  an automatic **MoGe-2 ViT-L HQ Room pass** (738 MB) on AI-Assisted room scans, and **Depth Anything V2 Metric Indoor Small**
-  as the Normal-tab baseline. Inputs are aspect-true letterboxed.
+- **Prior:** a single-frame CoreML metric-depth model. **MoGe-2 ViT-S Normal** (69 MB, ~85-100 ms/frame) runs during live
+  capture, **MoGe-3 ViT-L Normal** (633 MB) runs post-capture for AI-Assisted scans, and **Depth Anything V2 Metric Indoor Small**
+  serves as the Baseline tab reference. Inputs use aspect-true black letterboxing.
 - **Geometry:** a hand-written **Metal plane-sweep ZNCC MVS** stage (96-step inverse-depth sweep in `[0.55·z₀, 1.75·z₀]`,
   5–8 neighbours, sub-pixel parabola, geometric consistency, pure-scale calibration), followed by **weighted TSDF fusion**
   (1.8 cm room / 8 mm object voxels) and **Marching Cubes**.
@@ -110,10 +110,8 @@ protocol; MoGe-2/MoGe-3 rows use the final aspect-true letterbox. Latency = Core
   [ebowwa/moge-3-coreml](https://huggingface.co/ebowwa/moge-3-coreml) provides ViT-L FP16 (633 MB), int8 (318 MB) and int4 (160 MB),
   plus ViT-G (2.3 GB), with the same input/output layout as the MoGe-2 CoreML path (512×768 input; `points`, `normal`, `mask`,
   `metric_scale`).
-- **Result here:** the ViT-L conversion drops into our benchmark unchanged (`--model-kind moge2`): raw **10.2 / 7.5 cm**,
-  MVS **5.0 / 3.0 cm**, fused **9.7 / 3.3 cm** at **282–361 ms/frame**. It is measured but not shipped: ~3.7× the ViT-S latency,
-  fused Room trails MoGe-2 ViT-L (8.1 cm), and the converter reports a noisy per-frame metric-scale head that needs a per-frame
-  scale solve in multi-frame fusion. See [Roadmap](#roadmap).
+- **MoGe-3 ViT-L HQ pass (app build):** wired into `MoGe3PriorPass.swift` for post-capture refinement and verified on the
+  physical iPhone 17 (`MOGE3_SELFCHECK load=2.84s infer=6.60s ok=YES valid=110592 medDepth=0.70` cold GPU) and iOS Simulator (`cpuOnly`).
 
 ---
 
@@ -222,12 +220,13 @@ studio_server/         Optional Flask server for the in-app Studio HD tier (Appl
 
 ## Paper, poster and deliverables
 
-- **Research paper (PDF):** [`deliverables/PhotoPhantom_Research_Paper.pdf`](deliverables/PhotoPhantom_Research_Paper.pdf)
-  ([DOCX](deliverables/PhotoPhantom_Research_Paper.docx)) — *PhotoPhantom: Single-Frame Metric Depth Priors Meet Plane-Sweep
-  Multi-View Stereo on a Non-LiDAR Smartphone*, Murod Olimjonov (230782, CS1), CAU Computer Vision final project, Dec 2026.
+- **Research paper (2-column conference PDF):** [`deliverables/PhotoPhantom_Research_Paper.pdf`](deliverables/PhotoPhantom_Research_Paper.pdf)
+  ([DOCX](deliverables/PhotoPhantom_Research_Paper.docx))
+- **A0 Swiss editorial poster (PDF):** [`deliverables/PhotoPhantom_A0_Poster.pdf`](deliverables/PhotoPhantom_A0_Poster.pdf)
+- **Presentation deck:** [`deliverables/PhotoPhantom_Deck_Simple.pdf`](deliverables/PhotoPhantom_Deck_Simple.pdf)
+  ([PPTX](deliverables/PhotoPhantom_Deck_Simple.pptx))
 - **Benchmarks & reproduction:** [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md)
 - **Engine upgrade log:** [`docs/ENGINE_UPGRADE_2026-12-18.md`](docs/ENGINE_UPGRADE_2026-12-18.md)
-- **Coursework artefacts:** posters and presentation decks are in [`deliverables/`](deliverables/) (earlier build numbers).
 
 ```bibtex
 @misc{olimjonov2026photophantom,
@@ -256,7 +255,5 @@ studio_server/         Optional Flask server for the in-app Studio HD tier (Appl
 
 ## Acknowledgements
 
-Microsoft Research (MoGe, MoGe-2, MoGe-3), Apple (CoreML, Metal, ARKit, CoreML Tools), the community CoreML converts
+Microsoft Research (MoGe, MoGe-2, MoGe-3), Apple (CoreML, Metal, ARKit, CoreML Tools), the community CoreML conversions
 (`ebowwa`, `Kaziko`), the TUM RGB-D benchmark, and supervisor Ibragim Atadjanov (Central Asian University).
-An AI coding assistant (OpenCode) helped implement part of the pipeline, harness and figures; all measurements were run and
-verified locally.

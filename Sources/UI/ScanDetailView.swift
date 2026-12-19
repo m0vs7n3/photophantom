@@ -13,14 +13,13 @@ struct ShareSheet: UIViewControllerRepresentable {
     func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
 }
 
-/// Interactive Studio 3D & CAD Floor Plan workspace matching f_08–f_11 with 1-tap Studio HD upgrade.
+/// Detail plate view for inspecting 3D USDZ meshes, 2D CAD floorplans, and exporting assets.
 struct ScanDetailView: View {
     let record: ScanRecord
     @ObservedObject var store: ScanStore
-    @Environment(\.dismiss) private var dismiss
 
     @State private var selectedTab: DetailTab = .model3D
-    @State private var darkStudio = true
+    @State private var darkStudio = false
     @State private var floorPlan: CADFloorPlan?
     @State private var showRenameAlert = false
     @State private var draftName = ""
@@ -38,176 +37,169 @@ struct ScanDetailView: View {
     }
 
     var body: some View {
-        ZStack {
-            VStack(spacing: 0) {
-                HStack(spacing: 8) {
-                    Button {
-                        dismiss()
-                    } label: {
-                        Image(systemName: "chevron.left")
-                            .font(.system(size: 15, weight: .bold))
-                            .foregroundColor(headerForeground)
-                            .frame(width: 34, height: 34)
-                            .background(headerButtonFill, in: Circle())
-                    }
-
-                    Button {
-                        draftName = currentRecord.name
-                        showRenameAlert = true
-                    } label: {
-                        VStack(alignment: .leading, spacing: 1) {
-                            HStack(spacing: 4) {
-                                Text(currentRecord.name)
-                                    .font(.system(size: 15, weight: .bold))
-                                    .foregroundColor(headerForeground)
-                                    .lineLimit(1)
-                                Image(systemName: "pencil")
-                                    .font(.system(size: 10, weight: .semibold))
-                                    .foregroundColor(.gray)
-                            }
-                            HStack(spacing: 5) {
-                                if currentRecord.isStudioHD {
-                                    Text("STUDIO HD")
-                                        .font(.system(size: 8, weight: .heavy))
-                                        .foregroundColor(.white)
-                                        .padding(.horizontal, 5)
-                                        .padding(.vertical, 1.5)
-                                        .background(WeScanTheme.trackingGreen, in: Capsule())
-                                }
-                                Text(currentRecord.engineLabel)
-                                    .font(.system(size: 10, weight: .medium))
-                                    .foregroundColor(.gray)
-                                    .lineLimit(1)
-                            }
-                        }
-                    }
-
-                    Spacer()
-
-                    Picker("Mode", selection: $selectedTab) {
+        VStack(spacing: 0) {
+            // Segmented view switcher directly under the native navigation bar
+            VStack(spacing: 8) {
+                HStack(spacing: 12) {
+                    Picker("View Mode", selection: $selectedTab) {
                         ForEach(DetailTab.allCases, id: \.self) { tab in
                             Text(tab.rawValue).tag(tab)
                         }
                     }
                     .pickerStyle(.segmented)
-                    .frame(width: 156)
 
                     if selectedTab == .model3D {
                         Button {
                             darkStudio.toggle()
                         } label: {
-                            Image(systemName: darkStudio ? "sun.max.fill" : "moon.fill")
-                                .font(.system(size: 14, weight: .bold))
-                                .foregroundColor(headerForeground)
-                                .frame(width: 32, height: 32)
-                                .background(headerButtonFill, in: Circle())
+                            Image(systemName: darkStudio ? "sun.max" : "moon")
+                                .font(.body.weight(.medium))
+                                .foregroundColor(WeScanTheme.ink)
+                                .frame(width: 44, height: 36)
+                                .background(
+                                    RoundedRectangle(cornerRadius: 6, style: .continuous)
+                                        .stroke(WeScanTheme.hairline, lineWidth: 1)
+                                )
                         }
-                    }
-
-                    Menu {
-                        Button { showCompareSheet = true } label: {
-                            Label("Compare A/B (Normal vs AI)", systemImage: "square.split.2x1")
-                        }
-                        if !currentRecord.isStudioHD {
-                            Button { triggerStudioUpgrade() } label: {
-                                Label("Upgrade to Studio HD (M5)", systemImage: "sparkles")
-                            }
-                        }
-                        Divider()
-                        Button { shareFile(currentRecord.usdzFilename) } label: {
-                            Label("Export USDZ", systemImage: "arkit")
-                        }
-                        Button { shareFile(currentRecord.plyFilename) } label: {
-                            Label("Export Color Mesh (PLY)", systemImage: "cube")
-                        }
-                        Button { shareFile(currentRecord.objFilename) } label: {
-                            Label("Export Mesh (OBJ)", systemImage: "square.3.layers.3d")
-                        }
-                        Divider()
-                        Button { shareFile(currentRecord.dxfFilename) } label: {
-                            Label("Export CAD DXF", systemImage: "ruler")
-                        }
-                        Button { shareFile(currentRecord.svgFilename) } label: {
-                            Label("Export Vector SVG", systemImage: "doc.richtext")
-                        }
-                    } label: {
-                        Image(systemName: "square.and.arrow.up")
-                            .font(.system(size: 14, weight: .bold))
-                            .foregroundColor(headerForeground)
-                            .frame(width: 32, height: 32)
-                            .background(headerButtonFill, in: Circle())
+                        .accessibilityLabel(darkStudio ? "Switch to light backdrop" : "Switch to dark backdrop")
                     }
                 }
-                .padding(.horizontal, 12)
-                .padding(.vertical, 9)
-                .background(headerBackground)
+                .padding(.horizontal, 16)
 
-                // Top banner for 1-tap Studio HD upgrade when viewing an On-Device scan
                 if !currentRecord.isStudioHD && selectedTab == .model3D {
+                    CatalogRule()
                     HStack(spacing: 10) {
                         if isUpgradingStudio {
                             ProgressView(value: upgradeProgress)
-                                .tint(WeScanTheme.meshCyan)
+                                .tint(WeScanTheme.signalRed)
                             Text(upgradeStatus)
-                                .font(.system(size: 11, weight: .semibold))
-                                .foregroundColor(.white)
+                                .font(.caption.weight(.medium))
+                                .foregroundColor(WeScanTheme.ink)
                                 .lineLimit(1)
                         } else {
-                            Image(systemName: "sparkles")
-                                .foregroundColor(WeScanTheme.meshCyan)
                             Text(currentRecord.mode == .object
-                                 ? "Ready for sub-mm Apple Photogrammetry on Mac M5"
-                                 : "Ready for VGGT-1B Neural 3D on Mac M5")
-                                .font(.system(size: 11, weight: .semibold))
-                                .foregroundColor(.white)
+                                 ? "Mac Studio HD · Photogrammetry"
+                                 : "Mac Studio HD · VGGT-1B")
+                                .font(WeScanTheme.plateCode(11))
+                                .foregroundColor(WeScanTheme.inkSecondary)
                                 .lineLimit(1)
                             Spacer()
                             Button {
                                 triggerStudioUpgrade()
                             } label: {
-                                Text("Upgrade Studio HD")
-                                    .font(.system(size: 11, weight: .bold))
-                                    .foregroundColor(.white)
-                                    .padding(.horizontal, 10)
-                                    .padding(.vertical, 5)
-                                    .background(WeScanTheme.crimson, in: Capsule())
+                                Text("Upgrade")
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundColor(WeScanTheme.signalRed)
+                                    .padding(.horizontal, 12)
+                                    .frame(minHeight: 32)
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 3)
+                                            .stroke(WeScanTheme.signalRed, lineWidth: 1)
+                                    )
                             }
+                            .buttonStyle(.plain)
                         }
                     }
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 8)
-                    .background(Color(red: 20 / 255, green: 26 / 255, blue: 36 / 255))
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 6)
                 }
 
-                Group {
-                    if selectedTab == .model3D {
-                        Model3DViewport(
-                            record: currentRecord,
-                            store: store,
-                            floorPlan: floorPlan,
-                            darkTheme: darkStudio
-                        )
-                        .id("\(currentRecord.id)_\(currentRecord.isStudioHD)_\(currentRecord.triangleCount)")
-                    } else if let plan = floorPlan {
-                        CADFloorPlanView(record: currentRecord, plan: plan, store: store)
-                    } else {
-                        ProgressView("Loading CAD Floor Plan...")
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
-                            .background(WeScanTheme.studioCream)
-                    }
+                CatalogRule()
+            }
+            .padding(.top, 6)
+            .background(WeScanTheme.paper)
+
+            Group {
+                if selectedTab == .model3D {
+                    Model3DViewport(
+                        record: currentRecord,
+                        store: store,
+                        floorPlan: floorPlan,
+                        darkTheme: darkStudio
+                    )
+                    .id("\(currentRecord.id)_\(currentRecord.isStudioHD)_\(currentRecord.triangleCount)_\(darkStudio)")
+                } else if let plan = floorPlan {
+                    CADFloorPlanView(record: currentRecord, plan: plan, store: store)
+                } else {
+                    ProgressView("Loading CAD Floor Plan...")
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .background(WeScanTheme.studioCream)
                 }
             }
+
+            PlateCaptionStrip(
+                plateCode: currentRecord.mode == .object ? "OBJ" : "PLN",
+                title: currentRecord.engineLabel,
+                metrics: currentRecord.mode == .object
+                    ? String(format: "%.0f×%.0f×%.0f cm · %dk tris",
+                             currentRecord.widthMeters * 100,
+                             currentRecord.depthMeters * 100,
+                             currentRecord.heightMeters * 100,
+                             max(1, currentRecord.triangleCount / 1000))
+                    : String(format: "%.2f×%.2f m · %.1f m² · %dk tris",
+                             currentRecord.widthMeters,
+                             currentRecord.depthMeters,
+                             currentRecord.areaSqMeters,
+                             max(1, currentRecord.triangleCount / 1000))
+            )
         }
-        .navigationBarHidden(true)
+        .background(WeScanTheme.paper.ignoresSafeArea())
+        .navigationTitle(currentRecord.name)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Menu {
+                    Button {
+                        draftName = currentRecord.name
+                        showRenameAlert = true
+                    } label: {
+                        Label("Rename Scan", systemImage: "pencil")
+                    }
+                    Button {
+                        showCompareSheet = true
+                    } label: {
+                        Label("Compare A/B", systemImage: "square.split.2x1")
+                    }
+                    if !currentRecord.isStudioHD {
+                        Button {
+                            triggerStudioUpgrade()
+                        } label: {
+                            Label("Upgrade on Mac Studio", systemImage: "desktopcomputer")
+                        }
+                    }
+                    Divider()
+                    Button { shareFile(currentRecord.usdzFilename) } label: {
+                        Label("Export USDZ", systemImage: "arkit")
+                    }
+                    Button { shareFile(currentRecord.plyFilename) } label: {
+                        Label("Export PLY Mesh", systemImage: "cube")
+                    }
+                    Button { shareFile(currentRecord.objFilename) } label: {
+                        Label("Export OBJ Mesh", systemImage: "square.3.layers.3d")
+                    }
+                    Divider()
+                    Button { shareFile(currentRecord.dxfFilename) } label: {
+                        Label("Export CAD DXF", systemImage: "ruler")
+                    }
+                    Button { shareFile(currentRecord.svgFilename) } label: {
+                        Label("Export Vector SVG", systemImage: "doc.richtext")
+                    }
+                } label: {
+                    Image(systemName: "square.and.arrow.up")
+                        .frame(minWidth: 44, minHeight: 44)
+                }
+                .accessibilityLabel("Scan actions and export")
+            }
+        }
         .onAppear {
             floorPlan = store.loadFloorPlan(for: currentRecord)
         }
-        .alert("Rename Floor / Space", isPresented: $showRenameAlert) {
-            TextField("e.g. Ground floor", text: $draftName)
+        .alert("Rename Scan", isPresented: $showRenameAlert) {
+            TextField("e.g. Room 01", text: $draftName)
             Button("Save") { store.rename(scanID: currentRecord.id, newName: draftName) }
             Button("Cancel", role: .cancel) {}
         }
-        .alert("Studio M5 Unavailable", isPresented: Binding(
+        .alert("Mac Studio Unavailable", isPresented: Binding(
             get: { upgradeError != nil },
             set: { if !$0 { upgradeError = nil } }
         )) {
@@ -224,11 +216,10 @@ struct ScanDetailView: View {
                     .toolbar {
                         ToolbarItem(placement: .topBarTrailing) {
                             Button("Done") { showCompareSheet = false }
-                                .foregroundColor(.white)
+                                .tint(WeScanTheme.signalRed)
                         }
                     }
             }
-            .preferredColorScheme(.dark)
         }
     }
 
@@ -236,7 +227,7 @@ struct ScanDetailView: View {
         guard !isUpgradingStudio else { return }
         isUpgradingStudio = true
         upgradeProgress = 0.05
-        upgradeStatus = "Connecting to Mac M5 Studio..."
+        upgradeStatus = "Connecting to Mac Studio..."
 
         let rec = currentRecord
         let dir = store.scanDirectory(for: rec.id)
@@ -251,7 +242,7 @@ struct ScanDetailView: View {
             guard let baseURL = await StudioClient.shared.discoverStudioURL() else {
                 await MainActor.run {
                     isUpgradingStudio = false
-                    upgradeError = "Could not reach PhotoPhantom Studio on your Mac (192.168.100.122:8787 / 4669.local:8787 / 172.20.10.4:8787). Make sure your iPhone and Mac are on the same Wi-Fi or Hotspot."
+                    upgradeError = "Could not reach PhotoPhantom Studio on your local network. Ensure your iPhone and Mac are on the same Wi-Fi network."
                 }
                 return
             }
@@ -289,11 +280,6 @@ struct ScanDetailView: View {
             }
         }
     }
-
-    private var isLightBar: Bool { selectedTab == .cadPlan || !darkStudio }
-    private var headerBackground: Color { isLightBar ? WeScanTheme.studioCream : WeScanTheme.bgDark }
-    private var headerForeground: Color { isLightBar ? WeScanTheme.cadWallDark : .white }
-    private var headerButtonFill: Color { isLightBar ? Color.black.opacity(0.07) : Color.white.opacity(0.10) }
 
     private func shareFile(_ filename: String) {
         let url = store.fileURL(scanID: currentRecord.id, filename: filename)

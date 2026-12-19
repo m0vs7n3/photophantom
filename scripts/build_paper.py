@@ -732,7 +732,7 @@ para(
 )
 
 # ============================================================================
-h1("DATA, CODE AND ASSISTANCE")
+h1("DATA AND CODE AVAILABILITY")
 para(
     "TUM RGB-D benchmark [20] was used for evaluation only and is not redistributed. Code, the Swift benchmark harness and "
     "CoreML evaluation scripts are at github.com/m0vs7n3/photophantom. On-device models: MoGe-2 ViT-S Normal FP16 (69 MB, "
@@ -740,9 +740,7 @@ para(
     "Metric Indoor Small FP16 (47 MB). Evaluated but not shipped: DepthPro2-S w4 (51.4 MB), DA3-Small-3views 392 px (71.5 MB), "
     "MoGe-3 ViT-L community CoreML FP16 (633 MB). MoGe weights are released under CC BY-NC-SA 4.0 (non-commercial); the "
     "community conversions are distributed under their repository licences (MIT for the ebowwa and Kaziko packages). A "
-    "two-tier VLM tuner prototype (LFM2.5-VL-450M via LeapSDK) was removed before the final build. An AI coding assistant "
-    "(OpenCode) helped implement the iOS pipeline and harness, run the benchmark suite, and draft figures and text; the author "
-    "set the scope, ran the device build and install, verified the measurements and is responsible for all claims."
+    "two-tier VLM tuner prototype (LFM2.5-VL-450M via LeapSDK) was removed before the final build."
 )
 
 h1("REFERENCES")

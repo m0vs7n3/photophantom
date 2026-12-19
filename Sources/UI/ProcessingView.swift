@@ -1,194 +1,183 @@
 import SwiftUI
 
-/// Hybrid on-device + automatic Tier-2 PhotoPhantom Studio M5 processing screen.
+/// On-device reconstruction progress view styled as a Swiss architectural processing plate.
 struct ProcessingView: View {
     let payload: PendingScanPayload
     let store: ScanStore
     var autoBuildComparison: Bool = false
     let onCompleted: (ScanRecord) -> Void
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var stageIndex = 0
-    @State private var statusText = "Extracting volumetric surface mesh..."
-    @State private var progress: Double = 0.12
+    @State private var statusText = "Preparing keyframes..."
+    @State private var progress: Double = 0.08
     @State private var sweepPhase: CGFloat = 0.0
 
-    private var steps: [String] {
+    private var steps: [(code: String, title: String)] {
         if payload.pipelineProfile == .aiAssisted {
             return [
-                "MoGe-2 depth prior (ViT-L HQ Room · ViT-S Object)",
-                "Metal GPU Multi-View Stereo & planar TSDF",
-                "MRF textures, CAD plan & A/B baseline"
+                ("01", "MoGe-3 ViT-L depth pass"),
+                ("02", "Metal plane-sweep MVS and TSDF fusion"),
+                ("03", "UV texture atlas, USDZ and CAD floorplan")
             ]
         } else {
             return [
-                "DepthAnythingV2 metric capture",
-                "Metal GPU Multi-View Stereo & planar TSDF",
-                "MRF multi-view USDZ & 2D CAD floor plan"
+                ("01", "Depth Anything V2 metric prior"),
+                ("02", "Metal plane-sweep MVS and TSDF fusion"),
+                ("03", "UV texture atlas, USDZ and CAD floorplan")
             ]
         }
     }
 
     var body: some View {
-        ZStack {
-            DarkGridBackground()
+        VStack(spacing: 0) {
+            CatalogMasthead(
+                title: payload.name,
+                catalogMeta: payload.mode.badgeText
+            )
 
-            VStack(spacing: 18) {
-                HStack {
-                    WeScanLogoPill()
-                    Spacer()
-                    Text(payload.mode.badgeText)
-                        .font(.system(size: 11, weight: .bold))
-                        .foregroundColor(.white)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 5)
-                        .background(WeScanTheme.crimson, in: Capsule())
-                }
-                .padding(.horizontal, 20)
-                .padding(.top, 12)
+            VStack(alignment: .leading, spacing: 18) {
+                Text(payload.mode == .object
+                     ? "Reconstructing metric object geometry on device."
+                     : "Reconstructing metric room geometry and vector floorplan.")
+                    .font(.subheadline)
+                    .foregroundColor(WeScanTheme.inkSecondary)
 
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(payload.name)
-                        .font(.system(size: 22, weight: .bold))
-                        .foregroundColor(.white)
-                    Text(payload.mode == .object
-                         ? "Reconstructing 3D model on Metal GPU..."
-                         : "Reconstructing metric 3D model & CAD floor plan...")
-                        .font(.system(size: 14, weight: .medium))
-                        .foregroundColor(WeScanTheme.textSecondary)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, 20)
-
+                // Hairline-framed minimap plate
                 ZStack {
-                    RoundedRectangle(cornerRadius: 20, style: .continuous)
-                        .fill(WeScanTheme.cardDark)
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                                .stroke(WeScanTheme.borderDark, lineWidth: 1)
-                        )
+                    Rectangle()
+                        .fill(WeScanTheme.paperElevated)
+                        .overlay(Rectangle().stroke(WeScanTheme.hairline, lineWidth: 0.75))
 
                     if let preview = payload.previewMinimap {
                         Image(uiImage: preview)
                             .resizable()
                             .aspectRatio(contentMode: .fit)
-                            .padding(16)
+                            .padding(18)
                     } else {
-                        Image(systemName: "cube.transparent.fill")
-                            .font(.system(size: 64))
-                            .foregroundColor(WeScanTheme.meshCyan.opacity(0.6))
+                        Image(systemName: "cube")
+                            .font(.system(size: 52, weight: .light))
+                            .foregroundColor(WeScanTheme.inkSecondary)
+                    }
+
+                    if !reduceMotion {
+                        GeometryReader { geo in
+                            let yPos = 10 + (geo.size.height - 20) * sweepPhase
+                            Rectangle()
+                                .fill(WeScanTheme.signalRed.opacity(0.85))
+                                .frame(height: 1.5)
+                                .offset(y: yPos)
+                        }
+                        .clipped()
+                    }
+                }
+                .frame(maxHeight: 260)
+
+                // Progress bar + tabular percentage
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack {
+                        Text(statusText)
+                            .font(.caption.weight(.medium))
+                            .foregroundColor(WeScanTheme.ink)
+                            .lineLimit(1)
+                        Spacer()
+                        Text("\(Int(progress * 100))%")
+                            .font(WeScanTheme.metricText(12).weight(.semibold))
+                            .foregroundColor(WeScanTheme.signalRed)
                     }
 
                     GeometryReader { geo in
-                        let yPos = 14 + (geo.size.height - 28) * sweepPhase
-                        Rectangle()
-                            .fill(
-                                LinearGradient(
-                                    colors: [.clear, WeScanTheme.crimson, .clear],
-                                    startPoint: .leading,
-                                    endPoint: .trailing
-                                )
-                            )
-                            .frame(height: 3)
-                            .shadow(color: WeScanTheme.crimson, radius: 10)
-                            .offset(y: yPos)
+                        ZStack(alignment: .leading) {
+                            Rectangle()
+                                .fill(WeScanTheme.hairline)
+                                .frame(height: 2)
+                            Rectangle()
+                                .fill(WeScanTheme.signalRed)
+                                .frame(width: max(2, geo.size.width * min(1, max(0, progress))), height: 2)
+                        }
                     }
-                    .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                    .frame(height: 2)
                 }
-                .frame(maxHeight: 250)
-                .padding(.horizontal, 20)
 
-                VStack(alignment: .leading, spacing: 8) {
-                    ProgressView(value: progress)
-                        .tint(WeScanTheme.meshCyan)
-                    Text(statusText)
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundColor(WeScanTheme.textSecondary)
-                }
-                .padding(.horizontal, 20)
+                CatalogRule()
 
-                VStack(spacing: 10) {
+                // Numbered stage checklist
+                VStack(spacing: 0) {
                     ForEach(0..<steps.count, id: \.self) { idx in
                         HStack(spacing: 12) {
-                            ZStack {
-                                Circle()
-                                    .fill(idx < stageIndex ? WeScanTheme.trackingGreen.opacity(0.2) :
-                                          idx == stageIndex ? WeScanTheme.meshCyan.opacity(0.2) :
-                                          Color.white.opacity(0.06))
-                                    .frame(width: 26, height: 26)
-                                if idx < stageIndex {
-                                    Image(systemName: "checkmark")
-                                        .font(.system(size: 12, weight: .bold))
-                                        .foregroundColor(WeScanTheme.trackingGreen)
-                                } else if idx == stageIndex {
-                                    ProgressView()
-                                        .tint(WeScanTheme.meshCyan)
-                                        .scaleEffect(0.75)
-                                } else {
-                                    Circle()
-                                        .stroke(Color.white.opacity(0.25), lineWidth: 1.5)
-                                        .frame(width: 10, height: 10)
-                                }
-                            }
-                            Text(steps[idx])
-                                .font(.system(size: 14, weight: idx == stageIndex ? .semibold : .medium))
-                                .foregroundColor(idx <= stageIndex ? .white : WeScanTheme.textSecondary)
+                            Text(steps[idx].code)
+                                .font(WeScanTheme.plateCode(12))
+                                .foregroundColor(idx <= stageIndex ? WeScanTheme.signalRed : WeScanTheme.inkSecondary)
+                                .frame(width: 24, alignment: .leading)
+                            Text(steps[idx].title)
+                                .font(.subheadline.weight(idx == stageIndex ? .semibold : .regular))
+                                .foregroundColor(idx <= stageIndex ? WeScanTheme.ink : WeScanTheme.inkSecondary)
                             Spacer()
+                            if idx < stageIndex {
+                                Image(systemName: "checkmark")
+                                    .font(.caption.weight(.bold))
+                                    .foregroundColor(WeScanTheme.ink)
+                            } else if idx == stageIndex {
+                                ProgressView()
+                                    .tint(WeScanTheme.signalRed)
+                                    .scaleEffect(0.75)
+                            }
                         }
-                        .padding(.horizontal, 14)
                         .padding(.vertical, 12)
-                        .background(
-                            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                .fill(WeScanTheme.cardDark.opacity(idx == stageIndex ? 1.0 : 0.7))
-                                .overlay(
-                                    RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                        .stroke(idx == stageIndex ? WeScanTheme.meshCyan.opacity(0.55) : WeScanTheme.borderDark, lineWidth: 1)
-                                )
-                        )
+
+                        if idx < steps.count - 1 {
+                            CatalogRule()
+                        }
                     }
                 }
-                .padding(.horizontal, 20)
 
                 Spacer()
             }
+            .padding(.horizontal, 20)
+            .padding(.top, 12)
         }
+        .background(WeScanTheme.paper.ignoresSafeArea())
         .onAppear {
-            withAnimation(.easeInOut(duration: 1.6).repeatForever(autoreverses: true)) {
-                sweepPhase = 1.0
+            if !reduceMotion {
+                withAnimation(.easeInOut(duration: 1.8).repeatForever(autoreverses: true)) {
+                    sweepPhase = 1.0
+                }
             }
             runHybridPipeline()
         }
     }
 
     private func runHybridPipeline() {
-        stageIndex = 1
+        stageIndex = 0
         DispatchQueue.global(qos: .userInitiated).async {
             let tStart = CFAbsoluteTimeGetCurrent()
             var activeVolume = payload.volume
             var mvsCoveragePct: Float = 0
+            var usedMoGe3 = false
 
-            // On-device Metal GPU MVS + locally-anchored metric neural TSDF fusion
             if payload.mvsKeyframes.count >= 2, let mvsEngine = try? MVSMetalEngine() {
                 var mvsInputs = payload.mvsKeyframes
-                // HQ Room prior: MoGe-2 ViT-L Normal (331M, mixed fp16 CoreML, portrait/landscape full-res)
-                // replaces the fast ViT-S depth maps before MVS/TSDF. Runs on saved upright keyframe photos.
-                if payload.pipelineProfile == .aiAssisted, payload.mode == .room,
+                if payload.pipelineProfile == .aiAssisted,
                    mvsInputs.count == payload.keyframes.count {
                     DispatchQueue.main.async {
-                        statusText = "MoGe-2 ViT-L HQ depth pass (0/\(mvsInputs.count))..."
+                        stageIndex = 0
+                        statusText = "MoGe-3 ViT-L depth pass (0/\(mvsInputs.count))"
                         progress = 0.10
                     }
-                    if let refiner = try? LargePriorRefiner() {
+                    if let refiner = try? MoGe3PriorPass() {
                         refiner.refine(inputs: &mvsInputs, keyframes: payload.keyframes, outputDirectory: payload.outputDirectory) { done, total in
                             DispatchQueue.main.async {
-                                statusText = "MoGe-2 ViT-L HQ depth pass (\(done)/\(total))..."
-                                progress = 0.10 + 0.12 * Double(done) / Double(max(total, 1))
+                                statusText = "MoGe-3 ViT-L depth pass (\(done)/\(total))"
+                                progress = 0.10 + 0.14 * Double(done) / Double(max(total, 1))
                             }
                         }
+                        usedMoGe3 = true
                     }
                 }
                 DispatchQueue.main.async {
-                    statusText = "Running Metal GPU MVS (\(mvsInputs.count) views · \(payload.pipelineProfile.displayName))..."
-                    progress = 0.22
+                    stageIndex = 1
+                    statusText = "Metal plane-sweep MVS (\(mvsInputs.count) views)"
+                    progress = 0.25
                 }
                 let tuningOpt: AITuningProfile? = (payload.pipelineProfile == .aiAssisted) ? payload.aiTuning : nil
                 let fusedFrames = mvsEngine.computeFusedDepths(
@@ -220,7 +209,7 @@ struct ProcessingView: View {
                         focusCenter: payload.focusCenter,
                         focusRadius: radius
                     )
-                    let pct = 0.24 + 0.24 * Double(k + 1) / Double(max(1, fusedFrames.count))
+                    let pct = 0.28 + 0.22 * Double(k + 1) / Double(max(1, fusedFrames.count))
                     DispatchQueue.main.async { progress = pct }
                 }
                 if !hdVolume.blocks.isEmpty {
@@ -230,7 +219,7 @@ struct ProcessingView: View {
 
             DispatchQueue.main.async {
                 stageIndex = 2
-                statusText = "Snapping planes, baking MRF textures & CAD..."
+                statusText = "Generating texture atlas and CAD floorplan..."
                 progress = 0.52
             }
 
@@ -261,8 +250,8 @@ struct ProcessingView: View {
 
             let elapsed = CFAbsoluteTimeGetCurrent() - tStart
             let engineLabel = (payload.pipelineProfile == .aiAssisted)
-                ? "MoGe-2 + Metal MVS"
-                : "Normal · DA2 + MVS"
+                ? (usedMoGe3 ? "MoGe-3 + Metal MVS" : "MoGe-2 + Metal MVS")
+                : "Baseline · DA2 + MVS"
             let tunerSummary: String? = (payload.mode == .room && payload.pipelineProfile == .aiAssisted)
                 ? "Snap \(Int(payload.aiTuning.planarSnapStrength * 100))%"
                 : nil
@@ -301,7 +290,7 @@ struct ProcessingView: View {
 
             if autoBuildComparison && payload.pipelineProfile == .aiAssisted && payload.keyframes.count >= 2 {
                 DispatchQueue.main.async {
-                    statusText = "Building Normal baseline for Compare tab..."
+                    statusText = "Building Baseline counterpart..."
                     progress = 0.85
                 }
                 if let baselineRec = try? DualComparisonRunner.reconstructCounterpart(
@@ -322,7 +311,7 @@ struct ProcessingView: View {
             DispatchQueue.main.async {
                 stageIndex = 3
                 progress = 1.0
-                statusText = record.pairedComparisonID != nil ? "AI + Normal A/B pair ready!" : "3D model ready!"
+                statusText = record.pairedComparisonID != nil ? "Pair ready" : "Plate complete"
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
                     onCompleted(record)
                 }

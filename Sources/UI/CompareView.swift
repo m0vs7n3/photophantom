@@ -1,14 +1,14 @@
 import SwiftUI
 
 enum CompareDisplayMode: String, CaseIterable {
-    case split3D = "Split 3D"
-    case normal3D = "Normal"
-    case ai3D = "AI 3D"
-    case cadDiff = "CAD Diff"
+    case split3D = "Split"
+    case normal3D = "Baseline"
+    case ai3D = "MoGe-3"
+    case cadDiff = "CAD"
 }
 
-/// Interactive A/B Comparison workspace contrasting Normal (DA2 Metric + MVS) vs
-/// AI-Assisted (MoGe-2 ViT-S Normal + Metal MVS) 3D models, CAD plans, and metrics.
+/// Swiss catalog side-by-side A/B comparison contrasting Baseline (DA2 + MVS)
+/// against MoGe-3 HQ (MoGe-3 ViT-L + MVS) on identical saved keyframes.
 struct CompareView: View {
     @ObservedObject var store: ScanStore
     @State private var selectedNormalID: String = ""
@@ -42,14 +42,44 @@ struct CompareView: View {
     }
 
     var body: some View {
-        ZStack {
-            DarkGridBackground()
+        VStack(spacing: 0) {
+            CatalogMasthead(
+                title: "Comparison",
+                catalogMeta: "A/B · SAME FRAMES"
+            )
 
+            // Action & selector bar
             VStack(spacing: 10) {
-                // Header + A/B Reconstruct trigger
                 HStack(spacing: 10) {
-                    WeScanLogoPill()
-                    Spacer()
+                    CompareSelectorColumn(
+                        code: "PLATE A · BASELINE",
+                        accent: WeScanTheme.ink,
+                        selectedName: scanA?.name ?? "None",
+                        scans: normalScans,
+                        onSelect: { selectedNormalID = $0.id }
+                    )
+
+                    Rectangle()
+                        .fill(WeScanTheme.hairline)
+                        .frame(width: 0.5, height: 38)
+
+                    CompareSelectorColumn(
+                        code: "PLATE B · MOGE-3 HQ",
+                        accent: WeScanTheme.signalRed,
+                        selectedName: scanB?.name ?? "None",
+                        scans: aiScans,
+                        onSelect: { selectedAIID = $0.id }
+                    )
+                }
+
+                HStack(spacing: 10) {
+                    Picker("View", selection: $displayMode) {
+                        ForEach(CompareDisplayMode.allCases, id: \.self) { m in
+                            Text(m.rawValue).tag(m)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+
                     if !allRawEligibleScans.isEmpty {
                         Menu {
                             ForEach(allRawEligibleScans) { rec in
@@ -57,111 +87,84 @@ struct CompareView: View {
                                 Button {
                                     generateCounterpart(from: rec, targetProfile: target)
                                 } label: {
-                                    Label("\(rec.name) -> Run \(target.displayName)", systemImage: "arrow.triangle.2.circlepath")
+                                    Label("\(rec.name) -> \(target.displayName)", systemImage: "arrow.triangle.2.circlepath")
                                 }
                             }
                         } label: {
-                            HStack(spacing: 5) {
-                                Image(systemName: "arrow.triangle.2.circlepath")
-                                Text("Run A/B on Scan")
-                            }
-                            .font(.system(size: 11, weight: .bold))
-                            .foregroundColor(.white)
-                            .padding(.horizontal, 11)
-                            .padding(.vertical, 6)
-                            .background(WeScanTheme.crimson, in: Capsule())
+                            Image(systemName: "arrow.triangle.2.circlepath")
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundColor(WeScanTheme.ink)
+                                .frame(width: 44, height: 34)
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 6)
+                                        .stroke(WeScanTheme.hairline, lineWidth: 1)
+                                )
                         }
                         .disabled(isGeneratingCounterpart)
+                        .accessibilityLabel("Run counterpart reconstruction")
                     }
                 }
-                .padding(.horizontal, 16)
-                .padding(.top, 10)
 
                 if isGeneratingCounterpart {
                     HStack(spacing: 10) {
                         ProgressView(value: genProgress)
-                            .tint(WeScanTheme.meshCyan)
+                            .tint(WeScanTheme.signalRed)
                         Text(genStatus)
-                            .font(.system(size: 11, weight: .semibold))
-                            .foregroundColor(.white)
+                            .font(.caption.weight(.medium))
+                            .foregroundColor(WeScanTheme.inkSecondary)
                             .lineLimit(1)
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 8)
-                    .background(WeScanTheme.cardDark, in: RoundedRectangle(cornerRadius: 12))
-                    .padding(.horizontal, 16)
                 }
+            }
+            .padding(.horizontal, 20)
+            .padding(.vertical, 10)
 
-                // A & B Selectors
-                HStack(spacing: 10) {
-                    CompareSelectorPill(
-                        title: "NORMAL (BASELINE)",
-                        accent: Color.blue,
-                        selectedName: scanA?.name ?? "None yet",
-                        scans: normalScans,
-                        onSelect: { selectedNormalID = $0.id }
-                    )
-                    CompareSelectorPill(
-                        title: "MOGE-2 (AI-ASSISTED)",
-                        accent: WeScanTheme.crimson,
-                        selectedName: scanB?.name ?? "None yet",
-                        scans: aiScans,
-                        onSelect: { selectedAIID = $0.id }
-                    )
-                }
-                .padding(.horizontal, 16)
+            CatalogRule()
 
-                Picker("View", selection: $displayMode) {
-                    ForEach(CompareDisplayMode.allCases, id: \.self) { m in
-                        Text(m.rawValue).tag(m)
-                    }
-                }
-                .pickerStyle(.segmented)
-                .padding(.horizontal, 16)
-
-                // Interactive 3D / CAD viewport region
-                Group {
-                    if scanA == nil && scanB == nil {
-                        emptyCompareCard
-                    } else {
-                        switch displayMode {
-                        case .split3D:
-                            HStack(spacing: 8) {
-                                viewportBox(record: scanA, label: "NORMAL", accent: Color.blue)
-                                viewportBox(record: scanB, label: "AI-ASSISTED", accent: WeScanTheme.crimson)
-                            }
-                            .padding(.horizontal, 14)
-                        case .normal3D:
-                            viewportBox(record: scanA, label: "NORMAL · DA2 METRIC", accent: Color.blue)
-                                .padding(.horizontal, 14)
-                        case .ai3D:
-                            viewportBox(record: scanB, label: "MoGe-2 + MVS", accent: WeScanTheme.crimson)
-                                .padding(.horizontal, 14)
-                        case .cadDiff:
-                            HStack(spacing: 8) {
-                                cadBox(record: scanA, label: "NORMAL CAD")
-                                cadBox(record: scanB, label: "AI-ASSISTED CAD")
-                            }
-                            .padding(.horizontal, 14)
+            // Viewport region
+            Group {
+                if scanA == nil && scanB == nil {
+                    emptyCompareView
+                } else {
+                    switch displayMode {
+                    case .split3D:
+                        HStack(spacing: 0) {
+                            viewportPane(record: scanA, code: "A · BASELINE", highlight: false)
+                            Rectangle().fill(WeScanTheme.ruleStrong).frame(width: 0.75)
+                            viewportPane(record: scanB, code: "B · MOGE-3 HQ", highlight: true)
+                        }
+                    case .normal3D:
+                        viewportPane(record: scanA, code: "A · DA2 METRIC + MVS", highlight: false)
+                    case .ai3D:
+                        viewportPane(record: scanB, code: "B · MOGE-3 VI-L + MVS", highlight: true)
+                    case .cadDiff:
+                        HStack(spacing: 0) {
+                            cadPane(record: scanA, code: "A · CAD")
+                            Rectangle().fill(WeScanTheme.ruleStrong).frame(width: 0.75)
+                            cadPane(record: scanB, code: "B · CAD")
                         }
                     }
                 }
-                .frame(maxHeight: .infinity)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
 
-                // Scorecard comparing Normal vs AI-Assisted metrics
-                if let a = scanA, let b = scanB {
-                    ComparisonScorecard(normal: a, ai: b)
-                        .padding(.horizontal, 16)
-                        .padding(.bottom, 8)
-                } else if let only = scanB ?? scanA {
-                    singleSideCallout(record: only)
-                        .padding(.horizontal, 16)
-                        .padding(.bottom, 8)
-                }
+            if let a = scanA, let b = scanB {
+                CatalogRule(strong: true)
+                ComparisonScorecard(normal: a, ai: b)
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 10)
+                    .background(WeScanTheme.paper)
+            } else if let only = scanB ?? scanA {
+                CatalogRule(strong: true)
+                singleSideCallout(record: only)
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 10)
+                    .background(WeScanTheme.paper)
             }
         }
+        .background(WeScanTheme.paper.ignoresSafeArea())
         .onAppear { syncDefaultPair() }
-        .onChange(of: store.scans.count) { _ in syncDefaultPair() }
+        .onChange(of: store.scans.count) { _, _ in syncDefaultPair() }
         .alert("Comparison Error", isPresented: Binding(
             get: { errorMessage != nil },
             set: { if !$0 { errorMessage = nil } }
@@ -196,119 +199,109 @@ struct CompareView: View {
     }
 
     @ViewBuilder
-    private func viewportBox(record: ScanRecord?, label: String, accent: Color) -> some View {
+    private func viewportPane(record: ScanRecord?, code: String, highlight: Bool) -> some View {
         ZStack(alignment: .topLeading) {
             if let rec = record {
                 Model3DViewport(
                     record: rec,
                     store: store,
                     floorPlan: store.loadFloorPlan(for: rec),
-                    darkTheme: true
+                    darkTheme: false
                 )
                 .id("cmp3d_\(rec.id)_\(rec.triangleCount)")
-                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
             } else {
-                RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    .fill(WeScanTheme.cardDark)
+                WeScanTheme.paperSecondary
                     .overlay(
-                        Text("No scan selected")
-                            .font(.system(size: 12, weight: .medium))
-                            .foregroundColor(WeScanTheme.textSecondary)
+                        Text("No plate selected")
+                            .font(.caption)
+                            .foregroundColor(WeScanTheme.inkSecondary)
                     )
             }
 
-            Text(label)
-                .font(.system(size: 9, weight: .heavy))
-                .foregroundColor(.white)
-                .padding(.horizontal, 8)
-                .padding(.vertical, 4)
-                .background(accent.opacity(0.88), in: Capsule())
+            Text(code)
+                .font(WeScanTheme.plateCode(10))
+                .foregroundColor(highlight ? .white : WeScanTheme.ink)
+                .padding(.horizontal, 7)
+                .padding(.vertical, 3)
+                .background(highlight ? WeScanTheme.signalRed : WeScanTheme.paperElevated.opacity(0.92))
+                .overlay(Rectangle().stroke(WeScanTheme.hairline, lineWidth: 0.5))
                 .padding(8)
         }
-        .overlay(
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .stroke(accent.opacity(0.45), lineWidth: 1)
-        )
     }
 
     @ViewBuilder
-    private func cadBox(record: ScanRecord?, label: String) -> some View {
+    private func cadPane(record: ScanRecord?, code: String) -> some View {
         ZStack(alignment: .topLeading) {
             if let rec = record, let plan = store.loadFloorPlan(for: rec) {
                 CADFloorPlanView(record: rec, plan: plan, store: store)
                     .id("cmpcad_\(rec.id)")
-                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
             } else {
-                RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    .fill(WeScanTheme.cardDark)
+                WeScanTheme.paperSecondary
                     .overlay(
-                        Text("CAD plan unavailable")
-                            .font(.system(size: 12))
-                            .foregroundColor(WeScanTheme.textSecondary)
+                        Text("CAD unavailable")
+                            .font(.caption)
+                            .foregroundColor(WeScanTheme.inkSecondary)
                     )
             }
 
-            Text(label)
-                .font(.system(size: 9, weight: .heavy))
-                .foregroundColor(.white)
-                .padding(.horizontal, 8)
-                .padding(.vertical, 4)
-                .background(Color.black.opacity(0.75), in: Capsule())
+            Text(code)
+                .font(WeScanTheme.plateCode(10))
+                .foregroundColor(WeScanTheme.ink)
+                .padding(.horizontal, 7)
+                .padding(.vertical, 3)
+                .background(WeScanTheme.paperElevated.opacity(0.92))
+                .overlay(Rectangle().stroke(WeScanTheme.hairline, lineWidth: 0.5))
                 .padding(8)
         }
     }
 
-    private var emptyCompareCard: some View {
-        VStack(spacing: 12) {
-            Image(systemName: "square.split.2x1.fill")
-                .font(.system(size: 40))
-                .foregroundColor(WeScanTheme.meshCyan)
-            Text("No Scans to Compare Yet")
-                .font(.system(size: 17, weight: .bold))
-                .foregroundColor(.white)
-            Text("Scan a room in Normal or AI-Assisted mode, then tap \"Run A/B on Scan\" to compare DepthAnythingV2 vs MoGe-2 + Metal MVS on the exact same frames.")
-                .font(.system(size: 12))
-                .foregroundColor(WeScanTheme.textSecondary)
-                .multilineTextAlignment(.center)
-                .padding(.horizontal, 28)
+    private var emptyCompareView: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("NO PAIRED PLATES")
+                .font(WeScanTheme.plateCode(11))
+                .tracking(1.0)
+                .foregroundColor(WeScanTheme.signalRed)
+            Text("Record a scan in MoGe-3 HQ or Baseline, then replay the identical saved frames through the other depth model.")
+                .font(WeScanTheme.displayHeading(19))
+                .foregroundColor(WeScanTheme.ink)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .padding(24)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+        .background(WeScanTheme.paper)
     }
 
     private func singleSideCallout(record: ScanRecord) -> some View {
         let target: PipelineProfile = (record.pipelineProfile == .aiAssisted) ? .normal : .aiAssisted
         return HStack(spacing: 12) {
-            VStack(alignment: .leading, spacing: 3) {
-                Text("Missing \(target.displayName) Counterpart")
-                    .font(.system(size: 13, weight: .bold))
-                    .foregroundColor(.white)
-                Text("Build \(target.displayName) on \"\(record.name)\" keyframes to compare side-by-side.")
-                    .font(.system(size: 11))
-                    .foregroundColor(WeScanTheme.textSecondary)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("MISSING \(target.displayName.uppercased())")
+                    .font(WeScanTheme.plateCode(10))
+                    .foregroundColor(WeScanTheme.signalRed)
+                Text("Replay \"\(record.name)\" keyframes to complete the pair.")
+                    .font(.caption)
+                    .foregroundColor(WeScanTheme.inkSecondary)
             }
             Spacer()
             Button {
                 generateCounterpart(from: record, targetProfile: target)
             } label: {
-                Text("Build \(target.displayName)")
-                    .font(.system(size: 12, weight: .bold))
+                Text("Run \(target.displayName)")
+                    .font(.subheadline.weight(.semibold))
                     .foregroundColor(.white)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 8)
-                    .background(WeScanTheme.crimson, in: Capsule())
+                    .padding(.horizontal, 14)
+                    .frame(minHeight: 44)
+                    .background(WeScanTheme.signalRed, in: RoundedRectangle(cornerRadius: 4))
             }
+            .buttonStyle(.plain)
             .disabled(isGeneratingCounterpart)
         }
-        .padding(12)
-        .background(WeScanTheme.cardDark, in: RoundedRectangle(cornerRadius: 14))
-        .overlay(RoundedRectangle(cornerRadius: 14).stroke(WeScanTheme.borderDark, lineWidth: 1))
     }
 
     private func generateCounterpart(from source: ScanRecord, targetProfile: PipelineProfile) {
         guard !isGeneratingCounterpart else { return }
         isGeneratingCounterpart = true
         genProgress = 0.05
-        genStatus = "Preparing \(targetProfile.displayName) reconstruction..."
+        genStatus = "Loading \(targetProfile.displayName)..."
 
         DispatchQueue.global(qos: .userInitiated).async {
             do {
@@ -342,8 +335,8 @@ struct CompareView: View {
     }
 }
 
-private struct CompareSelectorPill: View {
-    let title: String
+private struct CompareSelectorColumn: View {
+    let code: String
     let accent: Color
     let selectedName: String
     let scans: [ScanRecord]
@@ -352,38 +345,33 @@ private struct CompareSelectorPill: View {
     var body: some View {
         Menu {
             if scans.isEmpty {
-                Text("No scans recorded")
+                Text("No plates recorded")
             } else {
                 ForEach(scans) { rec in
                     Button {
                         onSelect(rec)
                     } label: {
-                        Text("\(rec.name) · \(rec.triangleCount / 1000)k tris")
+                        Text("\(rec.name) · \(max(1, rec.triangleCount / 1000))k tris")
                     }
                 }
             }
         } label: {
             VStack(alignment: .leading, spacing: 3) {
+                Text(code)
+                    .font(WeScanTheme.plateCode(10))
+                    .foregroundColor(accent)
                 HStack(spacing: 4) {
-                    Circle().fill(accent).frame(width: 6, height: 6)
-                    Text(title)
-                        .font(.system(size: 9, weight: .heavy))
-                        .foregroundColor(WeScanTheme.textSecondary)
-                }
-                HStack {
                     Text(selectedName)
-                        .font(.system(size: 12, weight: .bold))
-                        .foregroundColor(.white)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundColor(WeScanTheme.ink)
                         .lineLimit(1)
                     Spacer()
                     Image(systemName: "chevron.down")
-                        .font(.system(size: 10, weight: .bold))
-                        .foregroundColor(WeScanTheme.textSecondary)
+                        .font(.caption2.weight(.bold))
+                        .foregroundColor(WeScanTheme.inkSecondary)
                 }
             }
-            .padding(10)
-            .background(WeScanTheme.cardDark, in: RoundedRectangle(cornerRadius: 12))
-            .overlay(RoundedRectangle(cornerRadius: 12).stroke(accent.opacity(0.45), lineWidth: 1))
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
         }
     }
 }
@@ -395,65 +383,61 @@ private struct ComparisonScorecard: View {
     var body: some View {
         VStack(spacing: 6) {
             HStack {
-                Text("NORMAL VS AI-ASSISTED SCORECARD")
-                    .font(.system(size: 10, weight: .heavy))
-                    .foregroundColor(WeScanTheme.meshCyan)
-                Spacer()
-                if let summary = ai.aiTunerSummary {
-                    Text(summary)
-                        .font(.system(size: 10, weight: .semibold))
-                        .foregroundColor(WeScanTheme.trackingGreen)
-                        .lineLimit(1)
-                }
+                Text("METRIC")
+                    .frame(width: 82, alignment: .leading)
+                Text("A · BASELINE")
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                Text("B · MOGE-3 HQ")
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
+            .font(WeScanTheme.plateCode(10))
+            .foregroundColor(WeScanTheme.inkSecondary)
 
-            Divider().overlay(Color.white.opacity(0.12))
+            CatalogRule()
 
-            scoreRow(label: "Depth Model", a: normal.depthModelName, b: ai.depthModelName)
+            scoreRow(label: "Prior", a: normal.depthModelName, b: ai.depthModelName)
             scoreRow(
-                label: "Mesh Density",
-                a: "\(max(1, normal.triangleCount / 1000))k tris",
-                b: "\(max(1, ai.triangleCount / 1000))k tris"
+                label: "Triangles",
+                a: "\(max(1, normal.triangleCount / 1000))k",
+                b: "\(max(1, ai.triangleCount / 1000))k"
             )
             scoreRow(
-                label: "Dimensions",
-                a: String(format: "%.2f×%.2f m (%.1fm²)", normal.widthMeters, normal.depthMeters, normal.areaSqMeters),
-                b: String(format: "%.2f×%.2f m (%.1fm²)", ai.widthMeters, ai.depthMeters, ai.areaSqMeters)
+                label: "Footprint",
+                a: String(format: "%.2f×%.2f m (%.1f m²)", normal.widthMeters, normal.depthMeters, normal.areaSqMeters),
+                b: String(format: "%.2f×%.2f m (%.1f m²)", ai.widthMeters, ai.depthMeters, ai.areaSqMeters)
             )
             scoreRow(
-                label: "Walls & MVS",
-                a: "\(normal.wallCount)w · \(Int(normal.mvsCoveragePercent))% MVS",
-                b: "\(ai.wallCount)w · \(Int(ai.mvsCoveragePercent))% MVS"
+                label: "MVS / Walls",
+                a: "\(Int(normal.mvsCoveragePercent))% · \(normal.wallCount)w",
+                b: "\(Int(ai.mvsCoveragePercent))% · \(ai.wallCount)w"
             )
             if normal.processingSeconds > 0 || ai.processingSeconds > 0 {
                 scoreRow(
-                    label: "Recon Time",
-                    a: normal.processingSeconds > 0 ? String(format: "%.1fs", normal.processingSeconds) : "—",
-                    b: ai.processingSeconds > 0 ? String(format: "%.1fs", ai.processingSeconds) : "—"
+                    label: "Elapsed",
+                    a: normal.processingSeconds > 0 ? String(format: "%.1f s", normal.processingSeconds) : "—",
+                    b: ai.processingSeconds > 0 ? String(format: "%.1f s", ai.processingSeconds) : "—"
                 )
             }
         }
-        .padding(11)
-        .background(WeScanTheme.cardDark, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(WeScanTheme.borderDark, lineWidth: 1))
     }
 
     private func scoreRow(label: String, a: String, b: String) -> some View {
         HStack(spacing: 8) {
             Text(label)
-                .font(.system(size: 10, weight: .semibold))
-                .foregroundColor(WeScanTheme.textSecondary)
-                .frame(width: 78, alignment: .leading)
+                .font(.caption.weight(.medium))
+                .foregroundColor(WeScanTheme.inkSecondary)
+                .frame(width: 82, alignment: .leading)
             Text(a)
-                .font(.system(size: 10, weight: .bold))
-                .foregroundColor(.white.opacity(0.9))
+                .font(WeScanTheme.metricText(12))
+                .foregroundColor(WeScanTheme.ink)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .lineLimit(1)
             Text(b)
-                .font(.system(size: 10, weight: .bold))
-                .foregroundColor(WeScanTheme.trackingGreen)
+                .font(WeScanTheme.metricText(12).weight(.semibold))
+                .foregroundColor(WeScanTheme.signalRed)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .lineLimit(1)
         }
+        .padding(.vertical, 1)
     }
 }

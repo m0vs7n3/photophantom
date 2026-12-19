@@ -22,8 +22,9 @@
 		765D8B0D3F5EB007559ABFDE /* MoGe2ViTSNormal.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = 9697FD691C47666D612BAC48 /* MoGe2ViTSNormal.mlpackage */; };
 		7931D1AB281C833A0FE8DD0D /* StudioClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C6C2F76945EA05D4577885E /* StudioClient.swift */; };
 		8E40EEF543A47C8C3CA546C3 /* ScanModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD8F93A6ECF6A33A5740246E /* ScanModels.swift */; };
-		98CAD686A3EF7F6E66721EDC /* MoGe2ViTLNormal.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = F1CD44DE1786317962CEBF21 /* MoGe2ViTLNormal.mlpackage */; };
+		984DEAEB57CD16613B6D8F24 /* MoGe3ViTLNormal.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = 5CEC4705A63AD64729C426B8 /* MoGe3ViTLNormal.mlpackage */; };
 		A51FB3162DCE775F448594E5 /* TSDFVolume.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCCE00D0169BE5A7E26BAAA1 /* TSDFVolume.swift */; };
+		A52B57B6062C27B305E08680 /* MoGe3PriorPass.swift in Sources */ = {isa = PBXBuildFile; fileRef = A09181B8CF1CACA96143A785 /* MoGe3PriorPass.swift */; };
 		AA38B4B672FD652A358B96F5 /* StereoDepthRefiner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CF432AE7EFB000E95BC381E /* StereoDepthRefiner.swift */; };
 		AB5ED926AC27ED087C6717E6 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BE3419081B51DD32E8180D6 /* HomeView.swift */; };
 		B72642E8C7949C0E2A1175E1 /* Model3DViewport.swift in Sources */ = {isa = PBXBuildFile; fileRef = D66E82B5907FAE4208E5E69B /* Model3DViewport.swift */; };
@@ -31,6 +32,7 @@
 		D57892B6F222C62FE80A44F3 /* MVSMetalKernels.txt in Resources */ = {isa = PBXBuildFile; fileRef = 6BE6FCFF4C5AC5F7E4909373 /* MVSMetalKernels.txt */; };
 		D69ED00B18DA956DAD2C7749 /* WeScanTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = E42BB0065F54D0C306C84A1E /* WeScanTheme.swift */; };
 		DBE2F82F603EA4FD8C70B366 /* CADFloorPlanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61C1212665DDF7D2E1F62B0B /* CADFloorPlanView.swift */; };
+		DCEDAC050A9FA9036D871584 /* moge3_probe.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 739CB9C216D0AD4880BC40A5 /* moge3_probe.jpg */; };
 		DF9DD298A0188CE0D8D9C787 /* ProcessingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 649741AE95FBE51092AA036C /* ProcessingView.swift */; };
 		E9EBB335793C03F13C9683A5 /* MarchingCubes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C0EB863426E7B2194CF1E6C /* MarchingCubes.swift */; };
 		F2C93D9DE0C933448DFB45E6 /* ScanStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A6A21BCCD761B4B22DB6DBE /* ScanStore.swift */; };
@@ -41,11 +43,13 @@
 		0BE3419081B51DD32E8180D6 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		1C0EB863426E7B2194CF1E6C /* MarchingCubes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarchingCubes.swift; sourceTree = "<group>"; };
 		292A39C64918BA41CBCA00FD /* MVSMetalEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MVSMetalEngine.swift; sourceTree = "<group>"; };
+		5CEC4705A63AD64729C426B8 /* MoGe3ViTLNormal.mlpackage */ = {isa = PBXFileReference; path = MoGe3ViTLNormal.mlpackage; sourceTree = "<group>"; };
 		61C1212665DDF7D2E1F62B0B /* CADFloorPlanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CADFloorPlanView.swift; sourceTree = "<group>"; };
 		646869DBE31AD09205C6EE8F /* CADFloorPlanGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CADFloorPlanGenerator.swift; sourceTree = "<group>"; };
 		649741AE95FBE51092AA036C /* ProcessingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProcessingView.swift; sourceTree = "<group>"; };
 		6BE6FCFF4C5AC5F7E4909373 /* MVSMetalKernels.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = MVSMetalKernels.txt; sourceTree = "<group>"; };
 		6CF432AE7EFB000E95BC381E /* StereoDepthRefiner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StereoDepthRefiner.swift; sourceTree = "<group>"; };
+		739CB9C216D0AD4880BC40A5 /* moge3_probe.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = moge3_probe.jpg; sourceTree = "<group>"; };
 		7678085149D0290E0DDC60D0 /* ScanDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanDetailView.swift; sourceTree = "<group>"; };
 		7982BD1C1F2F21379A897E53 /* MetricScaleCalibrator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricScaleCalibrator.swift; sourceTree = "<group>"; };
 		80B74F5F46D81C938928F79C /* WeScanApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeScanApp.swift; sourceTree = "<group>"; };
@@ -54,6 +58,7 @@
 		8ADCC2DCF7D2D85B928EFF7A /* ScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScannerView.swift; sourceTree = "<group>"; };
 		9697FD691C47666D612BAC48 /* MoGe2ViTSNormal.mlpackage */ = {isa = PBXFileReference; path = MoGe2ViTSNormal.mlpackage; sourceTree = "<group>"; };
 		9C6C2F76945EA05D4577885E /* StudioClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioClient.swift; sourceTree = "<group>"; };
+		A09181B8CF1CACA96143A785 /* MoGe3PriorPass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoGe3PriorPass.swift; sourceTree = "<group>"; };
 		A4CB23B05E642ECA59328A7B /* ScannerController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScannerController.swift; sourceTree = "<group>"; };
 		AD8F93A6ECF6A33A5740246E /* ScanModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanModels.swift; sourceTree = "<group>"; };
 		B39E640902F1D750A94BFC60 /* DepthEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DepthEngine.swift; sourceTree = "<group>"; };
@@ -65,7 +70,6 @@
 		E42BB0065F54D0C306C84A1E /* WeScanTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeScanTheme.swift; sourceTree = "<group>"; };
 		E71A9B1ED16BB370BCC34932 /* MeshPostProcessor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeshPostProcessor.swift; sourceTree = "<group>"; };
 		E86475FFC4CFC8069B01C1E5 /* DualComparisonRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DualComparisonRunner.swift; sourceTree = "<group>"; };
-		F1CD44DE1786317962CEBF21 /* MoGe2ViTLNormal.mlpackage */ = {isa = PBXFileReference; path = MoGe2ViTLNormal.mlpackage; sourceTree = "<group>"; };
 		F4F8B83629744B65448DF217 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -95,8 +99,8 @@
 			isa = PBXGroup;
 			children = (
 				C17FC0C9121B4B8EA4B86FEE /* DepthAnythingV2MetricIndoorSmallF16.mlpackage */,
-				F1CD44DE1786317962CEBF21 /* MoGe2ViTLNormal.mlpackage */,
 				9697FD691C47666D612BAC48 /* MoGe2ViTSNormal.mlpackage */,
+				5CEC4705A63AD64729C426B8 /* MoGe3ViTLNormal.mlpackage */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -129,6 +133,7 @@
 			isa = PBXGroup;
 			children = (
 				F4F8B83629744B65448DF217 /* Assets.xcassets */,
+				739CB9C216D0AD4880BC40A5 /* moge3_probe.jpg */,
 				6BE6FCFF4C5AC5F7E4909373 /* MVSMetalKernels.txt */,
 			);
 			path = Resources;
@@ -144,6 +149,7 @@
 				1C0EB863426E7B2194CF1E6C /* MarchingCubes.swift */,
 				E71A9B1ED16BB370BCC34932 /* MeshPostProcessor.swift */,
 				7982BD1C1F2F21379A897E53 /* MetricScaleCalibrator.swift */,
+				A09181B8CF1CACA96143A785 /* MoGe3PriorPass.swift */,
 				292A39C64918BA41CBCA00FD /* MVSMetalEngine.swift */,
 				6CF432AE7EFB000E95BC381E /* StereoDepthRefiner.swift */,
 				9C6C2F76945EA05D4577885E /* StudioClient.swift */,
@@ -231,6 +237,7 @@
 			files = (
 				3564BC2C2B2E13ADF05707C4 /* Assets.xcassets in Resources */,
 				D57892B6F222C62FE80A44F3 /* MVSMetalKernels.txt in Resources */,
+				DCEDAC050A9FA9036D871584 /* moge3_probe.jpg in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -253,8 +260,9 @@
 				E9EBB335793C03F13C9683A5 /* MarchingCubes.swift in Sources */,
 				B9DFCD27C11DA9A9CD45D317 /* MeshPostProcessor.swift in Sources */,
 				46F9A08CAAB8661AD183CBEF /* MetricScaleCalibrator.swift in Sources */,
-				98CAD686A3EF7F6E66721EDC /* MoGe2ViTLNormal.mlpackage in Sources */,
 				765D8B0D3F5EB007559ABFDE /* MoGe2ViTSNormal.mlpackage in Sources */,
+				A52B57B6062C27B305E08680 /* MoGe3PriorPass.swift in Sources */,
+				984DEAEB57CD16613B6D8F24 /* MoGe3ViTLNormal.mlpackage in Sources */,
 				B72642E8C7949C0E2A1175E1 /* Model3DViewport.swift in Sources */,
 				DF9DD298A0188CE0D8D9C787 /* ProcessingView.swift in Sources */,
 				743251C163C57C35D7B60975 /* ScanDetailView.swift in Sources */,

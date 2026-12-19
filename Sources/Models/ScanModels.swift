@@ -10,22 +10,22 @@ enum PipelineProfile: String, Codable, CaseIterable, Identifiable {
 
     var displayName: String {
         switch self {
-        case .normal: return "Normal"
-        case .aiAssisted: return "AI-Assisted"
+        case .normal: return "Baseline"
+        case .aiAssisted: return "MoGe-3 HQ"
         }
     }
 
     var badgeText: String {
         switch self {
-        case .normal: return "Normal · DA2 + MVS"
-        case .aiAssisted: return "MoGe-2 + MVS"
+        case .normal: return "DA2 · MVS"
+        case .aiAssisted: return "MoGe-3 · HQ"
         }
     }
 
     var depthModelDisplayName: String {
         switch self {
-        case .normal: return "DepthAnythingV2 Metric Small"
-        case .aiAssisted: return "MoGe-2 ViT-S Normal + MVS"
+        case .normal: return "DepthAnything V2 Metric Indoor Small"
+        case .aiAssisted: return "MoGe-3 ViT-L Normal + MVS"
         }
     }
 }

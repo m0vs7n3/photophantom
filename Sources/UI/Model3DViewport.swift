@@ -285,8 +285,8 @@ struct SceneKitModelRepresentable: UIViewRepresentable {
 
         func updateDisplay(view: SCNView, darkTheme: Bool, topDown: Bool, showPath: Bool) {
             view.backgroundColor = darkTheme
-                ? UIColor(red: 13 / 255, green: 17 / 255, blue: 23 / 255, alpha: 1.0)
-                : UIColor(red: 245 / 255, green: 243 / 255, blue: 238 / 255, alpha: 1.0)
+                ? UIColor(red: 17 / 255, green: 18 / 255, blue: 20 / 255, alpha: 1.0)
+                : UIColor(red: 246 / 255, green: 244 / 255, blue: 239 / 255, alpha: 1.0)
             pathNode?.isHidden = !showPath
             gridNode?.geometry?.firstMaterial?.diffuse.contents = darkTheme
                 ? UIColor.white.withAlphaComponent(0.14)
@@ -423,22 +423,40 @@ struct Model3DViewport: View {
                             topDownMode.toggle()
                         } label: {
                             Image(systemName: topDownMode ? "view.3d" : "square.tophalf.filled")
-                                .font(.system(size: 14, weight: .bold))
-                                .foregroundColor(.white)
-                                .frame(width: 38, height: 38)
-                                .background(topDownMode ? WeScanTheme.meshCyan : WeScanTheme.cardDark.opacity(0.9), in: Circle())
+                                .font(.system(size: 15, weight: .semibold))
+                                .foregroundColor(topDownMode ? .white : (darkTheme ? .white : WeScanTheme.cadWallDark))
+                                .frame(width: 44, height: 44)
+                                .background(
+                                    topDownMode
+                                        ? WeScanTheme.signalRed
+                                        : (darkTheme ? Color(white: 0.14, opacity: 0.9) : Color.white.opacity(0.92)),
+                                    in: Circle()
+                                )
+                                .overlay(
+                                    Circle().stroke(darkTheme ? Color.white.opacity(0.2) : Color.black.opacity(0.14), lineWidth: 0.75)
+                                )
                         }
+                        .accessibilityLabel(topDownMode ? "Switch to 3D perspective" : "Switch to top-down view")
 
                         if record.mode == .room {
                             Button {
                                 showCameraPath.toggle()
                             } label: {
                                 Image(systemName: "point.topleft.down.curvedto.point.bottomright.up")
-                                    .font(.system(size: 14, weight: .bold))
-                                    .foregroundColor(.white)
-                                    .frame(width: 38, height: 38)
-                                    .background(showCameraPath ? Color(red: 0.9, green: 0.35, blue: 0.5) : WeScanTheme.cardDark.opacity(0.9), in: Circle())
+                                    .font(.system(size: 15, weight: .semibold))
+                                    .foregroundColor(showCameraPath ? .white : (darkTheme ? .white : WeScanTheme.cadWallDark))
+                                    .frame(width: 44, height: 44)
+                                    .background(
+                                        showCameraPath
+                                            ? WeScanTheme.ink
+                                            : (darkTheme ? Color(white: 0.14, opacity: 0.9) : Color.white.opacity(0.92)),
+                                        in: Circle()
+                                    )
+                                    .overlay(
+                                        Circle().stroke(darkTheme ? Color.white.opacity(0.2) : Color.black.opacity(0.14), lineWidth: 0.75)
+                                    )
                             }
+                            .accessibilityLabel(showCameraPath ? "Hide camera path" : "Show camera path")
                         }
 
                         Button {
@@ -448,11 +466,11 @@ struct Model3DViewport: View {
                                 Image(systemName: "arkit")
                                 Text("AR")
                             }
-                            .font(.system(size: 13, weight: .bold))
+                            .font(.subheadline.weight(.semibold))
                             .foregroundColor(.white)
-                            .padding(.horizontal, 12)
-                            .frame(height: 38)
-                            .background(WeScanTheme.crimson, in: Capsule())
+                            .padding(.horizontal, 14)
+                            .frame(minHeight: 44)
+                            .background(WeScanTheme.signalRed, in: Capsule())
                         }
                     }
                 }

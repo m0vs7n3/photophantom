@@ -59,9 +59,11 @@ struct ScannerView: View {
                         Image(systemName: "xmark")
                             .font(.system(size: 16, weight: .bold))
                             .foregroundColor(.white)
-                            .frame(width: 40, height: 40)
-                            .background(Color.black.opacity(0.62), in: Circle())
+                            .frame(width: 44, height: 44)
+                            .background(Color.black.opacity(0.68), in: Circle())
+                            .overlay(Circle().stroke(Color.white.opacity(0.22), lineWidth: 0.75))
                     }
+                    .accessibilityLabel("Close scanner")
 
                     Spacer()
 
@@ -123,34 +125,31 @@ struct ScannerView: View {
                                 .background(WeScanTheme.crimson.opacity(0.85), in: Capsule())
 
                             if controller.pipelineProfile == .aiAssisted {
-                                Text("AI · MoGe-2")
-                                    .font(.system(size: 10, weight: .heavy))
+                                Text("MoGe-3 HQ")
+                                    .font(WeScanTheme.plateCode(10))
                                     .foregroundColor(.white)
                                     .padding(.horizontal, 9)
                                     .padding(.vertical, 6)
-                                    .background(WeScanTheme.trackingGreen.opacity(0.85), in: Capsule())
+                                    .background(WeScanTheme.signalRed.opacity(0.92), in: Capsule())
                             }
                         }
 
                         if controller.pipelineProfile == .aiAssisted {
                             HStack(spacing: 6) {
-                                Image(systemName: "sparkles")
-                                    .font(.system(size: 10, weight: .bold))
-                                    .foregroundColor(WeScanTheme.meshCyan)
-                                Text(controller.aiTuning.sceneClass)
-                                    .font(.system(size: 10, weight: .bold))
-                                    .foregroundColor(WeScanTheme.meshCyan)
+                                Text(controller.aiTuning.sceneClass.uppercased())
+                                    .font(WeScanTheme.plateCode(10))
+                                    .foregroundColor(.white.opacity(0.82))
                                 Text("·")
                                     .foregroundColor(.white.opacity(0.4))
                                 Text(controller.aiTuning.liveGuidance)
-                                    .font(.system(size: 10, weight: .medium))
+                                    .font(.system(size: 11, weight: .medium))
                                     .foregroundColor(.white)
                                     .lineLimit(1)
                             }
                             .padding(.horizontal, 11)
                             .padding(.vertical, 5)
-                            .background(Color.black.opacity(0.74), in: Capsule())
-                            .overlay(Capsule().stroke(WeScanTheme.meshCyan.opacity(0.45), lineWidth: 1))
+                            .background(Color.black.opacity(0.72), in: Capsule())
+                            .overlay(Capsule().stroke(Color.white.opacity(0.18), lineWidth: 0.75))
                         }
                     }
 
@@ -162,9 +161,11 @@ struct ScannerView: View {
                         Image(systemName: "arrow.counterclockwise")
                             .font(.system(size: 15, weight: .bold))
                             .foregroundColor(.white)
-                            .frame(width: 40, height: 40)
-                            .background(Color.black.opacity(0.62), in: Circle())
+                            .frame(width: 44, height: 44)
+                            .background(Color.black.opacity(0.68), in: Circle())
+                            .overlay(Circle().stroke(Color.white.opacity(0.22), lineWidth: 0.75))
                     }
+                    .accessibilityLabel("Reset scan")
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 12)

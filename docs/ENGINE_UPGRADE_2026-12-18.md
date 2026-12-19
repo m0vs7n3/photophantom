@@ -38,7 +38,7 @@ Goals: more accurate metric depth, sharper (non-soapy) textures/meshes, remove t
 - `xcodebuild ... -configuration Release -destination 'generic/platform=iOS'` → BUILD SUCCEEDED (Xcode 27.2, team QZF79SD4UY, bundle com.wescan.scanner).
 - Install to `svin` (iPhone 17) pending: device offline at commit time. Run:
   `xcrun devicectl device install app --device svin ~/Library/Developer/Xcode/DerivedData/weScan-ckonfddmtejjribdaqltizqawfhc/Build/Products/Release-iphoneos/weScan.app`
-- After a scan: `~/.gemini/antigravity/scratch/weScan/scripts/pull_device_scans.sh svin` pulls `Documents/Scans` to `~/Documents/PhotoPhantom_Scans`.
+- After a scan: `./scripts/pull_device_scans.sh svin` pulls `Documents/Scans` to `~/Documents/PhotoPhantom_Scans`.
 
 ## Notes
 - CAD floorplan wall count is sensitive to mesh detail: Room now reports 7 walls / 11.2 m² (GT 10.0 m²); Desk (cluttered TUM desk) reports 1 wall / 5.5 m² vs 4 previously — floorplan fitting should be revisited separately.

@@ -13,10 +13,13 @@ import uuid
 import numpy as np
 from flask import Flask, jsonify, request, send_file
 
-RECEIVER_DIR = "/Users/johan/.gemini/antigravity/scratch/cv-finals-streaming-3d/receiver"
+from pathlib import Path
+BASE_DIR = Path(__file__).resolve().parent
+REPO_DIR = BASE_DIR.parent
+RECEIVER_DIR = os.environ.get("PHOTOPHANTOM_RECEIVER_DIR", str(REPO_DIR.parent / "cv-finals-streaming-3d" / "receiver"))
 RECONSTRUCT_USDZ = os.path.join(RECEIVER_DIR, "reconstruct_usdz")
-USDZ_METRICS = "/Users/johan/.gemini/antigravity/scratch/weScan/studio_server/usdz_metrics"
-JOBS_ROOT = "/Users/johan/.gemini/antigravity/scratch/weScan/studio_jobs"
+USDZ_METRICS = str(BASE_DIR / "usdz_metrics")
+JOBS_ROOT = str(REPO_DIR / "studio_jobs")
 
 if RECEIVER_DIR not in sys.path:
     sys.path.insert(0, RECEIVER_DIR)

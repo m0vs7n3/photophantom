@@ -18,9 +18,11 @@ targets:
           - Engine/MVS.metal
       - path: Resources/MVSMetalKernels.txt
         buildPhase: resources
+      - path: Resources/moge3_probe.jpg
+        buildPhase: resources
       - path: Models/DepthAnythingV2MetricIndoorSmallF16.mlpackage
       - path: Models/MoGe2ViTSNormal.mlpackage
-      - path: Models/MoGe2ViTLNormal.mlpackage
+      - path: Models/MoGe3ViTLNormal.mlpackage
       - path: Resources/Assets.xcassets
     settings:
       base:
