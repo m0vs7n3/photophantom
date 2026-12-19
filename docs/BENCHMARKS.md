@@ -129,6 +129,22 @@ and ~10.1 s / 28 views (~282–361 ms/frame depending on thermal state). Officia
 [microsoft/moge-3-vitl](https://huggingface.co/microsoft/moge-3-vitl) (1.48 GB), [microsoft/moge-3-vitg](https://huggingface.co/microsoft/moge-3-vitg)
 (5.0 GB); the reference PyTorch code requires FlexGEMM/Triton (CUDA only, no macOS).
 
+## Tested and rejected variants
+
+- **Horizontal-flip test-time averaging:** raw room 11.1 → 10.1 cm, desk 8.3 → 8.2 cm, at 2× CoreML cost — not enabled.
+- **640×480 MVS grid with 5×5 patches:** room MVS 7.7 cm (worse) — rejected.
+- **Relaxed ZNCC thresholds with the earlier wide sweep:** room fused 13.0 cm — reverted.
+- **Two-tier scene tuner prototype (Vision telemetry + LFM2.5-VL-450M Q4 via LeapSDK):** 450M-parameter download and
+  ~3.5 s asynchronous latency for no measured accuracy gain — removed from the final build; static per-mode profiles used.
+- **MoGe-3 ViT-L CoreML:** best raw desk score (7.5 cm) but fused room 9.7 cm (trails MoGe-2 ViT-L 8.1 cm) at ≈0.3 s/frame
+  with a noisy per-frame metric-scale head — measured, not shipped.
+
+## Protocol note on Table 1
+
+DA3-Small-3views and DepthPro2-S rows come from the initial model-selection pass with stretched inputs; only the MoGe-2
+and MoGe-3 rows use the final aspect-true letterbox. All end-to-end rows and the MoGe rows in the tables above were re-run
+from the committed Dec 19, 2026 source.
+
 ## Notes and known limits
 
 - **Totals include model load** in the harness `Timing | TOTAL=` line (sometimes ~9–25 s after cache/thermal changes); use

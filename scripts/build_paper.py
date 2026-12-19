@@ -241,7 +241,7 @@ rt = ab.add_run(
     "each is needed on-device and build PhotoPhantom, an iPhone 17 app that combines ARKit visual-inertial poses, a "
     "single-frame MoGe-2 metric-depth prior in CoreML (ViT-S by default, ViT-L as an optional high-quality room pass), a "
     "Metal plane-sweep MVS stage scored by ZNCC, weighted TSDF fusion with Marching Cubes, and USDZ plus vector CAD "
-    "floorplan export. On TUM RGB-D we evaluate six prior configurations under one harness: the MoGe-2 ViT-S prior lowers "
+    "floorplan export. On TUM RGB-D we compare six CoreML metric-depth priors on identical keyframes: the MoGe-2 ViT-S prior lowers "
     "raw room-depth median error from 63.2 cm (Depth Anything V2 metric baseline) to 11.1 cm (5.7×), ahead of DepthPro2-S "
     "(19.4 cm raw; 8.2 cm with ground-truth scale) and DA3-Small-3views (20.9 cm after GT alignment). Plane-sweep MVS then "
     "reduces error to 5.1 cm (room) and 3.0 cm (desk), with fused mesh errors of 10.0 and 3.6 cm; the optional ViT-L prior "
@@ -296,6 +296,17 @@ bullet([
      "tuner prototype was removed after adding complexity without a measured gain. Open items are MoGe-3's per-frame scale "
      "solve, glass and mirrors, loop closure and iPhone end-to-end latency (Tables 3 and 4)."],
 ])
+
+para(
+    "Four findings emerge. (i) A single-frame prior carries raw depth: MoGe-2 ViT-S cuts raw room error 5.7× over DA2, but "
+    "its residual error concentrates on blank walls and floors. (ii) Classical geometry carries textured accuracy: "
+    "plane-sweep ZNCC lowers error a further 2.2–2.8× wherever texture and parallax exist, and collapses without parallax. "
+    "(iii) The search band couples the pipeline to prior quality: narrowing the sweep around a metric prior lifts MoGe-2 to "
+    "10.0 cm fused, but the same narrow band degrades the weak DA2 baseline (18.1 cm versus 14.0 cm with the wide band). "
+    "(iv) Newer or larger priors are not free wins: the ViT-L HQ prior reaches 8.1 cm fused (room) at 738 MB, and MoGe-3 "
+    "ViT-L reaches the best raw desk score (7.5 cm) but trails ViT-L on fused room error (9.7 versus 8.1 cm) at ≈0.3 s per "
+    "frame and with a noisy per-frame scale head."
+)
 
 # ============================================================================
 h1("2  RELATED WORK")
@@ -360,10 +371,11 @@ figure(ASSETS / "paper_fig1.png", 6.55,
 h2("3.2  Capture, ARKit poses and the keyframe rule")
 para(
     "ARKit visual-inertial odometry fuses camera optical flow with IMU measurements at 60 Hz and returns a metric camera-to-world "
-    "pose T and intrinsics K per frame. A frame becomes a keyframe when the camera translates 0.24 m, or when a rotation is accompanied by "
-    "translation: (dist ≥ 0.10 m ∧ deg ≥ 14–20°) ∨ deg ≥ 38°. The earlier v3 build used 0.65 m spacing with any 16° wrist "
+    "pose T and intrinsics K per frame. A frame becomes a keyframe when the camera translates 0.24 m (room) or 0.10 m "
+    "(object), or when a rotation is accompanied by translation: (dist ≥ 0.10 m ∧ deg ≥ 14–20°) ∨ deg ≥ 38°. The earlier v3 build used 0.65 m spacing with any 16° wrist "
     "rotation accepted; with zero translation (B → 0) the stereo relation Z = f·B/d gives zero disparity for every depth, so "
-    "triangulation is ill-posed. The gate keeps up to 28 room or 24 object keyframes and saves two renditions per keyframe: "
+    "triangulation is ill-posed. The gate keeps up to 28 keyframes per scan (24 views are sampled for the object benchmark) "
+    "and saves two renditions per keyframe: "
     "upright photo_XX.jpg (up to 1080×1440) for display and floorplan pins, and raw_XX.jpg at native sensor orientation up to "
     "1920×1440 (JPEG q 0.90) for HD UV projection, plus keyframes.json with the camera-to-world pose, raw intrinsics and "
     "orientationRaw so any scan can be replayed through another depth backend or the Studio tier."
@@ -466,9 +478,20 @@ para(
     "evaluation-only linear/Umeyama scale fit to the ground truth and is not available to the deployed app; 'MVS' denotes "
     "ZNCC-verified stereo points; 'Fused' is the full TSDF mesh surface."
 )
-h2("4.2  Six depth priors under one harness")
 para(
-    "Table 1 and Figure 2 report the depth-prior study. Depth Anything V2 Metric Indoor Small drifts at room range: 63.2 cm on "
+    "Protocol reproducibility and variance. All end-to-end results and the MoGe rows of Table 1 were re-run from the "
+    "committed Dec 19, 2026 source with the Swift harness (compile and run commands are in docs/BENCHMARKS.md); accuracy was "
+    "identical across repeated runs, while wall-clock timings varied up to ~1.5× with thermal state and CAD wall counts by ±1 "
+    "(Hough clustering iterates hash-ordered sets; floor area is stable to ±0.1 m²). The DA3/DepthPro2-S rows and the "
+    "rejected variants in Sec. 4.5 were recorded earlier in the project. Table 1 marks the rows that used the initial "
+    "stretched-input protocol; only the MoGe-2 and MoGe-3 rows use the final aspect-true letterbox, and each backend "
+    "otherwise keeps its native preprocessing and input resolution."
+)
+h2("4.2  Six CoreML depth priors on identical keyframes")
+para(
+    "Table 1 and Figure 2 report the depth-prior study; all rows share the same TUM keyframes and error metric, while "
+    "DA3 and DepthPro2-S come from the initial stretched-input pass and the MoGe rows from the final letterboxed harness. "
+    "Depth Anything V2 Metric Indoor Small drifts at room range: 63.2 cm on "
     "Room, 58.2 cm on Desk. DepthPro2-S is the fastest (27.8 ms) and improves to 8.2 cm on Room once ground-truth scale is "
     "applied, but its raw metric output, which is what the app receives, is 19.4 cm. DA3-Small-3views has no raw metric scale "
     "at all; its Umeyama-aligned scores are 20.9 cm (Room) and 7.9 cm (Desk) and its 3-view batch costs 91.3 ms/frame. MoGe-2 "
@@ -594,6 +617,13 @@ table(
         "four-part bundle measured as a whole (Sec. 3.4); the tuner prototype was removed and is not ablated against static "
         "profiles.",
 )
+para(
+    "Negative results and rejected variants. Test-time horizontal-flip averaging improved raw room error 11.1 → 10.1 cm "
+    "and desk 8.3 → 8.2 cm at a 2× CoreML cost and was left off. A 640×480 MVS grid with 5×5 patches degraded room MVS to "
+    "7.7 cm. Relaxing ZNCC thresholds while keeping the earlier wide sweep hurt room fused error to 13.0 cm and was reverted. "
+    "The two-tier VLM tuner prototype and the MoGe-3 prior (Sec. 4.2) were rejected on cost/latency grounds. These rejections "
+    "are part of the result: a configuration shipped only after it beat its cheaper alternative."
+)
 h2("4.6  Failure analysis: the first room-mode build")
 para(
     "Three failures were found and fixed when the v3 engine was moved from objects to rooms. F1, zero-baseline rotation "
@@ -644,21 +674,31 @@ para(
     "homographies, and the TSDF averages the result. The single-frame network can therefore be exchanged for a multi-view or "
     "video prior later without changing the geometry stages; our MoGe-3 CoreML measurement is a first step in that direction."
 )
-h2("5.4  Limitations, threats to validity and open items")
+h2("5.4  Limitations and threats to validity")
 para(
-    "Table 4 lists the state of each claim, and the limits are these. Accuracy: the TUM room and desk sequences are 32 and 28 "
-    "keyframes long and every number in Sec. 4 is a Mac measurement; end-to-end latency, thermal behaviour and the separate "
-    "CoreML versus Metal cost on the iPhone were not measured, and the Device result in Sec. 4.4 is qualitative. The ViT-L HQ "
-    "rows use precomputed depth maps and their CoreML latency on device is not reported here. Scene coverage: mirrors, clear "
-    "glass and dark reflective floors have no consistent photometric match, and the current fallback routes them to the prior, "
-    "which is untested there; thin structures below voxel size are not documented; pure in-place panning with less than 10 cm "
-    "of translation cannot be triangulated; there is no loop closure or bundle adjustment, so ARKit drift accumulates across "
-    "long multi-room walks. Method: the engine-upgrade changes are measured as a bundle rather than ablated one variable at a "
-    "time; the scene tuner prototype is removed and not ablated; the newest prior (MoGe-3) is evaluated through a community "
-    "CoreML conversion and needs a per-frame scale solve; and no learned architecture is proposed — the novelty is the "
-    "integrated on-device system, the six-prior comparison and the measured prior-geometry split. Finally, this is a "
-    "single-author technical report written for a Computer Vision final project."
+    "Table 4 lists the state of each claim. We separate four standard threat classes:"
 )
+bullet([
+    [("Construct validity. ", True),
+     "The deployment score is raw single-frame error; GT-aligned and Umeyama scores are oracles and are labelled as such. "
+     "The fused-mesh metric scores all surfaces, including textureless walls where ground truth is sparse, so the "
+     "MVS-versus-fused gap localises error rather than contradicting stereo accuracy."],
+    [("Internal validity. ", True),
+     "The engine upgrade is measured as a four-part bundle (letterbox, sweep, calibration, TSDF), not one variable at a time; "
+     "the initial shootout rows (DA3, DepthPro2-S) use a different preprocessing pass than the MoGe rows (Table 1 footnote); "
+     "wall counts vary by ±1 between runs; timings vary with thermal state; and the ViT-L rows use precomputed depths. "
+     "Causal attribution to individual sub-changes is therefore limited."],
+    [("External validity. ", True),
+     "Only two TUM sequences (room, desk) and one desk-object run are measured, all on an M5 Mac; device accuracy, end-to-end "
+     "iPhone latency, thermal behaviour and the separate CoreML versus Metal cost on the iPhone were not measured, and "
+     "Sec. 4.4 is qualitative. Mirrors, glass, dark reflective floors, thin structures and multi-room ARKit drift are "
+     "untested; MoGe-3 is a single community CoreML conversion."],
+    [("Conclusion validity. ", True),
+     "Accuracy was identical across repeated runs, but conclusions rest on medians from single deterministic runs without "
+     "confidence intervals or per-scene variance; no learned architecture is proposed — the contribution is the integrated "
+     "on-device system, the controlled six-prior comparison and the measured prior–geometry split. Finally, this is a "
+     "single-author technical report written for a Computer Vision final project."],
+])
 table(
     [
         ["Failure / trigger", "Mechanism", "Observed or expected behaviour", "Status / mitigation"],
