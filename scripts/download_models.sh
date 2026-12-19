@@ -1,34 +1,35 @@
 #!/usr/bin/env bash
+# Download the CoreML weights used by PhotoPhantom into Models/ (weights are gitignored).
+# Requirements: curl, unzip, python3 with huggingface_hub (`python3 -m pip install huggingface_hub`).
 set -euo pipefail
-
-echo "Downloading CoreML depth weights for weScan into Models/..."
+cd "$(dirname "$0")/.."
 mkdir -p Models
+
+echo "[1/3] DepthAnythingV2 Metric Indoor Small (Normal baseline) — GitHub release weights-v1"
+DA2_ZIP="${TMPDIR:-/tmp}/DepthAnythingV2MetricIndoorSmallF16.mlpackage.zip"
+curl -fL --retry 3 -o "$DA2_ZIP" \
+  "https://github.com/m0vs7n3/photophantom/releases/download/weights-v1/DepthAnythingV2MetricIndoorSmallF16.mlpackage.zip"
+unzip -q -o "$DA2_ZIP" -d Models
+rm -f "$DA2_ZIP"
 
 python3 - <<'PY'
 from pathlib import Path
-try:
-    from huggingface_hub import snapshot_download
-except ImportError:
-    raise SystemExit("Install huggingface_hub first: pip install huggingface_hub")
+import shutil, tempfile, zipfile
+from huggingface_hub import snapshot_download, hf_hub_download
 
-# 1. MoGe-2 ViT-S Normal (AI-Assisted backend)
-print("Fetching ebowwa/moge-2-vits-normal-coreml...")
+# [2/3] MoGe-2 ViT-S Normal (AI-Assisted default). MoGe weights: CC BY-NC-SA 4.0.
+print("[2/3] ebowwa/moge-2-vits-normal-coreml — MoGe-2 ViT-S Normal")
 moge_dir = Path(snapshot_download(
     repo_id="ebowwa/moge-2-vits-normal-coreml",
-    allow_patterns=["moge_vits_normal.mlpackage/**"]
+    allow_patterns=["moge_vits_normal.mlpackage/**"],
 ))
 src_w = moge_dir / "moge_vits_normal.mlpackage/Data/com.apple.CoreML/weights/weight.bin"
 dst_w = Path("Models/MoGe2ViTSNormal.mlpackage/Data/com.apple.CoreML/weights/weight.bin")
 dst_w.parent.mkdir(parents=True, exist_ok=True)
-dst_w.write_bytes(src_w.read_bytes())
+shutil.copy2(src_w, dst_w)
 
-# 2. DepthAnythingV2 Metric Indoor Small (Normal baseline backend)
-print("Fetching apple/coreml-depth-anything-v2-small or metric weights if present...")
-print("Place DepthAnythingV2MetricIndoorSmallF16 weight.bin under Models/DepthAnythingV2MetricIndoorSmallF16.mlpackage/Data/com.apple.CoreML/weights/weight.bin")
-# 3. MoGe-2 ViT-L Normal (Room HQ prior: multifunction portrait/landscape package, mixed fp16)
-print("Fetching Kaziko/moge-2-vitl-normal-coreml (MoGe-2 ViT-L Normal)...")
-from huggingface_hub import hf_hub_download
-import zipfile, shutil, tempfile
+# [3/3] MoGe-2 ViT-L Normal (HQ Room pass, Kaziko mixed fp16 multifunction package).
+print("[3/3] Kaziko/moge-2-vitl-normal-coreml — MoGe-2 ViT-L Normal")
 zpath = hf_hub_download(repo_id="Kaziko/moge-2-vitl-normal-coreml", filename="moge2-vitl-normal-mixed.mlpackage.zip")
 with tempfile.TemporaryDirectory() as td:
     with zipfile.ZipFile(zpath) as z:
@@ -40,5 +41,5 @@ with tempfile.TemporaryDirectory() as td:
     dst_pkg.mkdir(parents=True)
     shutil.copy2(src_pkg / "Manifest.json", dst_pkg / "Manifest.json")
     shutil.copytree(src_pkg / "Data", dst_pkg / "Data", ignore=shutil.ignore_patterns("._*", ".DS_Store"))
-print("Done! Next run: xcodegen generate")
+print("All weights ready under Models/. Next: xcodegen generate")
 PY

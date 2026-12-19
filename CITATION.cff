@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use PhotoPhantom, please cite the paper and repository."
+title: "PhotoPhantom: Single-Frame Metric Depth Priors Meet Plane-Sweep Multi-View Stereo on a Non-LiDAR Smartphone"
+type: software
+authors:
+  - family-names: Olimjonov
+    given-names: Murod
+    affiliation: "Central Asian University, Tashkent"
+repository-code: "https://github.com/m0vs7n3/photophantom"
+url: "https://github.com/m0vs7n3/photophantom"
+license: MIT
+keywords:
+  - iOS
+  - CoreML
+  - Metal
+  - 3D reconstruction
+  - plane-sweep MVS
+  - TSDF
+  - MoGe
+  - TUM RGB-D
+version: 1.0.0
+date-released: 2026-12-19
+preferred-citation:
+  type: article
+  title: "PhotoPhantom: Single-Frame Metric Depth Priors Meet Plane-Sweep Multi-View Stereo on a Non-LiDAR Smartphone"
+  authors:
+    - family-names: Olimjonov
+      given-names: Murod
+  year: 2026
+  notes: "Computer Vision final project, Central Asian University"
+  url: "https://github.com/m0vs7n3/photophantom/blob/main/deliverables/PhotoPhantom_Research_Paper.pdf"
