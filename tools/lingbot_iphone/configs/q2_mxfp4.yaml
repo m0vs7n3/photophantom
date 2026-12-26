@@ -1,0 +1,33 @@
+# q2_mxfp4 - OCP MXFP4 weight-only: E2M1 values, per-block 32, E8M0 scales.
+#
+# Plan section 5.3 Q2: `torch.float4_e2m1fn_x2`, block 32,
+# `scale_dtype=torch.float8_e8m0fnu` (power-of-2 scale per OCP MX spec).
+# Effective payload 4 bits + 8-bit E8M0 scale / 32 weights = 4.25 bpw.
+#
+# Verified constructible with coreai_opt 0.6.0:
+#   QuantizationSpec(dtype="float4_e2m1fn_x2", qscheme="symmetric",
+#                    granularity=PerBlockGranularity(axis=-1, block_size=32),
+#                    scale_dtype="float8_e8m0fnu")
+# Note: coreai_opt's QuantizationSpec resolves scale_dtype=None to
+# torch.float8_e8m0fnu automatically for FP4, but we set it explicitly here for
+# reproducibility. `axis: null` auto-resolves to axis 1 for Linear/Conv2d
+# weights in prepare(); it can be pinned to 1 if a future version stops
+# auto-resolving per-block axes.
+quantization_config:
+  global_config:
+    op_input_spec: null
+    op_output_spec: null
+    op_state_spec:
+      weight:
+        dtype: float4_e2m1fn_x2
+        qscheme: symmetric
+        granularity:
+          type: per_block
+          axis: null
+          block_size: 32
+        scale_dtype: float8_e8m0fnu
+  module_type_configs:
+    torch.nn.modules.normalization.LayerNorm: null
+    torch.nn.modules.sparse.Embedding: null
+  module_name_configs: {}
+  execution_mode: graph

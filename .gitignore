@@ -19,3 +19,8 @@ eval/renders/
 eval/iphone*/
 outputs/
 *.formline/
+
+# Phase 1 generated artifacts
+.pytest_cache/
+eval/golden/
+tools/lingbot_iphone/**/__pycache__/

@@ -22,6 +22,8 @@ photophantom/
 │   ├── IPHONE_LINGBOT2_PLAN.md   # Phased plan: LingBot-Map 2.0 on iPhone (Core AI, iOS 27+)
 │   ├── FORMLINE_SESSION.md       # `.formline` capture bundle format
 │   └── MAC_RESULTS.md            # Mac engine measured results
+├── tools/lingbot_iphone/     # Phase 1 iPhone export tooling (reference, Core AI partition, parity, compression)
+│   └── README.md             # Commands, interface contract, known blockers
 ├── LICENSE                  # MIT (code only; model weights keep their own licences)
 └── README.md
 ```
@@ -90,6 +92,8 @@ Full per-scene tables are in [`docs/MAC_RESULTS.md`](docs/MAC_RESULTS.md); raw J
 ## iPhone
 
 The on-device iPhone tier has been removed. The replacement plan — running LingBot-Map 2.0 on iPhone 17-class hardware with Apple's Core AI runtime (`.aimodel`), weight/activation compression from `coreai-opt`, fixed-shape layer chunks, and a host-managed or stateful KV cache, targeting ≤ 2 minutes per scan — is in [`docs/IPHONE_LINGBOT2_PLAN.md`](docs/IPHONE_LINGBOT2_PLAN.md).
+
+**Phase 1 tooling is implemented in [`tools/lingbot_iphone/`](tools/lingbot_iphone/README.md):** pure-PyTorch CPU/MPS streaming reference, 15-function Core AI partition + exporter, golden/parity harness, and `coreai-opt` compression recipes. All 69 tests pass locally; Core AI `.aimodel` conversion and exported parity await a macOS 27 / Apple silicon host (`coreai-torch` has no Linux aarch64 wheel). See the tool README for commands and exact blockers.
 
 ## Licence and credits
 
