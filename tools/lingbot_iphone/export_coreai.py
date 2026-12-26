@@ -73,6 +73,8 @@ __all__ = [
     "build_export_modules",
     "load_native_model",
     "load_special_tokens",
+    "write_specials_bin",
+    "specials_manifest_entry",
     "frame_rope_cos_sin",
     "global_rope_cos_sin",
     "apply_rope_dino",
@@ -552,6 +554,71 @@ def load_special_tokens(weights_dir: str | Path | None = None, dtype: torch.dtyp
     cam = cam.detach().squeeze(0).to(dtype=dtype).contiguous()  # [2,1,D]
     reg = reg.detach().squeeze(0).to(dtype=dtype).contiguous()  # [2,4,D]
     return cam, reg
+
+
+def specials_manifest_entry(path: str = "specials.bin") -> dict[str, Any]:
+    """Manifest ``extra.specials`` metadata for the ``specials.bin`` token table."""
+    d = int(C.EMBED_DIM)
+    return {
+        "path": str(path),
+        "dtype": "float32",
+        "rows": 10,
+        "dim": d,
+        "camera_shape": [2, 1, d],
+        "register_shape": [2, 4, d],
+    }
+
+
+def write_specials_bin(
+    weights_dir: str | Path | None = None,
+    out_path: str | Path = "specials.bin",
+    dtype: torch.dtype = torch.float32,
+) -> dict[str, Any]:
+    """Write the host-side special token table ``specials.bin``.
+
+    Layout (frozen, see ``ios/INTERFACES.md``): 10 rows x 1024 float32
+    little-endian = 40,960 bytes, in order ``camera[0]``, ``camera[1]``,
+    ``register[0,0..3]`` (4 rows), ``register[1,0..3]`` (4 rows). The two
+    variants correspond to the frame-first prefix frame (variant 0) and all
+    other frames (variant 1), matching ``build_frame_tokens`` and
+    ``LingBotSpecials.frameTokens``.
+    """
+    load_dtype = torch.float32 if dtype is None else dtype
+    cam, reg = load_special_tokens(weights_dir, dtype=load_dtype)
+    cam = cam.detach().to(device="cpu", dtype=torch.float32)
+    reg = reg.detach().to(device="cpu", dtype=torch.float32)
+    d = int(C.EMBED_DIM)
+    if tuple(cam.shape) != (2, 1, d):
+        raise ValueError(f"camera token template shape must be (2,1,{d}), got {tuple(cam.shape)}")
+    if tuple(reg.shape) != (2, 4, d):
+        raise ValueError(f"register token template shape must be (2,4,{d}), got {tuple(reg.shape)}")
+    rows = torch.cat(
+        [
+            cam.reshape(2, d),
+            reg.reshape(2, 4, d).reshape(8, d),
+        ],
+        dim=0,
+    ).contiguous()
+    if tuple(rows.shape) != (10, d):
+        raise ValueError(f"specials table must be (10,{d}), got {tuple(rows.shape)}")
+    import numpy as np
+
+    arr = rows.numpy().astype("<f4", copy=False)
+    data = arr.tobytes(order="C")
+    expected_bytes = 10 * d * 4
+    if len(data) != expected_bytes:
+        raise RuntimeError(f"specials.bin layout produced {len(data)} bytes, expected {expected_bytes}")
+    out = Path(out_path).expanduser()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(data)
+    info = specials_manifest_entry(out.name)
+    info.update({
+        "path": str(out),
+        "bytes": len(data),
+        "sha256": M.sha256_file(out),
+        "shape": [10, d],
+    })
+    return info
 
 
 def _materialize_native_buffers(native: Any, device: str | torch.device) -> None:
@@ -1637,8 +1704,14 @@ def pending_manifest_for_modules(
     report_path: str = "export_report.json",
     source_repo: str = C.HF_REPO_ID,
     upstream_commit: str | None = None,
+    specials_asset: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Build a schema-v1 manifest with no converted assets (dry-run / pending)."""
+    """Build a schema-v1 manifest with no converted assets (dry-run / pending).
+
+    ``specials_asset`` is the ``M.file_asset`` entry for ``specials.bin`` when
+    the dry-run wrote it; pending manifests then declare that one asset while
+    all ``.aimodel`` function assets remain pending.
+    """
     functions = function_specs_for_modules(modules, width, height, window, max_frames, precision)
     counts = C.cache_token_counts(width, height, window=window, max_frames=max_frames)
     dtype = PRECISION_TO_TORCH[precision]
@@ -1651,6 +1724,7 @@ def pending_manifest_for_modules(
         "state_layout": CACHE_LAYOUT_DESCRIPTION,
         "cache_counts": counts,
         "export_report": report_path,
+        "specials": specials_manifest_entry(),
         "host_helpers": {
             "frame_rope": "frame_rope_cos_sin(width, height, frames, head_dim=64, dtype=torch.float32)",
             "global_rope": "global_rope_cos_sin(f_start, frames, width, height, head_dim=64, dtype=torch.float32)",
@@ -1664,7 +1738,7 @@ def pending_manifest_for_modules(
     }
     return M.build_manifest(
         functions=functions,
-        assets=[],
+        assets=[dict(specials_asset)] if specials_asset is not None else [],
         width=width,
         height=height,
         max_frames=max_frames,
@@ -1826,6 +1900,7 @@ def _write_pending_artifacts(
     report: dict[str, Any],
     config_name: str | None,
     source_sha256: str | None,
+    specials_asset: dict[str, Any] | None = None,
 ) -> Path:
     out_dir.mkdir(parents=True, exist_ok=True)
     report = dict(report)
@@ -1840,6 +1915,7 @@ def _write_pending_artifacts(
         modules, width, height, window, max_frames, precision,
         source_sha256=source_sha256, config_name=config_name,
         report_path="export_report.json",
+        specials_asset=specials_asset,
     )
     pending_path = out_dir / "manifest.pending.json"
     M.save_manifest(pending, pending_path)
@@ -1918,19 +1994,33 @@ def export_all(
     modules = build_export_modules(native, cfg, width, height, window, max_frames, dtype)
 
     if not conversion_requested:
+        specials_path = out_path / "specials.bin"
+        specials_info = write_specials_bin(wd, specials_path)
+        specials_asset = M.file_asset(specials_path, out_path)
+        specials_asset["function"] = "specials"
         report = {
             "status": "dry_run",
             "mode": "dry-run" if dry_run else "check_only",
             "coreai_torch_available": False,
             "weights_dir": str(wd),
+            "specials": {
+                "path": specials_asset["path"],
+                "bytes": specials_asset["bytes"],
+                "sha256": specials_asset["sha256"],
+                **specials_manifest_entry(),
+            },
             "torch": run_dry_check(modules, width, height, window, max_frames, precision, device),
         }
         return _write_pending_artifacts(
             out_path, modules, width, height, window, max_frames, precision,
-            report, config, source_sha256,
+            report, config, source_sha256, specials_asset=specials_asset,
         )
 
     out_path.mkdir(parents=True, exist_ok=True)
+    specials_path = out_path / "specials.bin"
+    write_specials_bin(wd, specials_path)
+    specials_asset = M.file_asset(specials_path, out_path)
+    specials_asset["function"] = "specials"
     all_specs = function_specs_for_modules(modules, width, height, window, max_frames, precision)
     specs_by_name = {s["name"]: s for s in all_specs}
     report: dict[str, Any] = {
@@ -1940,6 +2030,12 @@ def export_all(
         "precision": precision,
         "geometry": {"width": width, "height": height},
         "sequence": {"window": window, "max_frames": max_frames, "prefix_frames": C.PREFIX_FRAMES},
+        "specials": {
+            "path": specials_asset["path"],
+            "bytes": specials_asset["bytes"],
+            "sha256": specials_asset["sha256"],
+            **specials_manifest_entry(),
+        },
         "functions": {},
     }
     functions_out: list[dict[str, Any]] = []
@@ -1993,6 +2089,7 @@ def export_all(
             })
         report["functions"][name] = entry
 
+    assets_out.append(dict(specials_asset))
     ok_count = sum(1 for f in functions_out)
     report["status"] = "ok" if ok_count == len(C.EXPECTED_FUNCTIONS) else (
         "partial" if ok_count > 0 else "failed"
@@ -2013,6 +2110,7 @@ def export_all(
         "cache_counts": counts,
         "export_report": "export_report.json",
         "asset_format": "coreai .aimodel bundle per function (directory or file, hashed via sha256_path)",
+        "specials": specials_manifest_entry(),
         "host_helpers": {
             "frame_rope": "frame_rope_cos_sin(width, height, frames, head_dim=64, dtype=torch.float32)",
             "global_rope": "global_rope_cos_sin(f_start, frames, width, height, head_dim=64, dtype=torch.float32)",

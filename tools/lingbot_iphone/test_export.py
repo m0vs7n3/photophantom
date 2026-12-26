@@ -1213,8 +1213,11 @@ def test_export_all_dry_run_and_blocked_report(tmp_path: Path, monkeypatch):
     (wd / "config.json").write_text(json.dumps({"sha256": "b" * 64}))
     tiny_native = _tiny_native(dim=128, heads=2)
     cfg = SimpleNamespace(scale_frames=8, width=32, height=16)
+    cam_special = torch.arange(2 * 1024, dtype=torch.float32).view(2, 1, 1024)
+    reg_special = torch.arange(2 * 4 * 1024, dtype=torch.float32).view(2, 4, 1024)
     monkeypatch.setattr(E, "find_weights_dir", lambda explicit=None: wd)
     monkeypatch.setattr(E, "load_native_model", lambda *a, **k: (tiny_native, cfg))
+    monkeypatch.setattr(E, "load_special_tokens", lambda *a, **k: (cam_special.clone(), reg_special.clone()))
 
     out_dir = tmp_path / "export"
     pending_path = E.export_all(
@@ -1226,7 +1229,26 @@ def test_export_all_dry_run_and_blocked_report(tmp_path: Path, monkeypatch):
     assert pending["extra"]["pending"] is True
     assert pending["precision"] == "fp32"
     assert [f["name"] for f in pending["functions"]] == list(C.EXPECTED_FUNCTIONS)
-    assert pending["assets"] == []
+    assert len(pending["assets"]) == 1
+    specials_asset = pending["assets"][0]
+    assert specials_asset["path"] == "specials.bin"
+    assert specials_asset["function"] == "specials"
+    assert specials_asset["bytes"] == 40960
+    assert pending["extra"]["specials"] == {
+        "path": "specials.bin",
+        "dtype": "float32",
+        "rows": 10,
+        "dim": 1024,
+        "camera_shape": [2, 1, 1024],
+        "register_shape": [2, 4, 1024],
+    }
+    specials_bytes = (out_dir / "specials.bin").read_bytes()
+    assert len(specials_bytes) == 40960
+    assert hashlib.sha256(specials_bytes).hexdigest() == specials_asset["sha256"]
+    specials_t = torch.frombuffer(bytearray(specials_bytes), dtype=torch.float32).view(10, 1024)
+    expected_rows = torch.cat([cam_special.reshape(2, 1024), reg_special.reshape(8, 1024)], dim=0)
+    assert torch.equal(specials_t, expected_rows)
+    M.validate_manifest(pending, asset_root=out_dir)
     fn_map = {f["name"]: f for f in pending["functions"]}
     # spec shapes / states / outputs
     fe = fn_map["frame_encoder"]
