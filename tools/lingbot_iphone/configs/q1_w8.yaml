@@ -36,6 +36,26 @@ quantization_config:
           granularity:
             type: per_channel
             axis: null
+    lingbot_map2.layers.dinov3.attention.LinearKMaskedBias:
+      op_input_spec: null
+      op_output_spec: null
+      op_state_spec:
+        weight:
+          dtype: int8
+          qscheme: symmetric
+          granularity:
+            type: per_channel
+            axis: null
+    torch.nn.modules.conv.ConvTranspose2d:
+      op_input_spec: null
+      op_output_spec: null
+      op_state_spec:
+        weight:
+          dtype: int8
+          qscheme: symmetric
+          granularity:
+            type: per_channel
+            axis: null
     torch.nn.modules.normalization.LayerNorm: null
     torch.nn.modules.sparse.Embedding: null
   module_name_configs: {}

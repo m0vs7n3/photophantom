@@ -183,3 +183,7 @@ Copy the contents of `models/iphone_lingbot2/<config>/fp16/` into the iPhone app
 - **QAT (plan Q6) is intentionally a `NotImplementedError` stub**; `q4` activation quantization and `q5` KV-cache quantization are documented in the plan/configs but not implemented in Phase 1.
 - The reference/cache layout in `reference.py` uses dynamic concat/trim; only `export_coreai.py` builds the static padded cache buffers for Core AI.
 - Model weights are not committed (keep them under `models/`, gitignored; LingBot-Map 2.0 weights are CC BY-NC 4.0).
+
+## Feasibility simulation (iPhone 17)
+
+`tools/lingbot_iphone/sim/` contains the Linux feasibility study: 17 collected real sequences (338 frames, provenance/licences in `sim/dataset_manifest.json`), reference-engine quality/fusion runs on configs A/B/C/H, coreai-opt compression/memory analysis, and the A19 roofline model. See [`docs/IPHONE17_SIM_REPORT.md`](../../docs/IPHONE17_SIM_REPORT.md) and [`sim/README.md`](sim/README.md). All device latency/memory figures are analytical estimates, not iPhone measurements.

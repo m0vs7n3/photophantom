@@ -1,22 +1,17 @@
-# q3_mixed - sensitivity-guided mixed-precision recipe skeleton.
+# q3_mixed - sensitivity-guided mixed-precision recipe.
 #
-# Plan section 5.3 Q3: bulk 4-bit INT4 per-block32 for frame/global block
-# linears; sensitive modules kept at FP16 (disabled) or 8-bit INT8 per-channel:
-#   * FP16 (unquantized): patch embed, norms/embeddings, and any module matching
-#     the "keep FP16" name patterns below.
-#   * INT8 per-channel: first/last DINOv3 encoder blocks (indices 0 and 23),
-#     camera head trunk final projections, depth head final layers.
-#   * INT4 per-block32: default for everything else (frame_blocks, global_blocks,
-#     bulk MLP/QKV/attention projections).
-#
-# The module name regexes are a SKELETON keyed on inferred LingBot-Map 2.0
-# naming (encoder blocks 0..23, frame_blocks/global_blocks, camera_head.trunk,
-# depth_head.*). Refine them against reference.py's actual module tree using
-# `python -m tools.lingbot_iphone.sensitivity --module lingbot --yaml-out ...`
-# once weights are available. Target effective bpw: 4.5-5.5 (<=5.5).
-#
-# Precedence in coreai_opt: module_name_configs (later entries win) >
-# module_type_configs > global_config. Patterns are fullmatch regexes.
+# Allocation:
+#   * FP16 (unquantized): DINOv3 patch-embed projection/tokens/norms and all LayerNorms.
+#   * INT8 symmetric per-channel: DINOv3 encoder blocks 0 and 23, camera trunk
+#     attn.proj / mlp.fc2, depth-head output projections/convs.
+#   * INT4 symmetric per-block32: DINOv3 encoder blocks 1..22, remaining camera
+#     trunk/head linears, depth head, all frame/global-block linears.
+# Actual LingBot-Map 2.0 module names: encoder blocks are
+# aggregator.patch_embed.blocks.{0..23}; frame/global blocks are
+# aggregator.frame_blocks.* / aggregator.global_blocks.*; camera_head.trunk.*;
+# depth_head.*. Expected analytical size 0.702 GB / 4.85 bpw (1.157 B params).
+# Precedence in coreai_opt: module_name_configs > module_type_configs > global_config;
+# patterns are fullmatch regexes.
 quantization_config:
   global_config:
     op_input_spec: null
@@ -33,11 +28,13 @@ quantization_config:
     torch.nn.modules.normalization.LayerNorm: null
     torch.nn.modules.sparse.Embedding: null
   module_name_configs:
-    # --- FP16 (no weight quantization) : patch embed / embedding projections ---
-    ".*patch_embed.*": null
-    ".*(?:image_encoder|dino).*norm.*": null
-    # --- INT8 per-channel : first/last encoder blocks (0 and 23) ---
-    ".*(?:encoder|image_encoder|dino).*blocks\\.(?:0|23)\\..*":
+    # --- FP16: patch embed conv, tokens and norms only ---
+    'aggregator\.patch_embed\.(?:patch_embed|norm|cls_token|mask_token|storage_tokens|rope_embed)(?:\..*)?': null
+    'patch_embed\.proj(?:\..*)?': null
+    'encoder\.norm(?:\..*)?': null
+    '.*(?:image_encoder|dino).*norm.*': null
+    # --- INT8 per-channel: first/last DINOv3 encoder blocks (0 and 23) ---
+    '(?:aggregator\.patch_embed|encoder)\.blocks\.(?:0|23)\..*':
       op_input_spec: null
       op_output_spec: null
       op_state_spec:
@@ -47,8 +44,20 @@ quantization_config:
           granularity:
             type: per_channel
             axis: null
-    # --- INT8 per-channel : camera head trunk final projections ---
-    ".*camera_head.*(?:final_proj|output_proj|proj_out|trunk\\.\\d+\\.(?:mlp\\.fc2|attn\\.proj|proj)).*":
+    # --- INT4 per-block32: remaining DINOv3 encoder blocks (1..22) ---
+    '(?:aggregator\.patch_embed|encoder)\.blocks\.(?:[1-9]|1\d|2[0-2])\..*':
+      op_input_spec: null
+      op_output_spec: null
+      op_state_spec:
+        weight:
+          dtype: int4
+          qscheme: symmetric
+          granularity:
+            type: per_block
+            axis: null
+            block_size: 32
+    # --- INT8 per-channel: camera head trunk projections ---
+    '.*camera_head.*(?:final_proj|output_proj|proj_out|trunk\.\d+\.(?:mlp\.fc2|attn\.proj|proj)).*':
       op_input_spec: null
       op_output_spec: null
       op_state_spec:
@@ -58,8 +67,8 @@ quantization_config:
           granularity:
             type: per_channel
             axis: null
-    # --- INT8 per-channel : depth head final layers (proj / output conv / head) ---
-    ".*depth_head.*(?:final_proj|output_proj|output_conv|proj_out|depth_proj).*":
+    # --- INT8 per-channel: depth head output projections/convs ---
+    '.*depth_head.*(?:final_proj|output_proj|output_conv|proj_out|depth_proj).*':
       op_input_spec: null
       op_output_spec: null
       op_state_spec:
@@ -69,8 +78,8 @@ quantization_config:
           granularity:
             type: per_channel
             axis: null
-    # --- explicit bulk policy: frame/global block linears stay INT4 per-block32 ---
-    ".*(?:frame_blocks|global_blocks)\\.\\d+\\..*":
+    # --- explicit INT4 per-block32: frame/global blocks ---
+    '.*(?:frame_blocks|global_blocks)\.\d+\..*':
       op_input_spec: null
       op_output_spec: null
       op_state_spec:
