@@ -100,6 +100,9 @@ The on-device iPhone tier has been removed. The replacement plan — running Lin
 
 **Phase 1 tooling is implemented in [`tools/lingbot_iphone/`](tools/lingbot_iphone/README.md):** pure-PyTorch CPU/MPS streaming reference, 15-function Core AI partition + exporter (now also writes `specials.bin`), golden/parity harness, `coreai-opt` compression recipes, and `phase2_validate.py` (plan mode on Linux; full export/parity/AOT checks on macOS 27). **Phase 2** adds the on-device app in [`ios/`](ios/README.md): a SwiftUI/ARKit capture app (camera-only `.formline`), the Core AI on-device runtime for the 15-function partition, Sim(3) VIO anchoring, TSDF/Surface Nets fusion with vertex colors, and GLB/USDZ export. The pure-Swift `PhotoPhantomKit` compiles and passes **35 XCTest cases on Linux**; Python tooling passes **78 tests** on Linux. Core AI `.aimodel` conversion, the exported parity run, and the iOS app build/run remain for a macOS 27 / Apple silicon + iPhone 17 host (`coreai-torch` has no Linux aarch64 wheel; UIKit/ARKit/CoreAI cannot compile here). See the tool and iOS READMEs for commands and exact blockers.
 
+
+**iPhone 17 feasibility study:** [`docs/IPHONE17_SIM_REPORT.md`](docs/IPHONE17_SIM_REPORT.md) — Linux simulation over 17 real collected sequences (338 frames), compression/memory budgets and A19 roofline verdict: CONDITIONAL GO on runtime/memory (Config A + Q3 mixed ≈1.67 GB incl. fusion, ~22–31 s est.), MIXED on quality (recognisable meshes but 2–4 dB below 512×288 baseline; no device measurements). Code/data in [`tools/lingbot_iphone/sim/`](tools/lingbot_iphone/sim/README.md).
+
 ## Licence and credits
 
 Code: [MIT](LICENSE). Upstream models and datasets remain under their own licences: LingBot-Map 2.0 (Robbyant Team, CC BY-NC 4.0), DINOv3 (Meta FAIR), Tanks and Temples, Nerfstudio, BOP YCB-Video, and ARKitScenes. See the upstream repository for full notices.
