@@ -109,8 +109,9 @@ Per online frame (N = 16 cache assumed, excluding camera/depth heads):
 | INT8 symmetric per-channel (`coreai-opt` `presets.w8()`) | ~8 | 1.16 GB | safe first compression; +scales |
 | INT4 affine per-block 32 (`presets.w4_per_block()`, `PerBlockGranularity(block_size=32)`) | ~4.25–5 | 0.62–0.72 GB | scales/metadata included; 4-bit weight-only |
 | MXFP4 per-block 32 (E2M1 values + E8M0 scales) | ~4.25 | ~0.62 GB | supported by `coreai-opt` (`torch.float4_e2m1fn_x2`, `scale_dtype=torch.float8_e8m0fnu`) |
-| 4-bit palettization, per-grouped-channel, group 64 | ~8 (4 + LUT overhead) | ~0.87 GB | 16-entry FP16 LUT per 64 weights doubles effective bits |
-| 4-bit palettization, group 32 | ~12 (4 + LUT overhead) | ~1.16 GB | LUT overhead cancels the win unless LUT is further compressed |
+| 4-bit palettization, per-grouped-channel, group 32 (FP16 LUTs) | ~12 (4 + 8 LUT) | ~1.74 GB | 16-entry FP16 LUT per 32 weights; fine granularity but LUT overhead is high |
+| 4-bit palettization, group 64 (FP16 LUTs) | ~8 (4 + 4 LUT) | ~1.16 GB | same size as INT8 unless LUT entries are also quantized |
+| 4-bit palettization with INT8 LUTs (`joint_compression`), group 32 / 64 | ~8 / ~6 | ~1.16 / ~0.87 GB | quantized LUT halves LUT overhead; check accuracy |
 | Mixed precision (planned) | **~4.5–5.5** | **~0.65–0.80 GB** | bulk 4-bit/FP4, sensitive layers 8-bit/FP16 |
 
 > Always report `coreai_opt.inspection.bits_per_weight()`; never quote just the bit-width. Parameter volume is dominated by MLP/QKV linears, so sensitivity-guided mixed precision is the safe way to get under 0.85 GB.
