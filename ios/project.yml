@@ -1,0 +1,46 @@
+name: PhotoPhantom
+options:
+  bundleIdPrefix: io.github.m0vs7n3
+  deploymentTarget:
+    iOS: "27.0"
+  xcodeVersion: "27.0"
+  createIntermediateGroups: true
+
+packages:
+  PhotoPhantomKit:
+    path: PhotoPhantomKit
+
+targets:
+  PhotoPhantom:
+    type: application
+    platform: iOS
+    deploymentTarget: "27.0"
+    sources:
+      - path: PhotoPhantom
+        excludes:
+          - Resources/Info.plist
+    dependencies:
+      - package: PhotoPhantomKit
+      - sdk: ARKit.framework
+      - sdk: CoreAI.framework
+      - sdk: QuickLook.framework
+      - sdk: ModelIO.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.m0vs7n3.photophantom
+        PRODUCT_NAME: PhotoPhantom
+        MARKETING_VERSION: "0.2.0"
+        CURRENT_PROJECT_VERSION: "2"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: "NO"
+        INFOPLIST_FILE: PhotoPhantom/Resources/Info.plist
+        ENABLE_USER_SCRIPT_SANDBOXING: "NO"
+        SWIFT_STRICT_CONCURRENCY: minimal
+
+schemes:
+  PhotoPhantom:
+    build:
+      targets:
+        PhotoPhantom: all

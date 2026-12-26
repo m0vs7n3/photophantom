@@ -22,8 +22,13 @@ photophantom/
 │   ├── IPHONE_LINGBOT2_PLAN.md   # Phased plan: LingBot-Map 2.0 on iPhone (Core AI, iOS 27+)
 │   ├── FORMLINE_SESSION.md       # `.formline` capture bundle format
 │   └── MAC_RESULTS.md            # Mac engine measured results
-├── tools/lingbot_iphone/     # Phase 1 iPhone export tooling (reference, Core AI partition, parity, compression)
+├── tools/lingbot_iphone/     # iPhone export tooling: reference, Core AI partition, parity, compression, specials.bin, Phase-2 validator
 │   └── README.md             # Commands, interface contract, known blockers
+├── ios/                      # On-device iPhone app (SwiftUI/ARKit/Core AI) + PhotoPhantomKit Swift package
+│   ├── README.md             # Build, export, model bundle install, architecture, limitations
+│   ├── project.yml           # XcodeGen project (iOS 27.0)
+│   ├── PhotoPhantomKit/      # Pure Swift: .formline store, manifest/specials, RoPE/masks, Sim(3), TSDF/Surface Nets, GLB/OBJ
+│   └── PhotoPhantom/         # App: ARKit capture, Core AI runtime/engine, fusion, SwiftUI views
 ├── LICENSE                  # MIT (code only; model weights keep their own licences)
 └── README.md
 ```
@@ -93,7 +98,7 @@ Full per-scene tables are in [`docs/MAC_RESULTS.md`](docs/MAC_RESULTS.md); raw J
 
 The on-device iPhone tier has been removed. The replacement plan — running LingBot-Map 2.0 on iPhone 17-class hardware with Apple's Core AI runtime (`.aimodel`), weight/activation compression from `coreai-opt`, fixed-shape layer chunks, and a host-managed or stateful KV cache, targeting ≤ 2 minutes per scan — is in [`docs/IPHONE_LINGBOT2_PLAN.md`](docs/IPHONE_LINGBOT2_PLAN.md).
 
-**Phase 1 tooling is implemented in [`tools/lingbot_iphone/`](tools/lingbot_iphone/README.md):** pure-PyTorch CPU/MPS streaming reference, 15-function Core AI partition + exporter, golden/parity harness, and `coreai-opt` compression recipes. All 69 tests pass locally; Core AI `.aimodel` conversion and exported parity await a macOS 27 / Apple silicon host (`coreai-torch` has no Linux aarch64 wheel). See the tool README for commands and exact blockers.
+**Phase 1 tooling is implemented in [`tools/lingbot_iphone/`](tools/lingbot_iphone/README.md):** pure-PyTorch CPU/MPS streaming reference, 15-function Core AI partition + exporter (now also writes `specials.bin`), golden/parity harness, `coreai-opt` compression recipes, and `phase2_validate.py` (plan mode on Linux; full export/parity/AOT checks on macOS 27). **Phase 2** adds the on-device app in [`ios/`](ios/README.md): a SwiftUI/ARKit capture app (camera-only `.formline`), the Core AI on-device runtime for the 15-function partition, Sim(3) VIO anchoring, TSDF/Surface Nets fusion with vertex colors, and GLB/USDZ export. The pure-Swift `PhotoPhantomKit` compiles and passes **35 XCTest cases on Linux**; Python tooling passes **78 tests** on Linux. Core AI `.aimodel` conversion, the exported parity run, and the iOS app build/run remain for a macOS 27 / Apple silicon + iPhone 17 host (`coreai-torch` has no Linux aarch64 wheel; UIKit/ARKit/CoreAI cannot compile here). See the tool and iOS READMEs for commands and exact blockers.
 
 ## Licence and credits
 

@@ -1,0 +1,103 @@
+{
+ "cases": [
+  {
+   "rawW": 4032,
+   "rawH": 3024,
+   "outW": 256,
+   "outH": 144,
+   "scale": 0.06349206349206349,
+   "left": 0,
+   "top": 24
+  },
+  {
+   "rawW": 3024,
+   "rawH": 4032,
+   "outW": 256,
+   "outH": 144,
+   "scale": 0.08465608465608465,
+   "left": 0,
+   "top": 98
+  },
+  {
+   "rawW": 1920,
+   "rawH": 1080,
+   "outW": 256,
+   "outH": 144,
+   "scale": 0.13333333333333333,
+   "left": 0,
+   "top": 0
+  },
+  {
+   "rawW": 1080,
+   "rawH": 1920,
+   "outW": 256,
+   "outH": 144,
+   "scale": 0.23703703703703705,
+   "left": 0,
+   "top": 155
+  },
+  {
+   "rawW": 640,
+   "rawH": 480,
+   "outW": 256,
+   "outH": 144,
+   "scale": 0.4,
+   "left": 0,
+   "top": 24
+  },
+  {
+   "rawW": 100,
+   "rawH": 300,
+   "outW": 320,
+   "outH": 192,
+   "scale": 3.2,
+   "left": 0,
+   "top": 384
+  },
+  {
+   "rawW": 2,
+   "rawH": 3,
+   "outW": 3,
+   "outH": 2,
+   "scale": 1.5,
+   "left": 0,
+   "top": 1
+  },
+  {
+   "rawW": 3,
+   "rawH": 2,
+   "outW": 2,
+   "outH": 2,
+   "scale": 1.0,
+   "left": 0,
+   "top": 0
+  },
+  {
+   "rawW": 17,
+   "rawH": 13,
+   "outW": 8,
+   "outH": 8,
+   "scale": 0.6153846153846154,
+   "left": 1,
+   "top": 0
+  },
+  {
+   "rawW": 5,
+   "rawH": 5,
+   "outW": 4,
+   "outH": 4,
+   "scale": 0.8,
+   "left": 0,
+   "top": 0
+  },
+  {
+   "rawW": 3,
+   "rawH": 3,
+   "outW": 5,
+   "outH": 2,
+   "scale": 1.6666666666666667,
+   "left": 0,
+   "top": 1
+  }
+ ]
+}
