@@ -1,0 +1,31 @@
+# q2_w4_per_block32 - weight-only INT4 symmetric per-block (block size 32).
+#
+# Plan section 5.3 Q2: `presets.w4_per_block()` /
+# QuantizationSpec(dtype=torch.int4, granularity=PerBlockGranularity(block_size=32)).
+# Target raw weight size 0.62-0.72 GB (~4.25-5 effective bpw incl. FP32 scales).
+#
+# Notes:
+# - `axis: null` is auto-resolved by coreai_opt per module type: Linear uses
+#   input-channel axis 1 and Conv2d uses input-channel axis 1, so each 32-element
+#   block spans 32 input channels for a single output channel.
+# - Norms and embeddings stay full precision (module_type_configs -> null).
+# - Weights whose blocking axis is not divisible by 32 (e.g. patch embed
+#   Conv2d(3, ...) with in_channels=3) are safely skipped by coreai_opt with a
+#   warning; in q3_mixed patch_embed is explicitly kept FP16.
+quantization_config:
+  global_config:
+    op_input_spec: null
+    op_output_spec: null
+    op_state_spec:
+      weight:
+        dtype: int4
+        qscheme: symmetric
+        granularity:
+          type: per_block
+          axis: null
+          block_size: 32
+  module_type_configs:
+    torch.nn.modules.normalization.LayerNorm: null
+    torch.nn.modules.sparse.Embedding: null
+  module_name_configs: {}
+  execution_mode: graph

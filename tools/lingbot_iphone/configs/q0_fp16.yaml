@@ -1,0 +1,16 @@
+# q0_fp16 - FP16 parity baseline (no weight quantization).
+#
+# Plan IPHONE_LINGBOT2_PLAN.md section 5.3 Q0: cast the model to 16-bit precision.
+# For a torch.export ExportedProgram use:
+#     from coreai_opt.casting import cast_to_16_bit_precision
+#     ep16 = cast_to_16_bit_precision(exported_program)
+# For a plain nn.Module (CLI smoke tests) compress_coreai.py casts parameters and
+# buffers with model.to(torch.float16) and expects half-precision inputs.
+#
+# This YAML is a valid no-op coreai_opt QuantizerConfig (quantization disabled
+# everywhere) so `QuantizerConfig.from_yaml()` succeeds for uniform tooling.
+quantization_config:
+  global_config: null
+  module_type_configs: {}
+  module_name_configs: {}
+  execution_mode: graph

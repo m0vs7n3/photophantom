@@ -1,0 +1,42 @@
+# q1_w8 - weight-only INT8 symmetric per-channel for Linear / Conv2d.
+#
+# Plan section 5.3 Q1: `presets.w8()` on Linear/Conv, skip norms/embeddings.
+# Target: ~1.16 GB for the 1.157 B LingBot-Map 2.0 model (~8 bpw + scales).
+#
+# Notes:
+# - `global_config: null` disables quantization for every other module type
+#   (LayerNorm, Embedding, etc.), so only Linear and Conv2d are quantized.
+# - Small-weight threshold: coreai_opt YAML has no numel threshold. When a model
+#   is supplied to compress_coreai.get_recipe_config("q1_w8", model=model), the
+#   builder adds `module_name_configs[re.escape(name)] = null` for leaf Linear /
+#   Conv weights with fewer than RECIPES["q1_w8"]["small_weight_numel_threshold"]
+#   (default 4096) elements, matching the 342 weight matrices >= 4096 elements.
+# - `axis: null` lets coreai_opt resolve the channel axis per module type
+#   (output channel axis 0 for Linear/Conv weights).
+quantization_config:
+  global_config: null
+  module_type_configs:
+    torch.nn.modules.linear.Linear:
+      op_input_spec: null
+      op_output_spec: null
+      op_state_spec:
+        weight:
+          dtype: int8
+          qscheme: symmetric
+          granularity:
+            type: per_channel
+            axis: null
+    torch.nn.modules.conv.Conv2d:
+      op_input_spec: null
+      op_output_spec: null
+      op_state_spec:
+        weight:
+          dtype: int8
+          qscheme: symmetric
+          granularity:
+            type: per_channel
+            axis: null
+    torch.nn.modules.normalization.LayerNorm: null
+    torch.nn.modules.sparse.Embedding: null
+  module_name_configs: {}
+  execution_mode: graph
