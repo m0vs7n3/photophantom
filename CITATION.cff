@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use PhotoPhantom, please cite this repository."
+title: "PhotoPhantom: Camera-Only 3D Reconstruction with LingBot-Map 2.0 on Apple Silicon"
+type: software
+authors:
+  - name: "PhotoPhantom contributors"
+repository-code: "https://github.com/m0vs7n3/photophantom"
+url: "https://github.com/m0vs7n3/photophantom"
+license: MIT
+keywords:
+  - Apple Silicon
+  - PyTorch MPS
+  - 3D reconstruction
+  - streaming geometry transformer
+  - TSDF
+  - quantization
+  - LingBot-Map
+version: 4.0.0
+date-released: 2026-12-26

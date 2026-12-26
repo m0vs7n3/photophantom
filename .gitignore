@@ -1,0 +1,21 @@
+# macOS & Python
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Model checkpoints, vendored upstream repos, and datasets (never committed)
+models/
+third_party/
+*.aimodel
+*.mlpackage
+*.mlmodelc
+eval/datasets/
+eval/ground_truth/
+eval/raw_downloads/
+eval/real_360/
+eval/renders/
+eval/iphone*/
+outputs/
+*.formline/
